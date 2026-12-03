@@ -166,9 +166,10 @@
         .nav-menu::-webkit-scrollbar { width: 5px; }
         .nav-menu::-webkit-scrollbar-thumb { background: #d6dbe1; border-radius: 5px; }
         .nav-menu::-webkit-scrollbar-track { background: transparent; }
-        .nav-item { padding: 10px 13px; gap: 11px; font-size: 15px; margin-bottom: 3px; border-radius: 10px; }
-        .nav-item svg { width: 19px; height: 19px; }
-        .nav-label { font-size: 12px; padding: 7px 13px; letter-spacing: 0.4px; }
+        .nav-item { padding: 8px 13px; gap: 10px; font-size: 13px; margin-bottom: 2px; border-radius: 10px; }
+        .nav-item svg { width: 18px; height: 18px; }
+        .nav-label { font-size: 15px; font-weight: 800; color: var(--text-primary); padding: 14px 12px 5px; letter-spacing: 0; text-transform: none; }
+        .nav-area + .nav-area .nav-label { border-top: 1px solid var(--border); margin-top: 4px; }
         .nav-divider { margin: 11px 10px; }
         .sync-chip { margin: 7px 6px 0; padding: 9px 11px; font-size: 12.5px; }
         .user-profile { padding: 11px 12px; gap: 10px; margin-top: 10px; flex-shrink: 0; }
@@ -249,8 +250,13 @@
         }
         .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
         .stat-label { font-size: 13px; color: var(--text-tertiary); font-weight: 500; margin-bottom: 8px; }
-        .stat-value { font-size: 25px; font-weight: 700; letter-spacing: -0.5px; white-space: nowrap; }
-        .stat-value .unit { font-size: 15px; font-weight: 600; color: var(--text-secondary); margin-left: 2px; }
+        .stat-value { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; }
+        .stat-value .unit { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-left: 2px; }
+        /* 시안 C: 억 요약(크게) + 전체 숫자(작게 병기) — 실적현황 전용 */
+        .m-eok { font-weight: 800; letter-spacing: -0.02em; }
+        .m-full { display: block; font-size: 12px; font-weight: 600; opacity: .72; margin-top: 2px; letter-spacing: 0; white-space: nowrap; }
+        #dashStats .stat-value { font-size: 22px; white-space: normal; }
+        #dashStats .stat-value .m-full { font-size: 11.5px; }
         .stat-change {
             display: inline-flex; align-items: center; gap: 4px;
             font-size: 13px; font-weight: 600; margin-top: 8px;
@@ -436,8 +442,8 @@
         .pc-stgline .n { color: var(--text-tertiary); font-weight: 600; }
         .pc-bar { display: flex; gap: 3px; }
         .pc-bar i { flex: 1; height: 5px; border-radius: 3px; background: var(--bg-main); }
-        .pc-right { width: 118px; flex-shrink: 0; text-align: right; display: flex; flex-direction: column; justify-content: center; gap: 3px; border-left: 1px solid var(--border); padding-left: 14px; }
-        .pc-amt { font-size: 16.5px; font-weight: 800; }
+        .pc-right { width: 130px; flex-shrink: 0; text-align: right; display: flex; flex-direction: column; justify-content: center; gap: 3px; border-left: 1px solid var(--border); padding-left: 14px; }
+        .pc-amt { font-size: 13.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
         .pc-dt { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
         .pc-dt span { color: var(--text-tertiary); font-weight: 600; font-size: 10.5px; }
         /* 시안 1: 실매출(설치분) 보조 금액 줄 */
@@ -684,6 +690,16 @@
         /* ===== Detail page ===== */
         .page { display: none; }
         .page.active { display: block; }
+        /* ===== 읽기 전용(권한 'r') ===== */
+        .sp-ro-ban{ background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; font-size:13px; font-weight:700; border-radius:10px; padding:10px 14px; margin:0 0 14px; }
+        .page.sp-ro input:not([data-ro-ok]), .page.sp-ro textarea:not([data-ro-ok]), .page.sp-ro select:not([data-ro-ok]){ pointer-events:none !important; background:#f1f3f5 !important; color:#868e96 !important; cursor:not-allowed; }
+        .page.sp-ro .btn-primary:not([data-ro-ok]), .page.sp-ro [data-write]:not([data-ro-ok]){ opacity:.45 !important; pointer-events:none !important; }
+        /* 라인업 필터 세그먼트 */
+        .lu-fil{ display:inline-flex; align-items:center; gap:4px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:9px; padding:3px 5px; }
+        .lu-fl{ font-size:11px; font-weight:800; color:var(--text-tertiary); padding:0 6px; }
+        .lu-seg{ border:none; background:transparent; font-size:12px; font-weight:700; color:var(--text-secondary); padding:5px 10px; border-radius:7px; cursor:pointer; font-family:inherit; }
+        .lu-seg:hover{ background:#e9eef5; }
+        .lu-seg.on{ background:#1f3a5f; color:#fff; }
         .back-button {
             display: inline-flex; align-items: center; gap: 8px;
             color: var(--text-secondary); font-weight: 500; cursor: pointer;
@@ -776,6 +792,9 @@
         .step.current::before { background: var(--primary); }
         .step-label { font-size: 11.5px; font-weight: 600; color: var(--text-tertiary); }
         .step.done .step-label, .step.current .step-label { color: var(--text-primary); }
+        .step.clickable { cursor: pointer; }
+        .step.clickable:hover .step-node { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.14); }
+        .step.clickable:hover .step-label { color: var(--primary); }
 
         /* Tabs */
         .tab-nav {
@@ -1169,7 +1188,9 @@
                 <div class="logo-sub">프로젝트 대시보드</div>
             </div>
             <nav class="nav-menu">
-                <div class="nav-label">메인</div>
+                <!-- 영업관리 -->
+                <div class="nav-area" id="area-sales">
+                <div class="nav-label">영업관리</div>
                 <div class="nav-item active" id="navDashboard" onclick="showPage('dashboard')">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     실적 현황
@@ -1178,21 +1199,9 @@
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                     프로젝트(딜) 관리
                 </div>
-                <div class="nav-item" id="navShip" onclick="showPage('ship')">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1a2 2 0 01-2 2M5 8l1 11a2 2 0 002 2h8a2 2 0 002-2l1-11M10 12h4"/></svg>
-                    출고·납품 관리
-                </div>
-                <div class="nav-item" id="navInventory" onclick="showPage('inventory')">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    재고 관리 <span id="invNavBadge" style="display:none;margin-left:auto;background:var(--status-critical);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px;"></span>
-                </div>
-                <div class="nav-item" id="navAs" onclick="showPage('as')">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    A/S 관리 <span id="asNavBadge" style="display:none;margin-left:auto;background:var(--status-critical);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px;"></span>
-                </div>
-                <div class="nav-item" id="navCalendar" onclick="showPage('calendar')">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    캘린더
+                <div class="nav-item" id="navInstall" onclick="showPage('install')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    설치 실적
                 </div>
                 <div class="nav-item" id="navFinance" onclick="showPage('finance')">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 8h6m-6 4h6m-7 8h8a2 2 0 002-2V6a2 2 0 00-2-2H8a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -1202,9 +1211,54 @@
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
                     손익 분석
                 </div>
+                </div>
+                <!-- 품질관리 -->
+                <div class="nav-area" id="area-quality">
+                <div class="nav-label">품질관리</div>
+                <div class="nav-item" id="navAs" onclick="showPage('as')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    A/S 관리 <span id="asNavBadge" style="display:none;margin-left:auto;background:var(--status-critical);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px;"></span>
+                </div>
+                </div>
+                <!-- 생산관리 -->
+                <div class="nav-area" id="area-prod">
+                <div class="nav-label">생산관리</div>
+                <div class="nav-item" id="navShip" onclick="showPage('ship')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v1a2 2 0 01-2 2M5 8l1 11a2 2 0 002 2h8a2 2 0 002-2l1-11M10 12h4"/></svg>
+                    출고·납품 관리
+                </div>
+                <div class="nav-item" id="navInventory" onclick="showPage('inventory')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    재고 관리 <span id="invNavBadge" style="display:none;margin-left:auto;background:var(--status-critical);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px;"></span>
+                </div>
+                <div class="nav-item" id="navTeam" onclick="showPage('team')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    설치팀 현황
+                </div>
+                </div>
+                <!-- 연구관리 -->
+                <div class="nav-area" id="area-rnd">
+                <div class="nav-label">연구관리</div>
+                <div class="nav-item" id="navLineup" onclick="showPage('lineup')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 4h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    지게차 라인업
+                </div>
+                </div>
+                <!-- 전사 공통 -->
+                <div class="nav-area" id="area-common">
+                <div class="nav-label">전사 공통</div>
+                <div class="nav-item" id="navWorklog" onclick="showPage('worklog')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    일일 업무일지
+                </div>
+                <div class="nav-item" id="navCalendar" onclick="showPage('calendar')">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    캘린더
+                </div>
                 <div class="nav-item" id="navMembers" onclick="showPage('members')" style="display:none">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    회원 관리
+                    회원·권한 관리
+                </div>
                 </div>
                 <div class="nav-divider"></div>
                 <div class="nav-label">바로가기</div>
@@ -1590,13 +1644,13 @@
 
             <!-- 거래처 결제 조건 입력 모달 -->
             <div class="modal-overlay" id="mgmtReportModal">
-                <div class="modal" style="max-width:720px;">
+                <div class="modal" style="max-width:min(1560px,96vw);width:96vw;">
                     <div class="modal-header">
                         <h2 class="modal-title">📊 경영지원 월간 리포트</h2>
                         <button class="modal-close" onclick="closeMgmtReport()">×</button>
                     </div>
                     <div class="modal-body">
-                        <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:14px;">경영지원팀 전달용 · 지난달 기준 아직 마무리 안 된 건을 ① 설치 진행중 ② 출고·계산서 미발행 ③ 설치완료·계산서 미발행 으로 모아 엑셀(시트 3개+요약)로 내려받아요.</div>
+                        <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:14px;">경영지원팀 전달용 · 지난달 기준 아직 마무리 안 된 건을 ① 설치 진행중 ② 출고·계산서 미발행 ③ 설치완료·계산서 미발행 으로 집계해요. 엑셀 다운로드는 업로드하신 <b>설치시작 딜 목록 양식</b>(검정 헤더·단계 색상·수식·합계행)으로 받아집니다.</div>
                         <div id="mgmtReportBody"></div>
                     </div>
                 </div>
@@ -1916,6 +1970,15 @@
                 </div>
             </div>
             <div class="page" id="inventoryPage"><div id="invRoot"></div></div>
+
+            <!-- ===== [이관] 설치 실적 (영업관리) ===== -->
+            <div class="page" id="installPage"><div id="installRoot"></div></div>
+            <!-- ===== [이관] 설치팀 현황 (생산관리) ===== -->
+            <div class="page" id="teamPage"><div id="teamRoot"></div></div>
+            <!-- ===== [이관] 지게차 라인업 (연구관리) ===== -->
+            <div class="page" id="lineupPage"><div id="lineupRoot"></div></div>
+            <!-- ===== [이관] 일일 업무일지 (전사 공통) ===== -->
+            <div class="page" id="worklogPage"><div id="worklogRoot"></div></div>
         </main>
 
         <button class="mobile-menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
@@ -2999,7 +3062,9 @@
       #reportDoc .rp-cell-h input{width:100%;background:transparent;border:0;color:#fff;text-align:center;font-size:11px;font-weight:700;padding:7px 4px;font-family:inherit;}
       #reportDoc .rp-cell-h input::placeholder{color:#b9c4d2;}
       #reportDoc .rp-photo{display:flex;align-items:center;justify-content:center;height:168px;background:#f3f5f8;cursor:pointer;position:relative;overflow:hidden;}
-      #reportDoc .rp-photo img{width:100%;height:100%;object-fit:contain;background:#fff;}
+      /* 사진은 배경(cover)으로 채워 비율 유지 + 미리보기·PDF·인쇄 모두 동일하게 렌더 (object-fit은 html2canvas에서 깨짐) */
+      #reportDoc .rp-photo .rp-img{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#fff;}
+      #reportDoc .rp-photo img{width:100%;height:100%;object-fit:cover;background:#fff;display:block;}
       #reportDoc .rp-photo .ph{font-size:11px;color:#8b95a1;font-weight:600;text-align:center;}
       #reportDoc .rp-photo .ph small{display:block;color:#b2bcc8;margin-top:3px;font-size:10px;}
       #reportDoc .rp-photo input[type=file]{display:none;}
@@ -3082,9 +3147,16 @@
           img.src=url;
         };
         window.rpClr=function(e,i){ e.preventDefault(); e.stopPropagation(); RIMG[i]=''; paint(i); };
-        function paint(i){ var ph=el('rp-ph-'+i); if(!ph) return; var p=ph.querySelector('img'); if(p) p.remove(); var s=ph.querySelector('.ph');
-          if(RIMG[i]){ var im=new Image(); im.src=RIMG[i]; ph.insertBefore(im, ph.querySelector('input')); ph.classList.add('has'); if(s) s.style.display='none'; }
-          else { ph.classList.remove('has'); if(s) s.style.display=''; } }
+        function paint(i){ var ph=el('rp-ph-'+i); if(!ph) return;
+          var old=ph.querySelector('img'); if(old) old.remove();
+          var bg=ph.querySelector('.rp-img'); var s=ph.querySelector('.ph');
+          if(RIMG[i]){
+            if(!bg){ bg=document.createElement('div'); bg.className='rp-img'; ph.insertBefore(bg, ph.querySelector('input')); }
+            bg.style.backgroundImage='url("'+RIMG[i]+'")';
+            ph.classList.add('has'); if(s) s.style.display='none';
+          } else {
+            if(bg) bg.remove(); ph.classList.remove('has'); if(s) s.style.display='';
+          } }
         function fmtD(s){ if(!s) return ''; return String(s).slice(0,10).replace(/-/g,'.'); }
         window.rpFillDeal=function(id){
           var h=el('rp_dealHint');
@@ -3435,6 +3507,12 @@ async function loadKvRemote(){
     // 지게차 호환 카탈로그 (편집본)
     if (Array.isArray(map.fork_catalog) && map.fork_catalog.length) { forkCat = map.fork_catalog.map(r=>fcRow(r)); try{ localStorage.setItem(FCAT_LS_KEY, JSON.stringify(forkCat)); }catch(e){} }
     else { await sbUpsert(KV_TABLE, [{k:'fork_catalog', data:forkCat}], 'k'); }
+    // 지게차 라인업(국내3사 적용 매트릭스) — 업무일지 이관
+    if (Array.isArray(map.fork_lineup) && map.fork_lineup.length) { forkLineup = map.fork_lineup; try{ localStorage.setItem(FLU_LS_KEY, JSON.stringify(forkLineup)); }catch(e){} }
+    else { await sbUpsert(KV_TABLE, [{k:'fork_lineup', data:forkLineup}], 'k'); }
+    // 경영지원 리포트 월 마감(고정 스냅샷) — 팀 공유
+    if (map.mgmt_closed && typeof map.mgmt_closed === 'object' && Object.keys(map.mgmt_closed).length) { mgmtClosed = map.mgmt_closed; try{ localStorage.setItem(MGMT_CLOSED_LS, JSON.stringify(mgmtClosed)); }catch(e){} }
+    else { if(typeof mgmtOctSnapshot==='function' && !(mgmtClosed && mgmtClosed['2026-10'])) { mgmtClosed = mgmtClosed||{}; mgmtClosed['2026-10']=mgmtOctSnapshot(); } await sbUpsert(KV_TABLE, [{k:'mgmt_closed', data:mgmtClosed}], 'k'); }
     // 딜 제품 구성(여러 제품+설치비)
     if (map.deal_items != null) { dealItems = map.deal_items || {}; try{ localStorage.setItem(DITEMS_LS_KEY, JSON.stringify(dealItems)); }catch(e){} }
     else if (dealItems && Object.keys(dealItems).length) { await sbUpsert(KV_TABLE, [{k:'deal_items', data:dealItems}], 'k'); }
@@ -4022,17 +4100,20 @@ function closeAutoHoldModal(){ $('autoHoldModal').classList.remove('active'); }
 function reload(){ loadAll(); }
 
 /* ---- 유틸 ---- */
-function fmtMoney(won) { // 원 단위
+function fmtMoney(won) { // 원 단위 — 전체 숫자 표시(만/억 축약 없이 원 단위 그대로, 끝에 '원')
   if (won == null || isNaN(won)) return '-';
-  const neg = won < 0 ? '-' : '';
-  won = Math.abs(Math.round(won));
-  if (won >= 100000000) {
-    const eok = Math.floor(won / 100000000);
-    const man = Math.round((won % 100000000) / 10000);
-    return neg + (man === 0 ? `${eok}억` : `${eok}억 ${man.toLocaleString()}만`);
+  return Math.round(won).toLocaleString() + '원';
+}
+/* 시안 C: 억 요약(크게) + 전체 숫자(작게 병기) — 실적현황 매출·통계 카드 전용. 1천만 미만은 전체 숫자만. */
+function fmtC(won) {
+  if (won == null || isNaN(won)) return '-';
+  won = Math.round(won);
+  const full = won.toLocaleString() + '원';
+  if (Math.abs(won) >= 10000000) {
+    const e = Math.round(won / 100000000 * 10) / 10;
+    return `<span class="m-eok">${e}억</span><span class="m-full">${full}</span>`;
   }
-  if (won >= 10000) return neg + Math.round(won/10000).toLocaleString() + '만';
-  return neg + won.toLocaleString() + '원';
+  return `<span class="m-eok">${full}</span>`;
 }
 function fmtWon(won) { // 원 단위 전체 숫자 (만/억 축약 없음) — 출고·납품, A/S 탭 전용. '원' 접미사는 호출부에서 처리(fmtMoney와 동일)
   if (won == null || isNaN(won)) return '-';
@@ -4719,8 +4800,14 @@ document.addEventListener('click', function(e){
 
 /* ---- 페이지 전환 ---- */
 function showPage(name){
+  // 권한 체크: 해당 메뉴 권한이 없으면 접근 차단 → 허용된 첫 페이지로
+  const mm = (typeof spMenuByPage==='function') ? spMenuByPage(name) : null;
+  if (mm && typeof menuPerm==='function' && menuPerm(mm.key)===''){
+    const fb = (typeof firstAllowedPage==='function') ? firstAllowedPage() : null;
+    if (fb && fb!==name){ return showPage(fb); }
+  }
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
-  ['navDashboard','navProjects','navShip','navInventory','navAs','navCalendar','navFinance','navPnl','navMembers'].forEach(id=>{ const el=$(id); if(el) el.classList.remove('active'); });
+  ['navDashboard','navProjects','navInstall','navFinance','navPnl','navAs','navShip','navInventory','navTeam','navLineup','navWorklog','navCalendar','navMembers'].forEach(id=>{ const el=$(id); if(el) el.classList.remove('active'); });
   if (name === 'finance') { $('financePage').classList.add('active'); $('navFinance').classList.add('active'); renderFinance(); }
   else if (name === 'dashboard') { $('dashboardPage').classList.add('active'); $('navDashboard').classList.add('active'); renderDashboard(); }
   else if (name === 'projects') { $('projectsPage').classList.add('active'); $('navProjects').classList.add('active'); renderProjects(); }
@@ -4728,9 +4815,15 @@ function showPage(name){
   else if (name === 'inventory') { $('inventoryPage').classList.add('active'); $('navInventory').classList.add('active'); invEnter(); }
   else if (name === 'as') { $('asPage').classList.add('active'); $('navAs').classList.add('active'); renderAs(); }
   else if (name === 'calendar') { $('calendarPage').classList.add('active'); $('navCalendar').classList.add('active'); renderCalendar(); }
+  else if (name === 'install') { $('installPage').classList.add('active'); $('navInstall').classList.add('active'); if (typeof renderInstall==='function') renderInstall(); }
+  else if (name === 'team') { $('teamPage').classList.add('active'); $('navTeam').classList.add('active'); if (typeof renderTeam==='function') renderTeam(); }
+  else if (name === 'lineup') { $('lineupPage').classList.add('active'); $('navLineup').classList.add('active'); if (typeof renderLineup==='function') renderLineup(); }
+  else if (name === 'worklog') { $('worklogPage').classList.add('active'); $('navWorklog').classList.add('active'); if (typeof renderWorklog==='function') renderWorklog(); }
   else if (name === 'members') { if (!spIsAdmin()) { showPage('dashboard'); return; } $('membersPage').classList.add('active'); $('navMembers').classList.add('active'); renderMembers(); }
   else if (name === 'pnl') { if (!spCanPnl()) { showPage('dashboard'); return; } $('pnlPage').classList.add('active'); $('navPnl').classList.add('active'); if (typeof renderPnl==='function') renderPnl(); }
   else if (name === 'detail') { $('detailPage').classList.add('active'); $('navProjects').classList.add('active'); }
+  // 읽기 전용(권한 'r') 적용
+  if (mm && typeof applyPageReadonly==='function'){ applyPageReadonly(mm.page+'Page', menuPerm(mm.key)==='r'); }
   $('sidebar').classList.remove('open');
   window.scrollTo({top:0});
 }
@@ -5281,12 +5374,12 @@ function openCalPop(kind, id, ev){
     const sp = dealSpan(d);
     const period = sp ? (sp.start.slice(5).replace('-','.') + (sp.end!==sp.start ? ' ~ '+sp.end.slice(5).replace('-','.') : '')) : '-';
     head = '🔧 '+esc(dealTitle(d));
-    rows = cipRow('고객사', esc(d.co||'-')) + cipRow('단계', esc(dispStage(d))) + cipRow('설치 기간', period) + (d.amount?cipRow('금액', fmtMoney(d.amount)+'원'):'');
+    rows = cipRow('고객사', esc(d.co||'-')) + cipRow('단계', esc(dispStage(d))) + cipRow('설치 기간', period) + (d.amount?cipRow('금액', fmtMoney(d.amount)):'');
     cta = `<span class="cip-cta" onclick="closeCalPop();openDetail(${d.id});">딜 상세 열기 →</span>`;
   } else if (kind==='taxdeal'){
     const d = deals.find(x=>x.id===id); if(!d) return; tax=true;
     head = '🧾 세금계산서 발행';
-    rows = cipRow('건명', esc(dealTitle(d))) + cipRow('고객사', esc(d.co||'-')) + cipRow('발행일', d.tax_invoice_date?fmtDate(d.tax_invoice_date):'-') + (d.amount?cipRow('금액', fmtMoney(d.amount)+'원'):'');
+    rows = cipRow('건명', esc(dealTitle(d))) + cipRow('고객사', esc(d.co||'-')) + cipRow('발행일', d.tax_invoice_date?fmtDate(d.tax_invoice_date):'-') + (d.amount?cipRow('금액', fmtMoney(d.amount)):'');
     cta = `<span class="cip-cta" onclick="closeCalPop();openDetail(${d.id});">딜 상세 열기 →</span>`;
   } else if (kind==='taxship'){
     const s = shipments.find(x=>x.id===id); if(!s) return; tax=true;
@@ -5385,7 +5478,7 @@ function renderDashboard(){
     <div class="rv2">
       <div class="rv2-card real">
         <span class="rv2-tag">✅ 실매출 · 확정</span>
-        <div class="rv2-val">${fmtMoney(rvReal.total)}</div>
+        <div class="rv2-val">${fmtC(rvReal.total)}</div>
         <div class="rv2-crit">출고 완료 + 설치중·설치완료·세금계산서발행 전·완료 단계</div>
         <div class="rv2-break">
           <div class="rv2-bk"><div class="k">딜 (설치중~완료)${rvReal.dealQty?` · ${rvReal.dealQty}대`:''}</div><div class="v">${fmtMoney(rvReal.deal)}</div></div>
@@ -5394,7 +5487,7 @@ function renderDashboard(){
       </div>
       <div class="rv2-card pot">
         <span class="rv2-tag">📦 잠재매출 · 예정</span>
-        <div class="rv2-val">${fmtMoney(rvPot.total)}</div>
+        <div class="rv2-val">${fmtC(rvPot.total)}</div>
         <div class="rv2-crit">잠재·미팅접촉·제안견적·구두합의 단계 + 출고 예정</div>
         <div class="rv2-break">
           <div class="rv2-bk"><div class="k">딜 (잠재~구두합의)${rvPot.dealQty?` · ${rvPot.dealQty}대`:''}</div><div class="v">${fmtMoney(rvPot.deal)}</div></div>
@@ -5421,12 +5514,12 @@ function renderDashboard(){
   $('dashStats').innerHTML = `
     <div class="stat-card">
       <div class="stat-label">${yLab} 수금액 · 입금일 기준</div>
-      <div class="stat-value">${fmtMoney(collected)}</div>
+      <div class="stat-value">${fmtC(collected)}</div>
       <div class="stat-sub">영업 수금 + 제품 판매 합산</div>
     </div>
     <div class="stat-card" style="cursor:pointer" onclick="openUnpaidDetail()">
       <div class="stat-label">미수금 누적</div>
-      <div class="stat-value" style="color:${unpaid.sum>0?'var(--status-critical)':'inherit'}">${fmtMoney(unpaid.sum)}</div>
+      <div class="stat-value" style="color:${unpaid.sum>0?'var(--status-critical)':'inherit'}">${fmtC(unpaid.sum)}</div>
       <div class="stat-sub">${unpaid.cnt}건 · 눌러서 확인</div>
       <div class="stat-sub" style="margin-top:5px;line-height:1.6;">딜 ${fmtMoney(unpaid.dealSum)} <span style="color:var(--text-tertiary)">(${unpaid.dealCnt})</span> · 개별수금 ${fmtMoney(unpaid.recvSum)} <span style="color:var(--text-tertiary)">(${unpaid.recvCnt})</span> · 제품판매 ${fmtMoney(unpaid.psSum)} <span style="color:var(--text-tertiary)">(${unpaid.psCnt})</span></div>
     </div>
@@ -5437,17 +5530,17 @@ function renderDashboard(){
     </div>
     <div class="stat-card">
       <div class="stat-label">파이프라인 예상액</div>
-      <div class="stat-value">${fmtMoney(pipelineAmt)}</div>
+      <div class="stat-value">${fmtC(pipelineAmt)}</div>
       <div class="stat-sub">계약 전 단계 ${pipeline.length}건</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">${yLab} 제품 판매 (대리점)</div>
-      <div class="stat-value">${fmtMoney(psYearAmt)}</div>
+      <div class="stat-value">${fmtC(psYearAmt)}</div>
       <div class="stat-sub">${psYear.length}건 · 판매일 기준</div>
     </div>
     <div class="stat-card" style="cursor:pointer" onclick="showPage('ship')">
       <div class="stat-label">${yLab} 출고·납품 매출</div>
-      <div class="stat-value">${fmtMoney(shipYearAmt)}</div>
+      <div class="stat-value">${fmtC(shipYearAmt)}</div>
       <div class="stat-sub">${shipYear.length}건 · 출고일 기준 · 눌러서 관리</div>
     </div>`;
 
@@ -5863,6 +5956,157 @@ let forkCat = FORK_CAT_SEED.map(fcRow);
 const FCAT_LS_KEY = 'sp_fork_catalog';
 function loadForkCat(){ try{ const v=JSON.parse(localStorage.getItem(FCAT_LS_KEY)||'null'); if(Array.isArray(v)&&v.length){ forkCat=v.map(r=>fcRow(r)); } }catch(e){} }
 function saveForkCat(){ try{ localStorage.setItem(FCAT_LS_KEY, JSON.stringify(forkCat)); }catch(e){} syncKv('fork_catalog', forkCat); }
+/* ===== [이관] 지게차 라인업 — 국내 3사 AI-S3 적용 매트릭스 (팀 공유 sp_kv: fork_lineup) ===== */
+const FLU_LS_KEY = 'sp_fork_lineup';
+const LINEUP_SEED = [{"maker":"클라크","model":"C10/20","ton":"10/20","volt":"12V","fuel":"디젤/LPG","gen":"GEN2","tire":"공기압/쿠션","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"마스터실린더","note":"유압/전장 시스템 검토 및 시험 기간 필요"},{"maker":"클라크","model":"C20/35","ton":"20/35","volt":"12V","fuel":"디젤/LPG","gen":"GEN2","tire":"공기압/쿠션","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"마스터실린더","note":"유압/전장 시스템 검토 및 시험 기간 필요"},{"maker":"클라크","model":"C40/55s","ton":"40/50","volt":"24V","fuel":"디젤/LPG","gen":"GEN2","tire":"공기압/쿠션","done":false,"hyd_now":"○","hyd_add":"-","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"전장시스템 설계 후 가능 (제어기 12V)"},{"maker":"클라크","model":"C60/80","ton":"60/80","volt":"24V","fuel":"디젤/LPG","gen":"GEN2","tire":"공기압/쿠션","done":true,"hyd_now":"○","hyd_add":"-","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"전장시스템 설계 후 가능 (제어기 12V)"},{"maker":"클라크","model":"GTS20/32","ton":"20/32","volt":"12V","fuel":"디젤/LPG","gen":"GEN2","tire":"공기압/쿠션","done":true,"hyd_now":"","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":""},{"maker":"클라크","model":"S20/35","ton":"20/35","volt":"12V","fuel":"디젤/LPG","gen":"GEN3","tire":"공기압/쿠션","done":false,"hyd_now":"○","hyd_add":"-","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"전장시스템 설계 후 가능 (제어기 12V)"},{"maker":"클라크","model":"S40/55s","ton":"40/50","volt":"24V","fuel":"디젤/LPG","gen":"GEN3","tire":"공기압/쿠션","done":false,"hyd_now":"○","hyd_add":"-","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"전장시스템 설계 후 가능 (제어기 12V)"},{"maker":"현대","model":"20D-9VA","ton":"2","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":""},{"maker":"현대","model":"25D-9V","ton":"2.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"30D-9V","ton":"3","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"농협경주점 설치완료"},{"maker":"현대","model":"35Dn-9V","ton":"3.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":""},{"maker":"현대","model":"35D-9VB","ton":"3.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":""},{"maker":"현대","model":"45D-9VB","ton":"4.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":""},{"maker":"현대","model":"50Dn-9VB","ton":"5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"-","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"△","elec_note":"","brake":"부스터(칼라일 社)-배압테스트 필요(미션유사용)","note":""},{"maker":"현대","model":"70D-9V","ton":"7","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"X","elec_note":"","brake":"득인기공 페달일체형(스풀타입)","note":""},{"maker":"현대","model":"70D-9VB","ton":"7","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"X","elec_note":"","brake":"득인기공 페달일체형(스풀타입)","note":""},{"maker":"현대","model":"80D-9V","ton":"8","volt":"12/24V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"X","elec_note":"","brake":"득인기공 페달일체형(스풀타입)","note":""},{"maker":"현대","model":"100D-9V","ton":"10","volt":"12/24V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"X","elec_note":"","brake":"득인기공 페달일체형(스풀타입)","note":""},{"maker":"현대","model":"25LE-7U","ton":"2.5","volt":"12V","fuel":"LPG(가솔린겸용)","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":""},{"maker":"현대","model":"30LE-7U","ton":"3","volt":"12V","fuel":"LPG(가솔린겸용)","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":""},{"maker":"현대","model":"35LE-7U","ton":"3.5","volt":"12V","fuel":"LPG(가솔린겸용)","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":""},{"maker":"현대","model":"35D-9F","ton":"3.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"25L-7A","ton":"2.5","volt":"12V","fuel":"디젤","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"30D-9B","ton":"3.0","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"30D-9","ton":"3.0","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"25D-9B","ton":"2.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"20B-9F","ton":"2.0","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"X","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"25B-9F","ton":"2.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"X","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"45D-9F","ton":"4.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"30D-9H","ton":"3.0","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"현대","model":"25BR-9","ton":"2.5","volt":"12V","fuel":"전동","gen":"","tire":"","done":false,"hyd_now":"","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"","note":"PSJ, w.이승재팀장"},{"maker":"현대","model":"15BR-X","ton":"1.5","volt":"12V","fuel":"전동","gen":"","tire":"","done":false,"hyd_now":"","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"○","elec_note":"","brake":"","note":"PSJ, w.이승재팀장"},{"maker":"현대","model":"30D-9VS","ton":"","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"농협경주점 설치완료"},{"maker":"현대","model":"25DE","ton":"","volt":"","fuel":"","gen":"","tire":"","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"노후화로불가","note":""},{"maker":"두산","model":"D20S-9","ton":"2","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터실린더(확인필요)","note":"S = 프리미엄"},{"maker":"두산","model":"D25S-9","ton":"2.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"○","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"D30S-9","ton":"3","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터실린더(확인필요)","note":""},{"maker":"두산","model":"D33S-9","ton":"3.3","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D20SE-9","ton":"2","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"○","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":"SE = 보급형(경제형) / AJ솔류션 방문(11/6)"},{"maker":"두산","model":"D25SE-9","ton":"2.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"○","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"D30SE-9","ton":"3","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"D33SE-9","ton":"3.3","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D40SE-9","ton":"4","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":true,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D45SE-9","ton":"4.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D50SE-9","ton":"5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"유압부 배압 영향 테스트 필요"},{"maker":"두산","model":"D50EV-9","ton":"5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"유압부 배압 영향 테스트 필요"},{"maker":"두산","model":"D60EV-9","ton":"6","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D70EV-9","ton":"7","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D50S-9","ton":"5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D60S-9","ton":"6","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D70S-9","ton":"7","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D80S-9","ton":"8","volt":"24V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"D100S-9","ton":"10","volt":"24V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"G20S-7","ton":"2","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"7모델은 마스터타입인지 확인 필요"},{"maker":"두산","model":"G25S-7","ton":"2.5","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"7모델은 마스터타입인지 확인 필요"},{"maker":"두산","model":"G30S-7","ton":"3","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"7모델은 마스터타입인지 확인 필요"},{"maker":"두산","model":"G33S-7","ton":"3.3","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"G35S-7","ton":"3.5","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"G40S-7","ton":"4","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"G45S-7","ton":"4.5","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":""},{"maker":"두산","model":"G50S-7","ton":"5","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"유압부 배압 영향 테스트 필요"},{"maker":"두산","model":"G60S-7","ton":"6","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"유압부 배압 영향 테스트 필요"},{"maker":"두산","model":"G70S-7","ton":"7","volt":"12V","fuel":"LPG","gen":"-7 세대","tire":"공기압","done":false,"hyd_now":"","hyd_add":"○","hyd_note":"UNF3/4","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"캐빈 측면으로 개방방식이면 불가"},{"maker":"두산","model":"D35SE-9","ton":"3.5","volt":"12V","fuel":"디젤","gen":"-9 세대","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"D35D9","ton":"3.5","volt":"12V","fuel":"디젤","gen":"","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"35S-7","ton":"3.5","volt":"12V","fuel":"디젤","gen":"","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"D3S-7","ton":"3.0","volt":"12V","fuel":"디젤","gen":"","tire":"공기압","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"D35SE-7","ton":"3.5","volt":"12V","fuel":"디젤","gen":"","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"G45S-5","ton":"4.5","volt":"12V","fuel":"디젤","gen":"","tire":"공기압","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"AJ솔류션 방문(11/6)"},{"maker":"두산","model":"BR15S-9","ton":"","volt":"12V","fuel":"전동","gen":"","tire":"","done":false,"hyd_now":"-","hyd_add":"-","hyd_note":"","elec_now":"○","elec_add":"","elec_note":"","brake":"","note":"PSJ, w.이승재팀장"},{"maker":"두산","model":"B18S-7","ton":"","volt":"12V","fuel":"전동","gen":"","tire":"","done":false,"hyd_now":"","hyd_add":"","hyd_note":"","elec_now":"○","elec_add":"-","elec_note":"","brake":"","note":"PSJ, w.이승재팀장"},{"maker":"두산","model":"BR25S-7","ton":"","volt":"12V","fuel":"전동","gen":"","tire":"","done":false,"hyd_now":"","hyd_add":"","hyd_note":"","elec_now":"○","elec_add":"-","elec_note":"","brake":"","note":"PSJ, w.이승재팀장"},{"maker":"두산","model":"B25S-7","ton":"","volt":"48V","fuel":"전동","gen":"","tire":"","done":false,"hyd_now":"","hyd_add":"","hyd_note":"","elec_now":"○","elec_add":"-","elec_note":"","brake":"","note":"PSJ, w.이승재팀장"},{"maker":"두산","model":"D50SE-7","ton":"5","volt":"12V","fuel":"디젤","gen":"-7 세대","tire":"공기압","done":true,"hyd_now":"○","hyd_add":"-","hyd_note":"","elec_now":"○","elec_add":"-","elec_note":"","brake":"부스터","note":"https://www.scribd.com/document/575638906/D50SE-7"},{"maker":"두산","model":"D35, 40, 45S-7, D50C-7, 50SE-7","ton":"","volt":"12V","fuel":"디젤","gen":"","tire":"공기압","done":true,"hyd_now":"○","hyd_add":"-","hyd_note":"","elec_now":"○","elec_add":"-","elec_note":"","brake":"부스터","note":"카달로그_4.5톤이상급은 UNF3/4적용 예상"},{"maker":"두산","model":"G35,40,45S-7","ton":"","volt":"12V","fuel":"LPG(가솔린겸용)","gen":"","tire":"공기압","done":true,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"○","elec_add":"","elec_note":"","brake":"부스터","note":"40이상부터는 UNF3/4인지 확인 필요"},{"maker":"두산","model":"G50,55C-7","ton":"","volt":"12V","fuel":"LPG(가솔린겸용)","gen":"","tire":"공기압","done":true,"hyd_now":"○","hyd_add":"○","hyd_note":"","elec_now":"○","elec_add":"○","elec_note":"","brake":"부스터","note":"UNF3/4"},{"maker":"두산","model":"D33S-7","ton":"3.3","volt":"","fuel":"디젤","gen":"-7 세대","tire":"","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":""},{"maker":"두산","model":"D30S-5","ton":"3","volt":"","fuel":"디젤","gen":"-5 세대","tire":"","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":""},{"maker":"두산","model":"B20S-7","ton":"2","volt":"","fuel":"전동","gen":"-7 세대","tire":"","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":""},{"maker":"두산","model":"D35S-7","ton":"3.5","volt":"","fuel":"","gen":"-7 세대","tire":"","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":""},{"maker":"두산","model":"D40SE-7","ton":"4","volt":"","fuel":"","gen":"-7 세대","tire":"","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"마스터","note":"실물확인필요"},{"maker":"두산","model":"D30SE-7","ton":"3","volt":"","fuel":"","gen":"-7 세대","tire":"","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"12/2 시흥/안산농협방문"},{"maker":"두산","model":"D30S-7","ton":"","volt":"12V","fuel":"디젤","gen":"-7 세대","tire":"","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"","note":"농협경주점 설치완료"},{"maker":"두산","model":"D25S-3","ton":"2.5","volt":"","fuel":"","gen":"","tire":"","done":false,"hyd_now":"X","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"일체형브레이크밸브","note":"12/2 시흥/안산농협방문"},{"maker":"두산","model":"D25S-7","ton":"","volt":"","fuel":"","gen":"","tire":"","done":false,"hyd_now":"○","hyd_add":"","hyd_note":"","elec_now":"","elec_add":"","elec_note":"","brake":"부스터","note":"12/2 시흥/안산농협방문"}];
+let forkLineup = (function(){
+  try { const c = JSON.parse(localStorage.getItem(FLU_LS_KEY)||'null'); if (c && c.length) return c; } catch(e){}
+  return LINEUP_SEED.slice();
+})();
+function luEnsureIds(){ forkLineup.forEach((r,i)=>{ if(!r._id) r._id = 'lu'+Date.now().toString(36)+i; }); }
+function saveLineup(){ try{ localStorage.setItem(FLU_LS_KEY, JSON.stringify(forkLineup)); }catch(e){} if(typeof syncKv==='function') syncKv('fork_lineup', forkLineup); }
+const LU_MAKERS = ['클라크','현대','두산'];
+const LU_COLORS = { '클라크':'#0071e3', '현대':'#0d9488', '두산':'#7d5bed' };
+const LU_STATUS = ['','○','△','X','-'];
+const LU_STATUS_LABEL = { '○':'가능', '△':'조건부', 'X':'불가', '-':'해당없음' };
+let luMaker='전체', luFuel='전체', luStat='전체', luSearch='';
+function luIsElec(r){ return /전동/.test(r.fuel||''); }
+function luRowMatch(r){
+  if (luMaker!=='전체' && r.maker!==luMaker) return false;
+  if (luFuel==='전동' && !luIsElec(r)) return false;
+  if (luFuel==='엔진' && luIsElec(r)) return false;
+  if (luSearch){ const q=luSearch.toLowerCase(); const hay=[r.model,r.ton,r.fuel,r.gen,r.brake,r.note].join(' ').toLowerCase(); if(!hay.includes(q)) return false; }
+  if (luStat!=='전체'){
+    const hy=[r.hyd_now,r.hyd_add], el=[r.elec_now,r.elec_add];
+    if (luStat==='유압O' && !hy.includes('○')) return false;
+    if (luStat==='유압X' && r.hyd_now!=='X') return false;
+    if (luStat==='전장O' && !el.includes('○')) return false;
+    if (luStat==='전장X' && r.elec_now!=='X') return false;
+    if (luStat==='조건부' && ![r.hyd_now,r.hyd_add,r.elec_now,r.elec_add].includes('△')) return false;
+  }
+  return true;
+}
+function luStats(){
+  const s = { total:forkLineup.length, hydO:0, hydX:0, elecO:0, elecX:0, cond:0, byMaker:{} };
+  LU_MAKERS.forEach(m=> s.byMaker[m]={n:0,hydO:0,elecO:0});
+  forkLineup.forEach(r=>{
+    const hyO=(r.hyd_now==='○'||r.hyd_add==='○'), elO=(r.elec_now==='○'||r.elec_add==='○');
+    if(hyO) s.hydO++; if(r.hyd_now==='X') s.hydX++;
+    if(elO) s.elecO++; if(r.elec_now==='X') s.elecX++;
+    if([r.hyd_now,r.hyd_add,r.elec_now,r.elec_add].includes('△')) s.cond++;
+    if(s.byMaker[r.maker]){ s.byMaker[r.maker].n++; if(hyO)s.byMaker[r.maker].hydO++; if(elO)s.byMaker[r.maker].elecO++; }
+  });
+  return s;
+}
+function renderLineup(){
+  const el = $('lineupRoot'); if(!el) return;
+  luEnsureIds();
+  const rw = (typeof canWrite==='function') ? canWrite('lineup') : true;
+  const s = luStats();
+  const statChip = (v)=>{ if(!v) return '<span style="color:#c3c9d2">·</span>'; const c={'○':'#15803d','△':'#b45309','X':'#b91c1c','-':'#9aa3af'}[v]||'#555'; return '<span style="color:'+c+';font-weight:800">'+v+'</span>'; };
+  // 제조사별 요약 카드
+  const makerCards = LU_MAKERS.map(m=>{ const b=s.byMaker[m]; return `<div style="flex:1;min-width:150px;border:1px solid var(--border);border-left:4px solid ${LU_COLORS[m]};border-radius:12px;padding:12px 15px;background:#fff;">
+    <div style="font-size:13px;font-weight:800;color:${LU_COLORS[m]};">${m} <span style="color:var(--text-tertiary);font-weight:700;">${b.n}모델</span></div>
+    <div style="font-size:12px;color:var(--text-secondary);font-weight:600;margin-top:6px;">유압 가능 <b>${b.hydO}</b> · 전장 가능 <b>${b.elecO}</b></div></div>`; }).join('');
+  // 필터
+  const seg = (cur, val, label, fn)=>`<button class="lu-seg${cur===val?' on':''}" data-ro-ok onclick="${fn}('${val}');renderLineup()">${label}</button>`;
+  const makerSeg = ['전체',...LU_MAKERS].map(v=>seg(luMaker,v,v==='전체'?'전체':v,'luSetMaker')).join('');
+  const fuelSeg = [['전체','전체'],['엔진','엔진(디젤·LPG)'],['전동','전동']].map(([v,l])=>seg(luFuel,v,l,'luSetFuel')).join('');
+  const statSeg = [['전체','전체'],['유압O','유압 가능'],['유압X','유압 불가'],['전장O','전장 가능'],['전장X','전장 불가'],['조건부','△ 조건부']].map(([v,l])=>seg(luStat,v,l,'luSetStat')).join('');
+  // 표 컬럼
+  const rows = forkLineup.map((r,i)=>({r,i})).filter(x=>luRowMatch(x.r));
+  const byMaker = {}; rows.forEach(x=>{ (byMaker[x.r.maker]=byMaker[x.r.maker]||[]).push(x); });
+  const txt = (r,k,w)=> rw
+    ? `<input value="${esc(r[k]||'')}" onchange="luSet('${r._id}','${k}',this.value)" style="width:${w}px;max-width:100%;border:1px solid transparent;border-radius:5px;padding:3px 5px;font-size:12px;font-family:inherit;background:transparent;" onfocus="this.style.borderColor='#cfdcff';this.style.background='#f7faff'" onblur="this.style.borderColor='transparent';this.style.background='transparent'">`
+    : `<span style="font-size:12px;">${esc(r[k]||'')}</span>`;
+  const sel = (r,k)=>{ if(!rw){ return statChip(r[k]); }
+    return `<select onchange="luSet('${r._id}','${k}',this.value);renderLineup()" style="border:1px solid var(--border);border-radius:5px;padding:3px 4px;font-size:12px;font-family:inherit;background:#fff;">`+
+      LU_STATUS.map(o=>`<option value="${o}"${(r[k]||'')===o?' selected':''}>${o||'·'}</option>`).join('')+`</select>`; };
+  const noteTag = (t)=> t ? `<div style="font-size:10px;color:#9a3412;background:#fff7ed;border-radius:4px;padding:1px 4px;margin-top:2px;display:inline-block;">📝 ${esc(t)}</div>` : '';
+  const headCells = ['제조사','모델명','정격하중(톤)','차량전압','연료방식','세대시리즈','타이어방식','완료','유압<br><span style="font-weight:600;color:#cdd8ef">즉시</span>','유압<br><span style="font-weight:600;color:#cdd8ef">추가품후</span>','전장<br><span style="font-weight:600;color:#cdd8ef">즉시</span>','전장<br><span style="font-weight:600;color:#cdd8ef">추가품후</span>','브레이크밸브 사양','비고'];
+  if(rw) headCells.push('');
+  const thead = `<thead><tr>`+headCells.map((h,i)=>`<th style="position:sticky;top:0;background:#1f3a5f;color:#fff;font-size:11px;font-weight:700;padding:7px 6px;white-space:nowrap;text-align:center;z-index:2;">${h}</th>`).join('')+`</tr></thead>`;
+  let body='';
+  LU_MAKERS.forEach(m=>{ const list=byMaker[m]; if(!list||!list.length) return;
+    body += `<tr><td colspan="${headCells.length}" style="background:${LU_COLORS[m]}15;color:${LU_COLORS[m]};font-weight:800;font-size:12px;padding:6px 10px;border-bottom:1px solid var(--border);">${m} · ${list.length}모델</td></tr>`;
+    list.forEach(({r})=>{
+      body += `<tr style="border-bottom:1px solid #eef1f5;">
+        <td style="padding:4px 6px;text-align:center;font-weight:700;color:${LU_COLORS[m]};font-size:11.5px;white-space:nowrap;">${esc(r.maker)}</td>
+        <td style="padding:4px 6px;font-weight:600;">${txt(r,'model',116)}</td>
+        <td style="padding:4px 6px;text-align:center;">${txt(r,'ton',70)}</td>
+        <td style="padding:4px 6px;text-align:center;">${txt(r,'volt',62)}</td>
+        <td style="padding:4px 6px;">${txt(r,'fuel',104)}</td>
+        <td style="padding:4px 6px;text-align:center;">${txt(r,'gen',74)}</td>
+        <td style="padding:4px 6px;">${txt(r,'tire',82)}</td>
+        <td style="padding:4px 6px;text-align:center;">${rw?`<input type="checkbox" ${r.done?'checked':''} onchange="luSet('${r._id}','done',this.checked);renderLineup()">`:(r.done?'✓':'')}</td>
+        <td style="padding:4px 6px;text-align:center;">${sel(r,'hyd_now')}</td>
+        <td style="padding:4px 6px;text-align:center;">${sel(r,'hyd_add')}${noteTag(r.hyd_note)}</td>
+        <td style="padding:4px 6px;text-align:center;">${sel(r,'elec_now')}</td>
+        <td style="padding:4px 6px;text-align:center;">${sel(r,'elec_add')}${noteTag(r.elec_note)}</td>
+        <td style="padding:4px 6px;">${txt(r,'brake',144)}</td>
+        <td style="padding:4px 6px;">${txt(r,'note',196)}</td>
+        ${rw?`<td style="padding:4px 6px;text-align:center;"><button onclick="luDel('${r._id}')" title="삭제" style="border:none;background:transparent;color:#c3454a;cursor:pointer;font-size:14px;">✕</button></td>`:''}
+      </tr>`;
+    });
+  });
+  if(!rows.length) body = `<tr><td colspan="${headCells.length}" style="padding:24px;text-align:center;color:var(--text-tertiary);">조건에 맞는 모델이 없어요</td></tr>`;
+
+  el.innerHTML = `
+    <div class="page-header"><div>
+      <h1 class="page-title">🚜 지게차 라인업</h1>
+      <p class="page-subtitle">국내 3사(클라크·현대·두산) 모델별 AI-S3 적용 가능성 · ○ 가능 · △ 조건부(추가품·시험) · X 불가 · – 해당없음</p>
+    </div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">${makerCards}
+      <div style="flex:1;min-width:150px;border:1px solid var(--border);border-radius:12px;padding:12px 15px;background:var(--bg-subtle);">
+        <div style="font-size:12px;font-weight:700;color:var(--text-secondary);">전체 ${s.total}모델</div>
+        <div style="font-size:12px;color:var(--text-secondary);font-weight:600;margin-top:6px;">유압 ○${s.hydO} · X${s.hydX} &nbsp; 전장 ○${s.elecO} · X${s.elecX} &nbsp; △${s.cond}</div></div>
+    </div>
+    <div class="section-card" style="padding:14px 16px;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+        <div class="lu-fil"><span class="lu-fl">제조사</span>${makerSeg}</div>
+        <div class="lu-fil"><span class="lu-fl">연료</span>${fuelSeg}</div>
+        <div class="lu-fil"><span class="lu-fl">상태</span>${statSeg}</div>
+        <input data-ro-ok placeholder="🔎 모델·사양·비고 검색" value="${esc(luSearch)}" oninput="luSearch=this.value;clearTimeout(window.__luT);window.__luT=setTimeout(renderLineup,250)" style="margin-left:auto;height:32px;border:1px solid var(--border);border-radius:8px;padding:0 10px;font-size:12.5px;font-family:inherit;min-width:180px;">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        ${rw?`<button class="btn btn-primary btn-sm" onclick="luAdd()">＋ 모델 추가</button>`:''}
+        <button class="btn btn-secondary btn-sm" data-ro-ok onclick="luExport()">⬇ 엑셀 다운로드</button>
+        <span style="align-self:center;font-size:12px;color:var(--text-tertiary);">표시 ${rows.length} / 전체 ${s.total}모델${rw?'':' · 읽기 전용'}</span>
+      </div>
+      <div style="overflow:auto;max-height:68vh;border:1px solid var(--border);border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;min-width:1100px;">${thead}<tbody>${body}</tbody></table>
+      </div>
+    </div>`;
+}
+function luSetMaker(v){ luMaker=v; } function luSetFuel(v){ luFuel=v; } function luSetStat(v){ luStat=v; }
+function luFind(id){ return forkLineup.find(r=>r._id===id); }
+function luSet(id,k,v){ const r=luFind(id); if(!r) return; if(!canWrite('lineup')) return; r[k]=v; saveLineup(); }
+function luAdd(){ if(!canWrite('lineup')) return; const mk = (luMaker!=='전체')?luMaker:'클라크';
+  forkLineup.unshift({ _id:'lu'+Date.now().toString(36), maker:mk, model:'', ton:'', volt:'', fuel:'', gen:'', tire:'', done:false, hyd_now:'', hyd_add:'', hyd_note:'', elec_now:'', elec_add:'', elec_note:'', brake:'', note:'' });
+  saveLineup(); renderLineup(); toast(mk+' 모델 행을 추가했어요'); }
+function luDel(id){ if(!canWrite('lineup')) return; const r=luFind(id); if(!r) return;
+  if(!confirm((r.model||'이 모델')+' 행을 삭제할까요?')) return;
+  forkLineup = forkLineup.filter(x=>x._id!==id); saveLineup(); renderLineup(); toast('삭제했어요'); }
+function luExport(){
+  const cols=[['maker','제조사'],['model','모델명'],['ton','정격하중(톤)'],['volt','차량전압'],['fuel','연료방식'],['gen','세대시리즈'],['tire','타이어방식'],['done','완료여부'],['hyd_now','유압(즉시)'],['hyd_add','유압(추가품후)'],['hyd_note','유압비고'],['elec_now','전장(즉시)'],['elec_add','전장(추가품후)'],['elec_note','전장비고'],['brake','브레이크밸브사양'],['note','비고']];
+  const fname = `지게차라인업_${new Date().toISOString().slice(0,10)}.xlsx`;
+  const data = forkLineup.map(r=>{ const o={}; cols.forEach(([k,h])=> o[h] = (k==='done')?(r[k]?'O':''):(r[k]||'')); return o; });
+  try{
+    if(typeof XLSX==='undefined') throw new Error('no xlsx');
+    const wb=XLSX.utils.book_new(); const ws=XLSX.utils.json_to_sheet(data);
+    ws['!cols']=cols.map(([k])=>({wch: k==='note'||k==='brake'?24:(k==='model'?16:10)}));
+    XLSX.utils.book_append_sheet(wb,ws,'지게차 라인업');
+    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    triggerDownload(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), fname);
+    toast(`지게차 라인업 ${data.length}모델 엑셀로 내려받았어요 ✓`);
+  }catch(e){
+    const escc=v=>{ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+    const lines=[cols.map(c=>c[1]).join(',')]; data.forEach(o=>lines.push(cols.map(c=>escc(o[c[1]])).join(',')));
+    triggerDownload(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'}), fname.replace(/\.xlsx$/,'.csv'));
+    toast(`지게차 라인업 ${data.length}모델 CSV로 내려받았어요 ✓`);
+  }
+}
+
 loadForkCat();
 const FORK_CAT_COLORS = {'클라크':'#0071e3','현대':'#0d9488','두산':'#7d5bed'};
 function fcNorm(s){ return String(s||'').toUpperCase().replace(/[\s\-_/]/g,''); }
@@ -6355,7 +6599,7 @@ function renderMonthlyChart(year){
       const rect = wrap.getBoundingClientRect();
       const list = items[i].slice(0,4).map(p=>`<div class="tt-row">· ${esc(p.name)} — ${fmtMoney(p.amount)}</div>`).join('')
         + (items[i].length>4 ? `<div class="tt-row">외 ${items[i].length-4}건</div>` : '');
-      tt.innerHTML = `<div class="tt-title">${year}년 ${i+1}월 · ${fmtMoney(arr[i])}원</div>${ items[i].length ? list : '<div class="tt-row">해당 월 매출 없음</div>'}`;
+      tt.innerHTML = `<div class="tt-title">${year}년 ${i+1}월 · ${fmtMoney(arr[i])}</div>${ items[i].length ? list : '<div class="tt-row">해당 월 매출 없음</div>'}`;
       tt.style.left = (e.clientX - rect.left) + 'px';
       tt.style.top  = (e.clientY - rect.top - 6) + 'px';
       tt.style.opacity = 1;
@@ -6959,10 +7203,12 @@ function openDetail(id){
     : `<span class="status-badge ${STAGE_BADGE[si]||'badge-pre'}" style="font-size:13px;padding:7px 14px;"><span class="badge-dot"></span>${esc(dispStage(d))}</span>`;
   const st = dealRecvState(d);
   const check = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>';
+  const canMoveStage = (typeof canWrite!=='function') || canWrite('projects');
   const stepper = `<div class="stepper">${STAGES.map((s,i)=>{
     let cls = '';
     if (!lost && si>=0) { if (i < si) cls='done'; else if (i===si) cls='current'; }
-    return `<div class="step ${cls}"><div class="step-node">${cls==='done'?check:i+1}</div><div class="step-label">${s}</div></div>`;
+    const clk = canMoveStage ? ` clickable" onclick="quickStageMove('${s}')" title="클릭하면 이 단계(${s})로 이동` : '';
+    return `<div class="step ${cls}${clk}"><div class="step-node">${cls==='done'?check:i+1}</div><div class="step-label">${s}</div></div>`;
   }).join('')}</div>`;
   $('detailHeader').innerHTML = `
     <div class="detail-title-row">
@@ -6994,7 +7240,7 @@ function openDetail(id){
     <div class="detail-meta">
       <div class="meta-item"><span class="meta-label">담당자</span><span class="meta-value">${esc(d.person||'-')}</span></div>
       <div class="meta-item"><span class="meta-label">제품</span><span class="meta-value">${esc(d.prod||'-')}${d.option_items?` <span style="color:#7b3fb5;font-size:13px;">[${esc(d.option_items)}]</span>`:''}</span></div>
-      <div class="meta-item"><span class="meta-label">금액 (공급가)</span><span class="meta-value">${d.amount?fmtMoney(d.amount)+'원':'-'}</span></div>
+      <div class="meta-item"><span class="meta-label">금액 (공급가)</span><span class="meta-value">${d.amount?fmtMoney(d.amount):'-'}</span></div>
       <div class="meta-item"><span class="meta-label">VAT 포함</span><span class="meta-value">${d.amount?fmtMoney(Math.round(d.amount*1.1))+'원':'-'}</span></div>
       <div class="meta-item"><span class="meta-label">설치 시작일</span><span class="meta-value">${fmtDate(d.close_date)}</span></div>
       <div class="meta-item"><span class="meta-label">설치 완료일</span><span class="meta-value">${fmtDate(d.delivery_date)}</span></div>
@@ -7182,7 +7428,7 @@ function renderPayLedger(d){
 }
 function payAddHint(){
   const v = parseInt($('payAddAmt').value)||0;
-  $('payAddHint').innerHTML = v ? `${fmtMoney(v)}원` : '';
+  $('payAddHint').innerHTML = v ? `${fmtMoney(v)}` : '';
 }
 function addDealPayment(dealId){
   const amt = parseInt($('payAddAmt').value)||0;
@@ -7253,6 +7499,33 @@ async function savePayQuick(){
   finally { btn.disabled = false; btn.textContent = '저장'; }
 }
 
+/* 상세 페이지 단계 스텝퍼 클릭 → 확인(예/아니오) 후 즉시 단계 이동.
+   편집 모달의 단계 변경과 동일한 자동 반영: '세금계산서발행 완료'로 옮기면 발행됨+발행일(오늘)+수금상태 자동 */
+async function quickStageMove(target){
+  const d = deals.find(x=>x.id===currentDealId); if(!d) return;
+  if (typeof canWrite==='function' && !canWrite('projects')) { toast('읽기 권한만 있어 단계를 바꿀 수 없어요', true); return; }
+  const cur = dispStage(d);
+  if (target === cur) { toast('이미 이 단계예요'); return; }
+  if (!confirm(`'${dealTitle(d)}'\n\n「${cur}」 → 「${target}」\n\n이 단계로 이동할까요?`)) return;
+  const today = new Date().toISOString().slice(0,10);
+  const patch = { stage: target, updated_at: new Date().toISOString() };
+  if (target === '세금계산서발행 완료') {
+    patch.tax_invoice_issued = true;                                   // ② 발행됨 자동
+    patch.tax_invoice_date = (d.tax_invoice_date||'').slice(0,10) || today;  // ③ 발행일 = 오늘(기존값 있으면 유지)
+    if ((d.recv_status||'pending') === 'pending') patch.recv_status = 'invoiced';  // ④ 수금상태 자동
+  } else if (target === '세금계산서발행 전') {
+    patch.tax_invoice_issued = false;
+  }
+  try {
+    await sbPatch('deals', d.id, patch);
+    delete patch.updated_at; Object.assign(d, patch);
+    try { if (typeof addActivity==='function') addActivity(d.id, '단계 변경', `${cur} → ${target}`, {source:'issue'}); } catch(e){}
+    toast(`「${target}」 단계로 옮겼어요 ✓ (surepoint 반영)`);
+    openDetail(d.id);
+    if ($('projectsPage').classList.contains('active')) renderProjects();
+    if ($('dashboardPage').classList.contains('active')) renderDashboard();
+  } catch(err){ toast('이동 실패: '+(err&&err.message||err), true); }
+}
 function logKey(h){
   const raw = (h.id!=null) ? ('id'+h.id) : ('dk'+(h.deal_id||'')+'_'+(h.created_at||''));
   return raw.replace(/[^a-zA-Z0-9_]/g,'');
@@ -7405,7 +7678,7 @@ function renderInfo(){
           <div class="di-sec-h"><span class="di-sec-ic">📦</span> 제품·일정</div>
           <div class="di-kv">
             <div class="k">제품</div><div class="v">${esc(d.prod||'-')}</div>
-            <div class="k">수량·단가</div><div class="v">${d.qty?esc(d.qty)+'대':'-'}${d.unit_price?' · '+fmtMoney(d.unit_price)+'원':''}</div>
+            <div class="k">수량·단가</div><div class="v">${d.qty?esc(d.qty)+'대':'-'}${d.unit_price?' · '+fmtMoney(d.unit_price):''}</div>
             ${(()=>{const fl=getDealForkList(d.id);
               if(!fl.length) return `<div class="k">🚜 지게차</div><div class="v">-</div>`;
               return fl.map((f,i)=>`<div class="k">🚜 지게차${fl.length>1?' '+(i+1):''}</div><div class="v">${f.maker?'<b>'+esc(f.maker)+'</b>':''}${f.model?' '+esc(f.model):''}${f.power?' · '+esc(f.power):''}${(!f.maker&&!f.model&&!f.power)?'-':''}</div>`).join('');})()}
@@ -8769,182 +9042,228 @@ function triggerDownload(blob, filename){
    ① 설치 진행중: 설치 시작했는데 아직 '설치중' (대상월 말까지 시작, 현재도 설치중)
    ② 출고·계산서 미발행: 대상월 출고 완료인데 세금계산서 미발행
    ③ 설치완료·계산서 미발행: 대상월 설치 완료인데 세금계산서 미발행 */
+/* ===== 경영지원 월간 리포트 — 기준(3분류·월간) 유지 + 월 마감(스냅샷 고정) ===== */
 function mgmtPrevYm(ref){ const d=ref?new Date(ref):new Date(); const p=new Date(d.getFullYear(), d.getMonth()-1, 1); return p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0'); }
+const MGMT_NOTE_LS = 'sp_mgmt_report_note';
+function mgmtNotes(){ try{ return JSON.parse(localStorage.getItem(MGMT_NOTE_LS)||'{}'); }catch(e){ return {}; } }
+function setMgmtNote(key, val){ try{ const o=mgmtNotes(); if(val&&String(val).trim()) o[key]=val; else delete o[key]; localStorage.setItem(MGMT_NOTE_LS, JSON.stringify(o)); }catch(e){} }
+const MGMT_REPORT_LS = 'sp_mgmt_report_done';
+const _mgmtProducts = s => Array.isArray(s.products)&&s.products.length ? s.products.map(p=>`${p.name||'제품'}${p.qty?' x'+p.qty:''}`).join(', ') : (s.prod||'');
+/* === 양식 컬럼 정의 (업로드 엑셀 = 설치시작 딜 목록) === */
+const MGMT_COLS = [
+  {k:'stage',h:'단계',w:15,al:'center',bold:true},
+  {k:'co',h:'고객사\n(세금계산서 발행처)',w:19,al:'left'},
+  {k:'site',h:'도입현장',w:26,al:'left'},
+  {k:'prod',h:'제품',w:22,al:'left'},
+  {k:'qty',h:'수량',w:10,al:'center',num:true},
+  {k:'prodPer',h:'제품비(원)',w:13,money:true,blue:true},
+  {k:'feePer',h:'설치비(원)',w:12,money:true,blue:true},
+  {k:'supply',h:'공급가액(원)',w:17.9,money:true,formula:'supply'},
+  {k:'vat',h:'부가세(원)',w:12,money:true,formula:'vat'},
+  {k:'total',h:'합계(부가세 포함)',w:16,money:true,formula:'total',bold:true},
+  {k:'person',h:'담당자',w:9,al:'center'},
+  {k:'start',h:'설치(출고) 시작일',w:18.1,al:'center'},
+  {k:'doneMark',h:'설치 완료',w:13,al:'center'},
+  {k:'inv',h:'세금계산서',w:10,al:'center'},
+  {k:'invDate',h:'세금계산서 발행일',w:20.7,al:'center'},
+  {k:'note',h:'비고',w:42.7,al:'left',note:true},
+];
+const MGMT_TITLE = '프로젝트(딜) — 설치중/설치완료/세금계산서 발행 단계 · 설치 시작일순';
+const MGMT_SHEET = '설치시작 딜 목록';
+/* === 월 마감(스냅샷) 저장소 — 팀 공유 sp_kv:mgmt_closed === */
+const MGMT_CLOSED_LS = 'sp_mgmt_closed';
+/* 10월 고정값 = 참고용 엑셀 그대로 */
+const MGMT_OCT_SEED = [{"stage": "출고완료", "co": "수성F.L", "site": "LG디스플레이", "prod": "AI-S3", "qty": 28, "prodPer": 2200000, "feePer": 0, "supply": 61600000, "vat": 6160000, "total": 67760000, "person": "김다은", "start": "7~10월", "doneMark": "X", "inv": "미발행", "invDate": "", "note": "7월부터 출고가 나갔는데 LG에 설치를 못들어가서 계속 딜레이되고, 수량도 실제 출고수량과 수성에서 입고한 수량이 안맞았음\n이번주 목요일까지 LG에 설치 다 끝난다고 하셨고\n수량 맞춰서 11월 10일 전까지 10월 말일자로\n계산서 발행 요청 올릴 예정"}, {"stage": "출고완료", "co": "수성F.L", "site": "LG디스플레이", "prod": "AI-S0", "qty": 2, "prodPer": 480000, "feePer": 0, "supply": 960000, "vat": 96000, "total": 1056000, "person": "김다은", "start": "9월 28일", "doneMark": "X", "inv": "미발행", "invDate": "", "note": ""}, {"stage": "출고완료", "co": "기전", "site": "LG디스플레이", "prod": "AI-S3", "qty": 10, "prodPer": 2000000, "feePer": 0, "supply": 20000000, "vat": 2000000, "total": 22000000, "person": "김다은", "start": "2026-10-27", "doneMark": "X", "inv": "미발행", "invDate": "", "note": "업체 요청으로 11월 출고분과 함께 11월 말 발행 예정"}, {"stage": "출고완료", "co": "유신상사", "site": "만도", "prod": "AI-S3", "qty": 15, "prodPer": 2150000, "feePer": 0, "supply": 32250000, "vat": 3225000, "total": 35475000, "person": "김다은", "start": "2026-10-15", "doneMark": "X", "inv": "미발행", "invDate": "", "note": "제품은 출고나갔는데 현장에 설치가 안끝나서 설치 완료되는 시점에 계산서 발행 요청하셨음"}, {"stage": "설치완료", "co": "AJ 네트웍스", "site": "심텍", "prod": "AI-S3", "qty": 1, "prodPer": 1950000, "feePer": 500000, "supply": 2450000, "vat": 245000, "total": 2695000, "person": "김다은", "start": "2026-10-16", "doneMark": "O", "inv": "미발행", "invDate": "", "note": "업체 요청으로 11월 말 발행 예정"}, {"stage": "설치완료", "co": "AJ 네트웍스", "site": "심텍", "prod": "AI-S3", "qty": 2, "prodPer": 1950000, "feePer": 500000, "supply": 4900000, "vat": 490000, "total": 5390000, "person": "김다은", "start": "2026-10-28", "doneMark": "O", "inv": "미발행", "invDate": "", "note": "업체 요청으로 11월 말 발행 예정"}, {"stage": "설치완료", "co": "AJ 네트웍스", "site": "중랑구 포스코", "prod": "AI-S2", "qty": 2, "prodPer": 594000, "feePer": 300000, "supply": 1788000, "vat": 178800, "total": 1966800, "person": "김다은", "start": "2026-10-26", "doneMark": "O", "inv": "미발행", "invDate": "", "note": "업체 요청으로 11월 말 발행 예정"}, {"stage": "설치완료", "co": "유신상사", "site": "LG디지털파크", "prod": "AI-S3 VD", "qty": 12, "prodPer": 3800000, "feePer": 0, "supply": 45600000, "vat": 4560000, "total": 50160000, "person": "김다은", "start": "2026-09-21  ~ 2026-10-02", "doneMark": "O", "inv": "미발행", "invDate": "", "note": "LG로 10월 21일 세금계산서 요청 했다가 유신상사로 청구하는 것으로 변경되어 발행 취소처리 완료\nLG에서 유신상사로 지급이 완료 되면 슈어->유신상사로 계산서 발행하기로 함\nLG에서 지급은 4개월정도 걸린다고 함"}];
+function mgmtOctSnapshot(){ return { ym:'2026-10', rows: MGMT_OCT_SEED.slice(), closedAt:'2026-11-01T00:00:00+09:00', closedBy:'참고 엑셀(고정)' }; }
+let mgmtClosed = (function(){ try{ const c=JSON.parse(localStorage.getItem(MGMT_CLOSED_LS)||'null'); if(c && typeof c==='object') return c; }catch(e){} return { '2026-10': mgmtOctSnapshot() }; })();
+function saveMgmtClosed(){ try{ localStorage.setItem(MGMT_CLOSED_LS, JSON.stringify(mgmtClosed)); }catch(e){} if(typeof syncKv==='function') syncKv('mgmt_closed', mgmtClosed); }
+function mgmtIsClosed(ym){ return !!(mgmtClosed && mgmtClosed[ym] && Array.isArray(mgmtClosed[ym].rows)); }
+/* === 기준(그대로 유지): ① 설치 진행중 ② 출고·계산서 미발행 ③ 설치완료·계산서 미발행 === */
 function mgmtReportData(ym){
   ym = ym || mgmtPrevYm();
   const y=+ym.slice(0,4), m=+ym.slice(5,7);
   const ymEnd = ym+'-'+String(new Date(y,m,0).getDate()).padStart(2,'0');
-  const today = new Date();
-  const daysSince = ds => { if(!ds) return ''; const d=new Date(String(ds).slice(0,10)); if(isNaN(d)) return ''; return Math.max(0, Math.round((today - d)/86400000)); };
-  // ① 설치 진행중 (대상월 말까지 설치 시작, 아직 설치중)
-  const cat1 = deals.filter(d=> !isLost(d) && canonStage(d)==='설치중' && (d.close_date||'') && String(d.close_date).slice(0,10) <= ymEnd)
-    .sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)));
-  // ② 출고했는데 계산서 미발행 (대상월 출고 완료)
-  const cat2 = shipments.filter(s=> shipDone(s) && !shipReturned(s) && String(s.ship_date||'').slice(0,7)===ym && !s.tax_invoice_issued)
-    .sort((a,b)=>String(a.ship_date).localeCompare(String(b.ship_date)));
-  // ③ 설치 끝났는데 계산서 미발행 (대상월 설치 완료) — ①에 이미 잡힌 설치중 건은 제외(중복 방지)
+  const cat1 = deals.filter(d=> !isLost(d) && canonStage(d)==='설치중' && (d.close_date||'') && String(d.close_date).slice(0,10) <= ymEnd).sort((a,b)=>String(a.close_date).localeCompare(String(b.close_date)));
+  const cat2 = shipments.filter(s=> shipDone(s) && !shipReturned(s) && String(s.ship_date||'').slice(0,7)===ym && !s.tax_invoice_issued).sort((a,b)=>String(a.ship_date).localeCompare(String(b.ship_date)));
   const cat1Ids = new Set(cat1.map(d=>d.id));
-  const cat3 = deals.filter(d=> !isLost(d) && String(d.delivery_date||'').slice(0,7)===ym && !dealInvoiced(d) && !cat1Ids.has(d.id))
-    .sort((a,b)=>String(a.delivery_date).localeCompare(String(b.delivery_date)));
-  // 비고(사유) — 사용자가 미리보기에서 입력한 값(브라우저 저장)
-  const notes = mgmtNotes();
-  const nv = (nk,id)=> notes[ym+'|'+nk+'|'+id] || '';
-  // 표시 컬럼 (요청 지정) + 행 매핑 (끝에 비고 컬럼 추가)
-  const products = s => Array.isArray(s.products)&&s.products.length ? s.products.map(p=>`${p.name||'제품'}${p.qty?' x'+p.qty:''}`).join(', ') : (s.prod||'');
-  const vat = n => Math.round((Number(n)||0)*1.1);
-  const NOTE = {h:'비고(사유)',k:'note',w:30,note:true};
-  const COLS1 = [{h:'고객사',k:'co',w:18},{h:'도입현장',k:'site',w:22},{h:'제품명',k:'prod',w:16},{h:'수량',k:'qty',w:8,num:true},{h:'설치 시작일',k:'start',w:14,num:true},{h:'공급가(원)',k:'amt',w:15,money:true},{h:'부가세포함(원)',k:'vat',w:16,money:true},NOTE];
-  const COLS2 = [{h:'출고일',k:'date',w:14,num:true},{h:'건명',k:'name',w:34},{h:'제품',k:'prod',w:26},{h:'부가세포함(원)',k:'vat',w:16,money:true},NOTE];
-  const COLS3 = [{h:'고객사',k:'co',w:18},{h:'도입현장',k:'site',w:22},{h:'제품',k:'prod',w:16},{h:'설치 완료일',k:'done',w:14,num:true},{h:'공급가(원)',k:'amt',w:15,money:true},{h:'부가세포함(원)',k:'vat',w:16,money:true},NOTE];
-  const m1 = d=>({ _id:d.id, co:d.co||'', site:d.site||'', prod:d.prod||'', qty:dealTotalQty(d)||0, start:(d.close_date||'').slice(0,10), amt:Number(d.amount)||0, vat:vat(d.amount), note:nv('cat1',d.id) });
-  const m2 = s=>({ _id:s.id, date:(s.ship_date||'').slice(0,10), name:s.name||'', prod:products(s), vat:vat(shipNet(s)), note:nv('cat2',s.id) });
-  const m3 = d=>({ _id:d.id, co:d.co||'', site:d.site||'', prod:d.prod||'', done:(d.delivery_date||'').slice(0,10), amt:Number(d.amount)||0, vat:vat(d.amount), note:nv('cat3',d.id) });
-  return { ym, ymEnd,
-    cats: [
-      { key:'설치 진행중', nk:'cat1', desc:'설치 시작했는데 아직 설치중', rows:cat1, cols:COLS1, data:cat1.map(m1), amt:cat1.reduce((s,d)=>s+(Number(d.amount)||0),0) },
-      { key:'출고·계산서 미발행', nk:'cat2', desc:ym+' 출고 완료인데 세금계산서 미발행', rows:cat2, cols:COLS2, data:cat2.map(m2), amt:cat2.reduce((s,x)=>s+shipNet(x),0) },
-      { key:'설치완료·계산서 미발행', nk:'cat3', desc:ym+' 설치 완료인데 세금계산서 미발행', rows:cat3, cols:COLS3, data:cat3.map(m3), amt:cat3.reduce((s,d)=>s+(Number(d.amount)||0),0) },
-    ] };
+  const cat3 = deals.filter(d=> !isLost(d) && String(d.delivery_date||'').slice(0,7)===ym && !dealInvoiced(d) && !cat1Ids.has(d.id)).sort((a,b)=>String(a.delivery_date).localeCompare(String(b.delivery_date)));
+  const notes = mgmtNotes(); const nv=(nk,id)=> notes[ym+'|'+nk+'|'+id]||''; const vat=n=>Math.round((Number(n)||0)*1.1);
+  const NOTE={h:'비고(사유)',k:'note',w:30,note:true};
+  const COLS1=[{h:'고객사',k:'co',w:18},{h:'도입현장',k:'site',w:22},{h:'제품명',k:'prod',w:16},{h:'수량',k:'qty',w:8,num:true},{h:'설치 시작일',k:'start',w:14,num:true},{h:'공급가(원)',k:'amt',w:15,money:true},{h:'부가세포함(원)',k:'vat',w:16,money:true},NOTE];
+  const COLS2=[{h:'출고일',k:'date',w:14,num:true},{h:'건명',k:'name',w:34},{h:'제품',k:'prod',w:26},{h:'부가세포함(원)',k:'vat',w:16,money:true},NOTE];
+  const COLS3=[{h:'고객사',k:'co',w:18},{h:'도입현장',k:'site',w:22},{h:'제품',k:'prod',w:16},{h:'설치 완료일',k:'done',w:14,num:true},{h:'공급가(원)',k:'amt',w:15,money:true},{h:'부가세포함(원)',k:'vat',w:16,money:true},NOTE];
+  const m1=d=>({_id:d.id,co:d.co||'',site:d.site||'',prod:d.prod||'',qty:dealTotalQty(d)||0,start:(d.close_date||'').slice(0,10),amt:Number(d.amount)||0,vat:vat(d.amount),note:nv('cat1',d.id)});
+  const m2=s=>({_id:s.id,date:(s.ship_date||'').slice(0,10),name:s.name||'',prod:_mgmtProducts(s),vat:vat(shipNet(s)),note:nv('cat2',s.id)});
+  const m3=d=>({_id:d.id,co:d.co||'',site:d.site||'',prod:d.prod||'',done:(d.delivery_date||'').slice(0,10),amt:Number(d.amount)||0,vat:vat(d.amount),note:nv('cat3',d.id)});
+  return { ym, ymEnd, cats:[
+    {key:'설치 진행중',nk:'cat1',desc:'설치 시작했는데 아직 설치중',rows:cat1,cols:COLS1,data:cat1.map(m1),amt:cat1.reduce((s,d)=>s+(Number(d.amount)||0),0)},
+    {key:'출고·계산서 미발행',nk:'cat2',desc:ym+' 출고 완료인데 세금계산서 미발행',rows:cat2,cols:COLS2,data:cat2.map(m2),amt:cat2.reduce((s,x)=>s+shipNet(x),0)},
+    {key:'설치완료·계산서 미발행',nk:'cat3',desc:ym+' 설치 완료인데 세금계산서 미발행',rows:cat3,cols:COLS3,data:cat3.map(m3),amt:cat3.reduce((s,d)=>s+(Number(d.amount)||0),0)},
+  ]};
 }
-/* 비고(사유) 저장 — 브라우저(localStorage), 월·분류·건ID 단위 */
-const MGMT_NOTE_LS = 'sp_mgmt_report_note';
-function mgmtNotes(){ try{ return JSON.parse(localStorage.getItem(MGMT_NOTE_LS)||'{}'); }catch(e){ return {}; } }
-function setMgmtNote(key, val){ try{ const o=mgmtNotes(); if(val&&String(val).trim()) o[key]=val; else delete o[key]; localStorage.setItem(MGMT_NOTE_LS, JSON.stringify(o)); }catch(e){} }
-const MGMT_REPORT_LS = 'sp_mgmt_report_done';   // 'YYYY-MM'(이번달) 저장 = 이번달치 다운로드 완료
+function mgmtUnit(d){
+  const items=(typeof getDealItems==='function')?(getDealItems(d.id)||[]):[];
+  let qty=(typeof dealTotalQty==='function'?dealTotalQty(d):0)||d.qty||0; let prodPer=0,feePer=0;
+  if(items.length){ const iQty=items.reduce((s,it)=>s+(+it.qty||0),0); if(!qty)qty=iQty; const base=qty||iQty||1;
+    prodPer=Math.round(items.reduce((s,it)=>s+((+it.unit||0)*(+it.qty||0)),0)/base); feePer=Math.round(items.reduce((s,it)=>s+((+it.fee||0)*(+it.qty||0)),0)/base);
+  } else { if(d.unit_price)prodPer=+d.unit_price; else if(d.amount&&qty)prodPer=Math.round((+d.amount)/qty); }
+  return {qty:qty||0,prodPer:prodPer||0,feePer:feePer||0};
+}
+/* 3분류 → 양식 행 (설치 시작일순) · 마감 전(실시간) 계산용 */
+function mgmtExportRows(ym){
+  const rep=mgmtReportData(ym); const notes=mgmtNotes(); const rows=[];
+  rep.cats[0].rows.forEach(d=>{ const u=mgmtUnit(d); rows.push({stage:'출고완료',co:d.co||'',site:d.site||'',prod:d.prod||'',qty:u.qty,prodPer:u.prodPer,feePer:u.feePer,supply:(u.prodPer+u.feePer)*u.qty,person:d.person||'',start:(d.close_date||'').slice(0,10),doneMark:'X',inv:dealInvoiced(d)?'발행':'미발행',invDate:(d.tax_invoice_date||'').slice(0,10),note:notes[ym+'|cat1|'+d.id]||''}); });
+  rep.cats[1].rows.forEach(s=>{ const qty=(Array.isArray(s.products)&&s.products.length)?s.products.reduce((a,p)=>a+(+p.qty||0),0):(s.qty||0); const supply=shipNet(s); const per=qty?Math.round(supply/qty):supply; rows.push({stage:'출고완료',co:s.co||'',site:s.name||'',prod:_mgmtProducts(s),qty:qty||1,prodPer:per,feePer:0,supply,person:s.person||'',start:(s.ship_date||'').slice(0,10),doneMark:'X',inv:'미발행',invDate:'',note:notes[ym+'|cat2|'+s.id]||''}); });
+  rep.cats[2].rows.forEach(d=>{ const u=mgmtUnit(d); rows.push({stage:'설치완료',co:d.co||'',site:d.site||'',prod:d.prod||'',qty:u.qty,prodPer:u.prodPer,feePer:u.feePer,supply:(u.prodPer+u.feePer)*u.qty,person:d.person||'',start:(d.delivery_date||d.close_date||'').slice(0,10),doneMark:'O',inv:dealInvoiced(d)?'발행':'미발행',invDate:(d.tax_invoice_date||'').slice(0,10),note:notes[ym+'|cat3|'+d.id]||''}); });
+  rows.forEach(r=>{ r.vat=Math.round(r.supply*0.1); r.total=r.supply+r.vat; });
+  rows.sort((a,b)=>String(a.start||'').localeCompare(String(b.start||'')));
+  return rows;
+}
+/* 리포트에 실제 쓰는 행: 마감된 달이면 고정 스냅샷, 아니면 실시간 */
+function mgmtRows(ym){ return mgmtIsClosed(ym) ? mgmtClosed[ym].rows.slice() : mgmtExportRows(ym); }
+/* === 월 마감 / 해제 === */
+function mgmtCloseMonth(ym){
+  const rows=mgmtExportRows(ym);
+  if(!rows.length){ toast('마감할 건이 없어요', true); return; }
+  if(!confirm(`${ym} 경영지원 리포트를 마감할까요?\n\n지금 값(${rows.length}건)으로 고정되고, 이후 딜을 수정해도 이 달 자료는 바뀌지 않습니다.\n(해제는 관리자만 가능)`)) return;
+  mgmtClosed[ym]={ ym, rows, closedAt:new Date().toISOString(), closedBy:(authUser()?authUser().id:'') };
+  saveMgmtClosed(); toast(`${ym} 리포트를 마감했어요 ✓ (자료 고정)`);
+  $('mgmtReportBody').innerHTML=mgmtReportPreview(ym); renderMgmtBanner();
+}
+function mgmtReopenMonth(ym){
+  if(typeof spIsAdmin==='function' && !spIsAdmin()){ toast('마감 해제는 관리자만 할 수 있어요', true); return; }
+  if(!confirm(`${ym} 마감을 해제할까요?\n\n해제하면 다시 실시간 계산값으로 돌아가고, 고정돼 있던 자료는 사라집니다.`)) return;
+  delete mgmtClosed[ym]; saveMgmtClosed(); toast(`${ym} 마감을 해제했어요`);
+  $('mgmtReportBody').innerHTML=mgmtReportPreview(ym); renderMgmtBanner();
+}
 async function downloadMgmtReport(ym){
-  const rep = mgmtReportData(ym);
-  const total = rep.cats.reduce((s,c)=>s+c.rows.length,0);
-  if (!total){ toast('해당 월에 해당하는 미완료 건이 없어요', true); return; }
-  const fname = `경영지원_월간리포트_${rep.ym}기준_${new Date().toISOString().slice(0,10)}.xlsx`;
-  const titles = ['① 설치 진행중 (아직 설치중)','② 출고·계산서 미발행','③ 설치완료·계산서 미발행'];
-  const tabs   = ['① 설치 진행중','② 출고 계산서미발행','③ 설치완료 계산서미발행'];
-  const NAVY='FF1F3A5F', BLUE='FF2563EB', ZEBRA='FFF4F7FC', LINE='FFD8E0EC', INK='FF1F2430';
+  ym = ym || mgmtPrevYm();
+  const closed = mgmtIsClosed(ym);
+  const rows = mgmtRows(ym);
+  if(!rows.length){ toast('해당 월에 해당하는 건이 없어요', true); return; }
+  const fname=`경영지원_월간리포트_${ym}기준${closed?'_마감본':''}_${new Date().toISOString().slice(0,10)}.xlsx`;
+  const today=new Date().toISOString().slice(0,10);
+  const LINE='FFD2D2D7',HEAD='FF1D1D1F',TOTALBG='FFF5F5F7',BLUE='FF0000FF',INK='FF1D1D1F',ORANGE='FFF79646',GREEN='FF9BBB59';
   try{
     if(typeof ExcelJS==='undefined') throw new Error('ExcelJS 미로드');
-    const wb = new ExcelJS.Workbook(); wb.creator='surepoint';
-    const border = { top:{style:'thin',color:{argb:LINE}}, left:{style:'thin',color:{argb:LINE}}, bottom:{style:'thin',color:{argb:LINE}}, right:{style:'thin',color:{argb:LINE}} };
-    // ── 요약 시트 ──
-    const sumCols=[{h:'구분',k:'t',w:34},{h:'건수',k:'n',w:10,num:true},{h:'공급가 합계(원)',k:'amt',w:18,money:true},{h:'부가세포함 합계(원)',k:'vat',w:20,money:true}];
-    const sumData=rep.cats.map((c,i)=>({t:titles[i], n:c.rows.length, amt:c.amt, vat:Math.round(c.amt*1.1)}));
-    sumData.push({t:'합계', n:total, amt:rep.cats.reduce((s,c)=>s+c.amt,0), vat:Math.round(rep.cats.reduce((s,c)=>s+c.amt,0)*1.1)});
-    styleSheet(wb.addWorksheet('요약'), `경영지원 월간 리포트 · ${rep.ym} 기준`, sumCols, sumData, {totalRow:true});
-    // ── 분류별 시트 3개 ──
-    rep.cats.forEach((c,i)=>{ styleSheet(wb.addWorksheet(tabs[i]), `${titles[i]} · ${rep.ym}`, c.cols.map(x=>({h:x.h,k:x.k,w:x.w,num:x.num,money:x.money})), c.data, {totalRow:true}); });
-    const buf = await wb.xlsx.writeBuffer();
+    const wb=new ExcelJS.Workbook(); wb.creator='surepoint';
+    const ws=wb.addWorksheet(MGMT_SHEET,{views:[{state:'frozen',ySplit:4}]}); const nc=MGMT_COLS.length;
+    const border={top:{style:'thin',color:{argb:LINE}},left:{style:'thin',color:{argb:LINE}},bottom:{style:'thin',color:{argb:LINE}},right:{style:'thin',color:{argb:LINE}}};
+    ws.mergeCells(1,1,1,nc); const t=ws.getCell(1,1); t.value=MGMT_TITLE; t.font={bold:true,size:13,color:{argb:INK}}; t.alignment={vertical:'middle',horizontal:'left'}; ws.getRow(1).height=24;
+    ws.mergeCells(2,1,2,nc); const s2=ws.getCell(2,1); s2.value=`${ym} 기준${closed?' · ✅ 마감본(고정)':''} · 총 ${rows.length}건 · 공급가 합계 ${rows.reduce((a,r)=>a+(+r.supply||0),0).toLocaleString()}원`; s2.font={size:10,color:{argb:closed?'FF15803D':'FF86868B'}}; s2.alignment={vertical:'middle',horizontal:'left'}; ws.getRow(2).height=18;
+    ws.getRow(3).height=6;
+    const hr=ws.getRow(4);
+    MGMT_COLS.forEach((c,i)=>{ const cell=hr.getCell(i+1); cell.value=c.h; cell.font={bold:true,size:10,color:{argb:'FFFFFFFF'}}; cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:HEAD}}; cell.alignment={horizontal:'center',vertical:'middle',wrapText:true}; });
+    hr.height=30;
+    rows.forEach((row,ri)=>{ const R=5+ri, r=ws.getRow(R);
+      MGMT_COLS.forEach((c,ci)=>{ const cell=r.getCell(ci+1);
+        if(c.formula==='supply') cell.value={formula:`(F${R}+G${R})*E${R}`};
+        else if(c.formula==='vat') cell.value={formula:`H${R}*0.1`};
+        else if(c.formula==='total') cell.value={formula:`H${R}+I${R}`};
+        else { const v=row[c.k]; cell.value=(v===''||v==null)?'':v; }
+        cell.border=border; cell.font={size:10,color:{argb:INK},bold:!!c.bold};
+        if(c.blue) cell.font={size:10,color:{argb:BLUE}};
+        if(c.k==='stage') cell.font={size:10,bold:true,color:{argb:row.stage==='출고완료'?ORANGE:GREEN}};
+        if(c.money){ cell.numFmt='#,##0'; cell.alignment={horizontal:'right',vertical:'middle'}; }
+        else if(c.num){ cell.alignment={horizontal:'center',vertical:'middle'}; }
+        else if(c.note){ cell.alignment={horizontal:'left',vertical:'middle',wrapText:true}; }
+        else cell.alignment={horizontal:c.al||'left',vertical:'middle',wrapText:(c.k==='co')};
+      });
+      r.height=Math.min(90,Math.max(20,Math.ceil(((row.note||'').length||1)/22)*15));
+    });
+    const TR=5+rows.length,last=4+rows.length,tr=ws.getRow(TR);
+    MGMT_COLS.forEach((c,ci)=>{ const cell=tr.getCell(ci+1); cell.border=border; cell.font={bold:true,size:10,color:{argb:INK}}; cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:TOTALBG}};
+      if(c.k==='prod'){ cell.value='합계'; cell.alignment={horizontal:'right',vertical:'middle'}; }
+      else if(c.k==='qty'){ cell.value={formula:`SUM(E5:E${last})`}; cell.numFmt='#,##0'; cell.alignment={horizontal:'center',vertical:'middle'}; }
+      else if(c.k==='prodPer'){ cell.value={formula:`SUM(F5:F${last})`}; cell.numFmt='#,##0'; cell.alignment={horizontal:'right',vertical:'middle'}; }
+      else if(c.k==='supply'){ cell.value={formula:`SUM(H5:H${last})`}; cell.numFmt='#,##0'; cell.alignment={horizontal:'right',vertical:'middle'}; }
+      else if(c.k==='vat'){ cell.value={formula:`SUM(I5:I${last})`}; cell.numFmt='#,##0'; cell.alignment={horizontal:'right',vertical:'middle'}; }
+      else if(c.k==='total'){ cell.value={formula:`SUM(J5:J${last})`}; cell.numFmt='#,##0'; cell.alignment={horizontal:'right',vertical:'middle'}; }
+    });
+    tr.height=30;
+    MGMT_COLS.forEach((c,i)=>{ ws.getColumn(i+1).width=c.w; });
+    const buf=await wb.xlsx.writeBuffer();
     triggerDownload(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), fname);
-    toast(`경영지원 리포트 ${total}건 엑셀로 내려받았어요 ✓`);
+    toast(`경영지원 리포트 ${rows.length}건 엑셀로 내려받았어요 ✓${closed?' (마감 고정본)':''}`);
   }catch(e){
-    // ExcelJS 실패 시 CSV(섹션 구분)로 폴백
-    try{
-      const esc = v => { v=String(v??''); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
-      const lines=['[요약]','구분,건수,공급가합계,부가세포함합계'];
-      rep.cats.forEach((c,i)=>lines.push([esc(titles[i]),c.rows.length,c.amt,Math.round(c.amt*1.1)].join(',')));
-      rep.cats.forEach((c,i)=>{ lines.push('', '['+tabs[i]+']'); const hdr=c.cols.map(x=>x.h); lines.push(hdr.join(','));
-        if(c.data.length) c.data.forEach(r=>lines.push(c.cols.map(x=>esc(r[x.k])).join(','))); else lines.push('(해당 건 없음)'); });
+    try{ const escc=v=>{ v=String(v==null?'':v).replace(/\n/g,' '); return /[",]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+      const lines=[MGMT_TITLE, `${ym} 기준${closed?' · 마감본(고정)':''} · 총 ${rows.length}건`, '', MGMT_COLS.map(c=>c.h.replace(/\n/g,' ')).join(',')];
+      rows.forEach(r=>lines.push(MGMT_COLS.map(c=>escc(r[c.k])).join(',')));
+      const sum=k=>rows.reduce((a,r)=>a+(+r[k]||0),0);
+      lines.push(['','','','합계',sum('qty'),sum('prodPer'),'',sum('supply'),sum('vat'),sum('total'),'','','','','',''].join(','));
       triggerDownload(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'}), fname.replace(/\.xlsx$/,'.csv'));
-      toast(`경영지원 리포트 ${total}건 CSV로 내려받았어요 ✓ (엑셀에서 열려요)`);
+      toast(`경영지원 리포트 ${rows.length}건 CSV로 내려받았어요 ✓`);
     }catch(e2){ toast('다운로드 실패: '+e.message, true); return; }
   }
   try{ localStorage.setItem(MGMT_REPORT_LS, new Date().toISOString().slice(0,7)); }catch(e){}
   renderMgmtBanner();
-  // ── 시트 스타일 헬퍼 ──
-  function styleSheet(ws, title, cols, data, opt){
-    opt = opt||{};
-    const nc = cols.length;
-    const border = { top:{style:'thin',color:{argb:LINE}}, left:{style:'thin',color:{argb:LINE}}, bottom:{style:'thin',color:{argb:LINE}}, right:{style:'thin',color:{argb:LINE}} };
-    // 제목 줄 (병합)
-    ws.mergeCells(1,1,1,nc);
-    const tc=ws.getCell(1,1); tc.value=title; tc.font={bold:true,size:13,color:{argb:INK}}; tc.alignment={vertical:'middle',horizontal:'left'};
-    ws.getRow(1).height=26;
-    // 헤더 줄
-    const hr=ws.getRow(2);
-    cols.forEach((c,i)=>{ const cell=hr.getCell(i+1); cell.value=c.h; cell.font={bold:true,color:{argb:'FFFFFFFF'},size:11}; cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:NAVY}}; cell.alignment={horizontal:'center',vertical:'middle'}; cell.border=border; });
-    hr.height=22;
-    // 데이터
-    if(!data.length){ const r=ws.getRow(3); ws.mergeCells(3,1,3,nc); const c=r.getCell(1); c.value='해당 건 없음'; c.alignment={horizontal:'center'}; c.font={color:{argb:'FF97A0AD'},italic:true}; c.border=border; }
-    data.forEach((row,ri)=>{
-      const r=ws.getRow(ri+3);
-      cols.forEach((c,ci)=>{ const cell=r.getCell(ci+1); let v=row[c.k]; cell.value=(v===''||v==null)?'':v;
-        cell.border=border; cell.font={size:11,color:{argb:INK}};
-        if(c.money){ cell.numFmt='#,##0'; cell.alignment={horizontal:'right',vertical:'middle'}; }
-        else if(c.num){ cell.alignment={horizontal:'center',vertical:'middle'}; }
-        else if(c.note){ cell.alignment={horizontal:'left',vertical:'middle',wrapText:true}; }
-        else cell.alignment={horizontal:'left',vertical:'middle'};
-        if(ri%2===1) cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:ZEBRA}};
-      });
-      r.height=19;
-    });
-    // 합계 줄 (money 컬럼 합산)
-    if(opt.totalRow && data.length){
-      const tr=ws.getRow(data.length+3);
-      cols.forEach((c,ci)=>{ const cell=tr.getCell(ci+1); cell.border=border; cell.font={bold:true,color:{argb:INK},size:11}; cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEAF0FA'}};
-        if(ci===0){ cell.value='합계'; cell.alignment={horizontal:'left'}; }
-        else if(c.money){ cell.value=data.reduce((s,r)=>s+(Number(r[c.k])||0),0); cell.numFmt='#,##0'; cell.alignment={horizontal:'right'}; }
-        else if(c.num && c.k!=='qty'){ cell.alignment={horizontal:'center'}; }
-        else if(c.k==='qty'){ cell.value=data.reduce((s,r)=>s+(Number(r[c.k])||0),0); cell.alignment={horizontal:'center'}; }
-      });
-      tr.height=20;
-    }
-    // 컬럼 폭 + 틀 고정(제목+헤더)
-    cols.forEach((c,i)=>{ ws.getColumn(i+1).width=c.w||14; });
-    ws.views=[{state:'frozen', ySplit:2}];
-  }
 }
-function openMgmtReport(){
-  const def = mgmtPrevYm();
-  $('mgmtReportBody').innerHTML = mgmtReportPreview(def);
-  $('mgmtReportModal').classList.add('active'); document.body.classList.add('modal-open');
-}
+function openMgmtReport(){ const def=mgmtPrevYm(); $('mgmtReportBody').innerHTML=mgmtReportPreview(def); $('mgmtReportModal').classList.add('active'); document.body.classList.add('modal-open'); }
 function closeMgmtReport(){ $('mgmtReportModal').classList.remove('active'); document.body.classList.remove('modal-open'); }
+function mgmtYmPicker(ym){ return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+    <span style="font-size:13px;font-weight:700;color:var(--text-secondary);">대상 월</span>
+    <input type="month" id="mgmtReportYm" value="${ym}" onchange="$('mgmtReportBody').innerHTML=mgmtReportPreview(this.value)" style="height:36px;border:1px solid var(--border);border-radius:9px;padding:0 10px;font-size:13px;font-family:inherit;">
+    <span style="font-size:12px;color:var(--text-tertiary);">※ 매월 1일에 지난달 기준으로 받으면 돼요</span></div>`; }
 function mgmtReportPreview(ym){
-  const rep = mgmtReportData(ym);
-  const total = rep.cats.reduce((s,c)=>s+c.rows.length,0);
-  const card = (n,c)=>`<div style="flex:1;min-width:150px;border:1px solid var(--border);border-radius:12px;padding:13px 15px;background:${c.rows.length?'#fff7ed':'var(--bg-subtle)'};">
+  const comma=v=>(Number(v)||0).toLocaleString('ko-KR');
+  if(mgmtIsClosed(ym)){
+    const snap=mgmtClosed[ym], rows=snap.rows||[];
+    const sumSupply=rows.reduce((a,r)=>a+(+r.supply||0),0), sumTotal=rows.reduce((a,r)=>a+(+r.total||0),0);
+    const th=MGMT_COLS.map(c=>`<th style="padding:7px 8px;background:#1d1d1f;color:#fff;border:1px solid #333;font-size:11px;font-weight:700;white-space:nowrap;text-align:center;">${esc(c.h).replace(/\n/g,'<br>')}</th>`).join('');
+    const body=rows.map(r=>`<tr>`+MGMT_COLS.map(c=>{ let v=r[c.k]; if(c.money) v=comma(v);
+        const sc = c.k==='stage'?('color:'+(r.stage==='출고완료'?'#f79646':'#9bbb59')+';font-weight:700;'):(c.blue?'color:#0000ff;':(c.bold?'font-weight:700;':''));
+        const ta=c.money?'right':(c.num||c.al==='center'?'center':'left');
+        return `<td style="padding:5px 8px;border:1px solid var(--border);font-size:12px;white-space:${c.note?'normal':'nowrap'};text-align:${ta};${sc}">${esc(String(v==null?'':v))}</td>`;
+      }).join('')+`</tr>`).join('');
+    const foot=`<tr style="background:#f5f5f7;font-weight:700;">`+MGMT_COLS.map(c=>{ let v='';
+        if(c.k==='prod')v='합계'; else if(c.k==='qty')v=comma(rows.reduce((a,r)=>a+(+r.qty||0),0)); else if(c.k==='prodPer')v=comma(rows.reduce((a,r)=>a+(+r.prodPer||0),0));
+        else if(c.k==='supply')v=comma(sumSupply); else if(c.k==='vat')v=comma(rows.reduce((a,r)=>a+(+r.vat||0),0)); else if(c.k==='total')v=comma(sumTotal);
+        return `<td style="padding:6px 8px;border:1px solid var(--border);font-size:12px;text-align:${c.k==='prod'?'right':(c.money?'right':'center')};">${v}</td>`; }).join('')+`</tr>`;
+    const closedDate=(snap.closedAt||'').slice(0,10);
+    const admin=(typeof spIsAdmin==='function')?spIsAdmin():true;
+    return mgmtYmPicker(ym)+
+      `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f0fbf3;border:1px solid #bfe3c9;border-radius:10px;padding:11px 14px;margin-bottom:12px;">
+        <span style="font-size:13px;font-weight:800;color:#15803d;">🔒 ${esc(ym)} 마감 완료 — 자료 고정됨</span>
+        <span style="font-size:12px;color:var(--text-secondary);">마감일 ${esc(closedDate)} · 처리 ${esc(snap.closedBy||'-')} · 총 ${rows.length}건</span>
+        ${admin?`<button class="btn btn-secondary btn-sm" style="margin-left:auto;color:#b45309;border-color:#f3d6a8;" onclick="mgmtReopenMonth('${ym}')">🔓 마감 해제 (관리자)</button>`:`<span style="margin-left:auto;font-size:11.5px;color:var(--text-tertiary);">해제는 관리자만 가능</span>`}
+      </div>
+      <div style="font-size:12px;color:#15803d;margin-bottom:8px;">이 달은 마감되어 <b>고정된 자료</b>로 표시·다운로드됩니다. 원본 딜을 수정해도 이 숫자는 바뀌지 않아요.</div>
+      <div style="max-height:50vh;overflow:auto;border:1px solid var(--border);border-radius:8px;margin-bottom:16px;"><table style="width:100%;border-collapse:collapse;min-width:1400px;"><thead><tr>${th}</tr></thead><tbody>${body}${foot}</tbody></table></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;" onclick="downloadMgmtReport('${ym}'); closeMgmtReport();">📥 ${esc(ym)} 마감본 엑셀 다운로드 (${rows.length}건)</button>`;
+  }
+  // 마감 전(실시간) — 3분류 기준
+  const rep=mgmtReportData(ym); const total=rep.cats.reduce((s,c)=>s+c.rows.length,0);
+  const card=(n,c)=>`<div style="flex:1;min-width:150px;border:1px solid var(--border);border-radius:12px;padding:13px 15px;background:${c.rows.length?'#fff7ed':'var(--bg-subtle)'};">
       <div style="font-size:12px;font-weight:800;color:${c.rows.length?'#c2410c':'var(--text-tertiary)'};">${n} ${esc(c.key)}</div>
       <div style="font-size:24px;font-weight:800;margin-top:6px;">${c.rows.length}<span style="font-size:12px;color:var(--text-tertiary);font-weight:700;"> 건</span></div>
       <div style="font-size:11.5px;color:var(--text-tertiary);font-weight:600;margin-top:3px;">${esc(c.desc)}</div>
-      <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-top:5px;">${fmtMoney(c.amt)}</div>
+      <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-top:5px;">${fmtMoney(c.amt)}</div></div>`;
+  const noteInput=(nk,id,val)=>`<input type="text" value="${esc(val)}" placeholder="사유 입력" oninput="setMgmtNote('${rep.ym}|${nk}|${id}', this.value)" style="width:100%;min-width:150px;border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px;font-family:inherit;background:#fffdf4;">`;
+  const tbl=(n,c)=>{ const cols=c.cols;
+    const th=cols.map(x=>`<th style="padding:7px 9px;background:var(--bg-subtle);border:1px solid var(--border);font-size:11.5px;font-weight:800;color:var(--text-secondary);white-space:nowrap;text-align:${x.money?'right':(x.note?'left':(x.num?'center':'left'))};">${esc(x.h)}</th>`).join('');
+    const bd=c.data.length?c.data.map(r=>`<tr>`+cols.map(x=>{ if(x.note) return `<td style="padding:4px 6px;border:1px solid var(--border);">${noteInput(c.nk,r._id,r.note)}</td>`; let v=r[x.k]; if(x.money)v=comma(v); return `<td style="padding:6px 9px;border:1px solid var(--border);font-size:12px;white-space:nowrap;text-align:${x.money?'right':(x.num?'center':'left')};">${esc(String(v==null?'':v))}</td>`; }).join('')+`</tr>`).join('')
+      :`<tr><td colspan="${cols.length}" style="padding:12px;text-align:center;color:var(--text-tertiary);border:1px solid var(--border);font-size:12px;">해당 건 없음</td></tr>`;
+    return `<div style="margin-top:15px;"><div style="font-size:13px;font-weight:800;color:var(--text-primary);margin-bottom:6px;">${n} ${esc(c.key)} <span style="color:var(--text-tertiary);font-weight:700;">· ${c.rows.length}건</span></div><div style="overflow-x:auto;border-radius:8px;"><table style="width:100%;border-collapse:collapse;"><thead><tr>${th}</tr></thead><tbody>${bd}</tbody></table></div></div>`; };
+  return mgmtYmPicker(ym)+
+    `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">${rep.cats.map((c,i)=>card(['①','②','③'][i],c)).join('')}</div>
+    <div style="font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;margin-bottom:2px;font-weight:600;">✏️ 비고(사유)는 아래 표에서 바로 입력하면 저장돼요 — 다운로드하는 엑셀(설치시작 딜 목록 양식)에도 그대로 들어갑니다.</div>
+    <div style="max-height:40vh;overflow:auto;padding:2px 2px 4px;margin:4px -2px 16px;">${rep.cats.map((c,i)=>tbl(['①','②','③'][i],c)).join('')}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-secondary" style="flex:1;justify-content:center;padding:13px;${total?'':'opacity:.5;pointer-events:none;'}" onclick="downloadMgmtReport('${ym}')">📥 엑셀 다운로드 (양식 · ${total}건)</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center;padding:13px;${total?'':'opacity:.5;pointer-events:none;'}" onclick="mgmtCloseMonth('${ym}')">🔒 ${esc(ym)} 마감하기 (자료 고정)</button>
     </div>`;
-  const comma = v => (Number(v)||0).toLocaleString('ko-KR');
-  const noteInput = (nk,id,val)=>`<input type="text" value="${esc(val)}" placeholder="사유 입력" oninput="setMgmtNote('${rep.ym}|${nk}|${id}', this.value)" style="width:100%;min-width:150px;border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px;font-family:inherit;background:#fffdf4;">`;
-  const tbl = (n,c)=>{
-    const cols=c.cols;
-    const th = cols.map(x=>`<th style="padding:7px 9px;background:var(--bg-subtle);border:1px solid var(--border);font-size:11.5px;font-weight:800;color:var(--text-secondary);white-space:nowrap;text-align:${x.money?'right':(x.note?'left':(x.num?'center':'left'))};">${esc(x.h)}</th>`).join('');
-    const body = c.data.length ? c.data.map(r=>`<tr>`+cols.map(x=>{
-        if(x.note) return `<td style="padding:4px 6px;border:1px solid var(--border);">${noteInput(c.nk,r._id,r.note)}</td>`;
-        let v=r[x.k]; if(x.money) v=comma(v);
-        return `<td style="padding:6px 9px;border:1px solid var(--border);font-size:12px;white-space:nowrap;text-align:${x.money?'right':(x.num?'center':'left')};">${esc(String(v==null?'':v))}</td>`;
-      }).join('')+`</tr>`).join('')
-      : `<tr><td colspan="${cols.length}" style="padding:12px;text-align:center;color:var(--text-tertiary);border:1px solid var(--border);font-size:12px;">해당 건 없음</td></tr>`;
-    return `<div style="margin-top:15px;">
-        <div style="font-size:13px;font-weight:800;color:var(--text-primary);margin-bottom:6px;">${n} ${esc(c.key)} <span style="color:var(--text-tertiary);font-weight:700;">· ${c.rows.length}건</span></div>
-        <div style="overflow-x:auto;border-radius:8px;"><table style="width:100%;border-collapse:collapse;">
-          <thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>
-      </div>`;
-  };
-  return `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-      <span style="font-size:13px;font-weight:700;color:var(--text-secondary);">대상 월</span>
-      <input type="month" id="mgmtReportYm" value="${rep.ym}" onchange="$('mgmtReportBody').innerHTML=mgmtReportPreview(this.value)" style="height:36px;border:1px solid var(--border);border-radius:9px;padding:0 10px;font-size:13px;font-family:inherit;">
-      <span style="font-size:12px;color:var(--text-tertiary);">※ 매월 1일에 지난달 기준으로 받으면 돼요</span>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">${rep.cats.map((c,i)=>card(['①','②','③'][i],c)).join('')}</div>
-    <div style="font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 12px;margin-bottom:2px;font-weight:600;">✏️ 비고(사유)는 아래 표에서 바로 입력하면 저장돼요 — 다운로드하는 엑셀에도 그대로 들어갑니다.</div>
-    <div style="max-height:44vh;overflow:auto;padding:2px 2px 4px;margin:4px -2px 16px;">${rep.cats.map((c,i)=>tbl(['①','②','③'][i],c)).join('')}</div>
-    <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;${total?'':'opacity:.5;pointer-events:none;'}" onclick="downloadMgmtReport($('mgmtReportYm').value); closeMgmtReport();">📥 ${esc(rep.ym)} 경영지원 리포트 엑셀 다운로드 (${total}건)</button>`;
 }
-/* 월초 자동 안내: 이번 달에 아직 리포트를 안 받았으면 재무 페이지에 배너 */
 function renderMgmtBanner(){
-  const el = $('mgmtReportBanner'); if(!el) return;
+  const el=$('mgmtReportBanner'); if(!el) return;
   let done=''; try{ done=localStorage.getItem(MGMT_REPORT_LS)||''; }catch(e){}
-  const curMonth = new Date().toISOString().slice(0,7);
-  const prev = mgmtPrevYm();
-  const rep = mgmtReportData(prev);
-  const total = rep.cats.reduce((s,c)=>s+c.rows.length,0);
+  const curMonth=new Date().toISOString().slice(0,7); const prev=mgmtPrevYm();
+  const closed=mgmtIsClosed(prev);
+  const total=closed?mgmtClosed[prev].rows.length:mgmtReportData(prev).cats.reduce((s,c)=>s+c.rows.length,0);
   if (done===curMonth || !total){ el.innerHTML=''; return; }
-  el.innerHTML = `<div style="display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#eef4ff,#f5f0ff);border:1px solid #cdd8f5;border-radius:12px;padding:13px 16px;margin-bottom:16px;flex-wrap:wrap;">
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#eef4ff,#f5f0ff);border:1px solid #cdd8f5;border-radius:12px;padding:13px 16px;margin-bottom:16px;flex-wrap:wrap;">
       <span style="font-size:22px;">📊</span>
-      <div style="min-width:0;"><div style="font-size:13.5px;font-weight:800;color:#1d4ed8;">${esc(prev)} 경영지원 월간 리포트가 준비됐어요 · 총 ${total}건</div>
-        <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600;margin-top:2px;">설치 진행중 ${rep.cats[0].rows.length} · 출고 계산서미발행 ${rep.cats[1].rows.length} · 설치완료 계산서미발행 ${rep.cats[2].rows.length}</div></div>
+      <div style="min-width:0;"><div style="font-size:13.5px;font-weight:800;color:#1d4ed8;">${esc(prev)} 경영지원 월간 리포트 · 총 ${total}건${closed?' · 🔒 마감됨':''}</div>
+        <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600;margin-top:2px;">${closed?'마감 고정본':'설치 진행중·출고 미발행·설치완료 미발행 집계'}</div></div>
       <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="openMgmtReport()">리포트 보기 · 다운로드</button>
     </div>`;
 }
@@ -9188,7 +9507,7 @@ function calcNoAmount(){
   const u = parseFloat($('noUnit').value)||0;
   if (q>0 && u>0) $('noAmount').value = Math.round(q*u);
   const a = parseInt($('noAmount').value)||0;
-  $('noAmountHint').innerHTML = a ? `<b>${fmtMoney(a)}원</b> · VAT 포함 ${fmtMoney(Math.round(a*1.1))}원` : '';
+  $('noAmountHint').innerHTML = a ? `<b>${fmtMoney(a)}</b> · VAT 포함 ${fmtMoney(Math.round(a*1.1))}` : '';
 }
 async function saveNewOrder(){
   const src = deals.find(x=>x.id===currentDealId); if(!src) return;
@@ -9556,7 +9875,11 @@ function spNormUsers(obj){
     const u = obj[id]; if (!u || !u.hash || !u.salt) return;
     out[id] = { name: u.name||id, salt: u.salt, hash: u.hash,
       role: u.role || (['ljh','kde'].includes(id) ? 'admin' : 'user'),
-      pnl: (u.pnl === undefined) ? id === 'ljh' : !!u.pnl };
+      pnl: (u.pnl === undefined) ? id === 'ljh' : !!u.pnl,
+      // perms: { 메뉴키: 'r' | 'rw' } · 키 없으면 숨김. perms 자체가 없으면(레거시 계정) 기본 전체 접근.
+      perms: (u.perms && typeof u.perms === 'object') ? u.perms : undefined,
+      // pwPlain: 관리자 열람용 평문 비번(설정·변경 시 저장). 기존 계정은 해시만 있어 비어 있음.
+      pwPlain: u.pwPlain || '' };
   });
   return out;
 }
@@ -9579,13 +9902,144 @@ async function spSaveUsers(){
 }
 function spIsAdmin(){ const u = authUser(); return !!u && SP_USERS[u.id] && SP_USERS[u.id].role === 'admin'; }
 function spCanPnl(){ const u = authUser(); return !!u && SP_USERS[u.id] && !!SP_USERS[u.id].pnl; }
+/* ===== 메뉴 영역/서브메뉴 권한 레지스트리 =====
+   area: 영업관리 / 품질관리 / 생산관리 / 연구관리 / 전사 공통
+   권한 3단계: 읽기·쓰기('rw') · 읽기('r') · 숨김(없음) */
+const SP_AREAS = [
+  { key:'sales',   label:'영업관리' },
+  { key:'quality', label:'품질관리' },
+  { key:'prod',    label:'생산관리' },
+  { key:'rnd',     label:'연구관리' },
+  { key:'common',  label:'전사 공통' },
+];
+const SP_MENUS = [
+  { key:'dashboard', area:'sales',   label:'실적 현황',        nav:'navDashboard', page:'dashboard' },
+  { key:'projects',  area:'sales',   label:'프로젝트(딜) 관리', nav:'navProjects',  page:'projects' },
+  { key:'install',   area:'sales',   label:'설치 실적',        nav:'navInstall',   page:'install' },
+  { key:'finance',   area:'sales',   label:'수금·재무',        nav:'navFinance',   page:'finance' },
+  { key:'pnl',       area:'sales',   label:'손익 분석',        nav:'navPnl',       page:'pnl',    needPnl:true },
+  { key:'as',        area:'quality', label:'A/S 관리',         nav:'navAs',        page:'as' },
+  { key:'ship',      area:'prod',    label:'출고·납품 관리',    nav:'navShip',      page:'ship' },
+  { key:'inventory', area:'prod',    label:'재고 관리',         nav:'navInventory', page:'inventory' },
+  { key:'team',      area:'prod',    label:'설치팀 현황',       nav:'navTeam',      page:'team' },
+  { key:'lineup',    area:'rnd',     label:'지게차 라인업',     nav:'navLineup',    page:'lineup' },
+  { key:'worklog',   area:'common',  label:'일일 업무일지',     nav:'navWorklog',   page:'worklog' },
+  { key:'calendar',  area:'common',  label:'캘린더',           nav:'navCalendar',  page:'calendar' },
+  { key:'members',   area:'common',  label:'회원·권한 관리',    nav:'navMembers',   page:'members', adminOnly:true },
+];
+function spMenu(key){ return SP_MENUS.find(m=>m.key===key); }
+function spMenuByPage(page){ return SP_MENUS.find(m=>m.page===page); }
+/* 특정 사용자(su)의 메뉴 권한: 'rw' | 'r' | '' (숨김) */
+function userPerm(su, key){
+  if (!su) return '';
+  if (su.role === 'admin') return 'rw';                 // 관리자는 전체 읽기·쓰기
+  const m = spMenu(key);
+  if (m && m.adminOnly) return '';                      // 회원·권한 관리는 관리자 전용
+  if (m && m.needPnl && !su.pnl) return '';             // 손익 분석은 손익 권한 필요
+  if (!su.perms) return 'rw';                           // 레거시 계정(perms 없음): 기본 전체 접근
+  const p = su.perms[key];
+  return (p === 'rw' || p === 'r') ? p : '';            // 지정 없으면 숨김
+}
+/* 현재 로그인 사용자의 메뉴 권한 */
+function menuPerm(key){ const u = authUser(); if (!u) return ''; return userPerm(SP_USERS[u.id], key); }
+function canRead(key){ return menuPerm(key) !== ''; }
+function canWrite(key){ return menuPerm(key) === 'rw'; }
+function firstAllowedPage(){
+  const m = SP_MENUS.find(x=>menuPerm(x.key)!=='' && !x.adminOnly);
+  return m ? m.page : null;
+}
 function applyRoleMenus(){
-  try { $('navPnl').style.display = spCanPnl() ? '' : 'none'; } catch(e){}
-  try { $('navMembers').style.display = spIsAdmin() ? '' : 'none'; } catch(e){}
+  // 1) 서브메뉴 표시/숨김
+  SP_MENUS.forEach(m=>{ const el=$(m.nav); if(el) el.style.display = (menuPerm(m.key)!=='') ? '' : 'none'; });
+  // 2) 영역(상위 라벨) 표시: 그 영역에 보이는 서브메뉴가 하나라도 있을 때만
+  SP_AREAS.forEach(a=>{
+    const any = SP_MENUS.some(m=>m.area===a.key && menuPerm(m.key)!=='');
+    const box = $('area-'+a.key); if(box) box.style.display = any ? '' : 'none';
+  });
+  // 3) 현재 열린 페이지 접근 권한 재확인 — 없으면 허용된 첫 페이지로, 있으면 읽기전용 상태 반영
   try {
-    if ($('pnlPage').classList.contains('active') && !spCanPnl()) showPage('dashboard');
-    if ($('membersPage').classList.contains('active') && !spIsAdmin()) showPage('dashboard');
+    const cur = SP_MENUS.find(m=>$(m.page+'Page') && $(m.page+'Page').classList.contains('active'));
+    if (cur){
+      const p = menuPerm(cur.key);
+      if (p===''){ const fb=firstAllowedPage(); if(fb) showPage(fb); }
+      else applyPageReadonly(cur.page+'Page', p==='r');
+    }
   } catch(e){}
+}
+/* 읽기 전용 적용: 'r' 권한으로 연 페이지는 입력·저장을 막고 안내 배너를 띄움 */
+function applyPageReadonly(pageId, readonly){
+  const el = $(pageId); if(!el) return;
+  el.classList.toggle('sp-ro', !!readonly);
+  let ban = el.querySelector(':scope > .sp-ro-ban');
+  if (readonly){
+    if(!ban){ ban=document.createElement('div'); ban.className='sp-ro-ban';
+      ban.innerHTML='👁 읽기 전용 — 이 메뉴는 열람 권한만 있어요. 입력·수정·저장은 되지 않습니다.';
+      el.insertBefore(ban, el.firstChild); }
+  } else if (ban){ ban.remove(); }
+}
+/* ===== [이관 예정] 4개 기능 페이지 — 1단계는 안내 스캐폴드, 다음 단계에서 실제 구축 ===== */
+function spScaffold(o){
+  const cols = (o.cols&&o.cols.length) ? `<div style="margin-top:16px;"><div style="font-size:12.5px;font-weight:800;color:var(--text-secondary);margin-bottom:7px;">예정 구성 / 컬럼</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${o.cols.map(c=>`<span style="font-size:12px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:999px;padding:4px 10px;color:var(--text-secondary);">${esc(c)}</span>`).join('')}</div></div>` : '';
+  return `<div class="page-header"><div><h1 class="page-title">${esc(o.title)}</h1><p class="page-subtitle">${esc(o.sub||'')}</p></div></div>
+    <div class="section-card">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <span style="font-size:12px;font-weight:800;color:#1d4ed8;background:#eef4ff;border:1px solid #cdd8f5;border-radius:999px;padding:4px 11px;">${esc(o.area)}</span>
+        <span style="font-size:12px;font-weight:800;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:4px 11px;">🚧 구축 예정 · 업무일지에서 이관</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-secondary);line-height:1.75;">${o.desc}</div>
+      ${cols}
+      <div style="margin-top:16px;font-size:12px;color:var(--text-tertiary);border-top:1px solid var(--border);padding-top:12px;">※ 다음 단계에서 업무일지(surepoint-worklog) 데이터를 이관하여 실제 기능으로 구축합니다. 지금은 메뉴 구조·권한 확인용 화면입니다.</div>
+    </div>`;
+}
+function renderInstall(){ const el=$('installRoot'); if(!el) return; el.innerHTML = spScaffold({
+  area:'영업관리', title:'설치 실적', sub:'실제 설치 건의 지역 매핑 + 실적 대장 (업무일지 이관)',
+  desc:'설치 완료 건을 전국 지도에 표시하고, 상담일·설치일·고객·차량모델·설치팀별로 실적을 관리합니다. 엑셀 업로드/다운로드와 주소 지오코딩을 지원합니다. 메인 대시보드의 딜·출고 데이터와 연계 검토 예정.',
+  cols:['상담일','설치일','고객명','고객연락처','설치주소','차량모델','설치모델','정부지원','영업담당자','설치팀','CS1','CS2','비고','위치(지도)'] }); }
+function renderTeam(){ const el=$('teamRoot'); if(!el) return; el.innerHTML = spScaffold({
+  area:'생산관리', title:'설치팀 현황', sub:'설치 협력사 인력의 지역 담당 배치도 (업무일지 이관)',
+  desc:'설치 협력사(예: AJ솔루션테크)의 파트·담당자가 맡은 전국 시·군·구를 색상 지도와 목록으로 관리합니다. 담당자별 담당 지역을 지도에서 지정합니다.',
+  cols:['업체','설치팀(파트)','인원','대표 연락처','담당자','연락처','거점·구역','담당 지역(지도)','메모'] }); }
+/* renderLineup → 실제 구현은 fork_lineup 기능 블록에 있음 */
+function renderWorklog(){ const el=$('worklogRoot'); if(!el) return; el.innerHTML = spScaffold({
+  area:'전사 공통', title:'일일 업무일지', sub:'영업부·개발부 공동 일일 보드 (업무일지 이관)',
+  desc:'부서별 월간 목표, 출장·인원부재 주간 그리드(인원 × 요일 × 당일/명일 × 시간대 + 코멘트), 개인 주간 목표를 실시간 공동편집으로 관리합니다.',
+  cols:['부서 탭(전체/영업부/개발부/나만)','월간 목표','출장·부재 주간 그리드','시간대(09–11/11–14/14–16/16–18)','코멘트(이니셜)','개인 주간 목표'] }); }
+/* ===== 메뉴 권한 매트릭스 (관리자 전용) ===== */
+function permMatrixHtml(){
+  const me = authUser() ? authUser().id : null;
+  const ids = Object.keys(SP_USERS).sort((a,b)=> (SP_USERS[a].role==='admin'?0:1)-(SP_USERS[b].role==='admin'?0:1) || a.localeCompare(b));
+  const menuCols = SP_MENUS.filter(m=>!m.adminOnly);   // 회원·권한 관리는 관리자 고정이라 제외
+  const head = `<tr><th style="position:sticky;left:0;background:var(--bg-subtle);z-index:1;">사용자</th>${menuCols.map(m=>`<th style="font-size:11px;white-space:nowrap;">${esc(m.label)}</th>`).join('')}</tr>`;
+  const body = ids.map(id=>{
+    const u = SP_USERS[id], admin = u.role==='admin';
+    const cells = menuCols.map(m=>{
+      if (admin) return `<td style="text-align:center;color:#1d4ed8;font-weight:700;font-size:11px;">전체</td>`;
+      if (m.needPnl && !u.pnl) return `<td style="text-align:center;color:var(--text-tertiary);font-size:11px;">–</td>`;
+      const cur = userPerm(u, m.key);   // 레거시 계정은 실제 접근(전체)을 그대로 표시
+      return `<td style="text-align:center;"><select class="form-input" style="padding:4px 6px;font-size:11.5px;min-width:74px" onchange="memSetPerm('${id}','${m.key}',this.value)">
+        <option value=""${cur===''?' selected':''}>숨김</option>
+        <option value="r"${cur==='r'?' selected':''}>읽기</option>
+        <option value="rw"${cur==='rw'?' selected':''}>읽기·쓰기</option></select></td>`;
+    }).join('');
+    return `<tr><td style="position:sticky;left:0;background:#fff;font-weight:700;white-space:nowrap;">${esc(id)} <span style="color:var(--text-tertiary);font-weight:500;">${esc(u.name)}</span>${admin?' <span class="pnl-pill dir">관리자</span>':''}</td>${cells}</tr>`;
+  }).join('');
+  return `<div class="section-card" style="margin-top:18px;">
+    <div class="section-title" style="margin-bottom:4px;">🔐 메뉴 접근 권한</div>
+    <div class="section-desc" style="margin-bottom:12px;">사용자별로 메뉴마다 <b>숨김 / 읽기 / 읽기·쓰기</b>를 지정해요 · 바꾸면 바로 저장됩니다 · 관리자는 전체 접근이며, 한 영역의 메뉴가 모두 숨김이면 그 영역 자체가 안 보입니다.</div>
+    <div style="overflow-x:auto;"><table class="data-table" style="min-width:720px;"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+  </div>`;
+}
+async function memSetPerm(id, key, val){
+  const u = SP_USERS[id]; if(!u || !spIsAdmin()) return;
+  // 레거시 계정(perms 없음)은 현재 '전체 접근' 상태를 명시적으로 고정한 뒤 바꿔야
+  // 한 칸만 바꿔도 나머지가 갑자기 숨김이 되는 일이 없음
+  if(!u.perms || typeof u.perms!=='object'){
+    u.perms = {};
+    SP_MENUS.forEach(m=>{ if(m.adminOnly) return; if(m.needPnl && !u.pnl) return; u.perms[m.key]='rw'; });
+  }
+  if(val==='r'||val==='rw') u.perms[key]=val; else delete u.perms[key];
+  if(await spSaveUsers()) toast('권한을 저장했어요');
+  if(id===(authUser()&&authUser().id)) applyRoleMenus();
 }
 function spRandSalt(){ const a = new Uint8Array(8); crypto.getRandomValues(a); return Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(''); }
 function renderMembers(){
@@ -9600,7 +10054,7 @@ function renderMembers(){
       <td><select class="form-input" style="padding:6px 9px;font-size:13px;max-width:120px" ${self?'disabled title="본인 권한은 바꿀 수 없어요"':''} onchange="memSet('${id}','role',this.value)">
         <option value="admin"${u.role==='admin'?' selected':''}>관리자</option><option value="user"${u.role!=='admin'?' selected':''}>일반</option></select></td>
       ${showPnl?`<td style="text-align:center"><input type="checkbox" ${u.pnl?'checked':''} ${self?'disabled title="본인 접근 권한은 바꿀 수 없어요"':''} onchange="memSet('${id}','pnl',this.checked)"></td>`:''}
-      <td><button class="btn btn-secondary btn-sm" onclick="memPw('${id}')">비밀번호 변경</button></td>
+      <td>${pwCellHtml(id)}</td>
       <td>${self?'':`<button class="btn btn-secondary btn-sm" style="color:var(--status-critical);border-color:#f3c0c0" onclick="memDel('${id}')">삭제</button>`}</td></tr>`;
   }).join('');
   $('membersBody').innerHTML = `
@@ -9618,9 +10072,19 @@ function renderMembers(){
         <select class="form-input" id="memNewRole" style="max-width:110px"><option value="user">일반</option><option value="admin">관리자</option></select>
         <button class="btn btn-primary btn-sm" onclick="memAdd()">추가</button>
       </div>
-    </div>`;
+    </div>` + permMatrixHtml();
 }
 function adminCount(){ return Object.values(SP_USERS).filter(u=>u.role==='admin').length; }
+/* 비밀번호 열람 셀(관리자 전용) — 평문은 설정·변경 시점부터 저장되어 보임 */
+function pwCellHtml(id){
+  const u = SP_USERS[id]; if(!u) return '';
+  const pv = u.pwPlain || '';
+  const shown = pv
+    ? `<input id="pw-${id}" type="password" value="${esc(pv)}" readonly style="width:96px;border:1px solid var(--border);border-radius:6px;padding:5px 7px;font-size:12px;background:#f8fafc;font-family:inherit;"><button class="btn btn-secondary btn-sm" style="padding:5px 8px;" onclick="pwToggle('${id}')" title="보기/숨기기">👁</button>`
+    : `<span style="font-size:11.5px;color:var(--text-tertiary);">해시만 저장됨<br>(변경 시 표시)</span>`;
+  return `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${shown}<button class="btn btn-secondary btn-sm" onclick="memPw('${id}')">변경</button></div>`;
+}
+function pwToggle(id){ const el=$('pw-'+id); if(!el) return; el.type = (el.type==='password') ? 'text' : 'password'; }
 async function memSet(id, k, v){
   const u = SP_USERS[id]; if (!u || !spIsAdmin()) return;
   if (k==='role' && v!=='admin' && u.role==='admin' && adminCount()<=1){ toast('관리자는 최소 1명 있어야 해요', true); renderMembers(); return; }
@@ -9638,7 +10102,7 @@ async function memAdd(){
   if (!name) { toast('이름을 입력해 주세요', true); return; }
   if (pw.length < 4) { toast('비밀번호는 4자 이상으로 입력해 주세요', true); return; }
   const salt = spRandSalt();
-  SP_USERS[id] = { name, salt, hash: await spHash(salt + pw), role, pnl:false };
+  SP_USERS[id] = { name, salt, hash: await spHash(salt + pw), role, pnl:false, perms:{}, pwPlain: pw };  // 신규 계정은 기본 전체 숨김 — 관리자가 메뉴 권한을 열어줘야 보임
   if (await spSaveUsers()) toast(`${name} 계정을 추가했어요`);
   renderMembers();
 }
@@ -9648,8 +10112,9 @@ async function memPw(id){
   if (pw === null) return;
   if (pw.trim().length < 4) { toast('비밀번호는 4자 이상으로 입력해 주세요', true); return; }
   const salt = spRandSalt();
-  u.salt = salt; u.hash = await spHash(salt + pw.trim());
+  u.salt = salt; u.hash = await spHash(salt + pw.trim()); u.pwPlain = pw.trim();
   if (await spSaveUsers()) toast(`${u.name} 비밀번호를 바꿨어요`);
+  renderMembers();
 }
 async function memDel(id){
   const u = SP_USERS[id]; if (!u || !spIsAdmin()) return;
