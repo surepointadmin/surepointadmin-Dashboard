@@ -2687,9 +2687,25 @@
                         </div>
                         <div class="form-hint" style="margin-top:9px;">체크하면 이 건은 <b>매출 0원 · 세금계산서 발행 대상 제외</b>로 처리돼요 (설치·실적 집계는 그대로 유지). 추후 청구할 금액을 미리 입력해 둘 수 있어요. 해제하면 정상 매출로 전환돼요.</div>
                         <div class="datewrap hide" id="edDemoBillWrap">
-                            <label class="form-label" style="color:#1a6b7c;">청구 예정 금액 <span style="color:var(--text-tertiary);font-weight:500;">(추후 청구용 · 원)</span></label>
-                            <input type="number" min="0" class="form-input" id="edDemoBill" placeholder="예: 12000000" style="max-width:260px;border-color:#9ecfd6;">
-                            <div class="form-hint">지금은 매출에 반영되지 않아요 · 프로젝트 상세와 수정창에서만 보여요</div>
+                            <div class="form-row">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" style="color:#0d9488;">제품 가격 (원)</label>
+                                    <input type="number" min="0" class="form-input" id="edDemoProd" placeholder="예: 10000000" style="border-color:#9ecfd6;" oninput="updateDemoSum()">
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" style="color:#0d9488;">설치비 (원)</label>
+                                    <input type="number" min="0" class="form-input" id="edDemoFee" placeholder="예: 2000000" style="border-color:#9ecfd6;" oninput="updateDemoSum()">
+                                </div>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed #9ecfd6;">
+                                <span style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">청구 예정 합계</span>
+                                <div style="text-align:right;"><div id="edDemoSum" style="font-size:16px;font-weight:800;color:#0d9488;">0원</div><div id="edDemoSumVat" style="font-size:10.5px;color:var(--text-tertiary);font-weight:600;"></div></div>
+                            </div>
+                            <div class="form-group" style="margin-top:12px;margin-bottom:0;">
+                                <label class="form-label" style="color:#0d9488;">비고</label>
+                                <input type="text" class="form-input" id="edDemoNote" placeholder="예: 데모 후 추가 3대 확정 시 설치비 포함 일괄 청구" style="border-color:#9ecfd6;">
+                            </div>
+                            <div class="form-hint" style="margin-top:8px;">지금은 매출에 반영되지 않아요 · 프로젝트 상세와 수정창에서만 보여요</div>
                         </div>
                     </div>
                 </div>
@@ -3922,15 +3938,19 @@ function saveDealPayout(){ try { localStorage.setItem(DPAYOUT_LS_KEY, JSON.strin
 function getDealPayout(id){ return dealPayout[id] || {amount:0, due:'', paid:false, paidDate:''}; }
 function setDealPayout(id, obj){ const a=Number(obj.amount)||0, due=(obj.due||'').trim(), paid=!!obj.paid, paidDate=(obj.paidDate||'').trim();
   if (a||due||paid||paidDate) dealPayout[id] = {amount:a, due, paid, paidDate}; else delete dealPayout[id]; saveDealPayout(); }
-/* 무상 데모 — 팀 공유(sp_kv deal_demo). { dealId: { bill:청구예정금액 } } · 키 존재 = 무상데모.
+/* 무상 데모 — 팀 공유(sp_kv deal_demo). { dealId: { prod:제품가격, fee:설치비, note:비고 } } · 키 존재 = 무상데모.
+   (레거시 { bill } 호환: prod/fee 없으면 bill을 제품가격으로 간주)
    무상데모는 매출 0 + 세금계산서 발행 대상 제외, 설치·실적 집계는 유지, 청구예정은 상세·수정창에서만 노출. */
 const DDEMO_LS_KEY = 'sp_deal_demo_v1';
 let dealDemo = {};
 try { const r = localStorage.getItem(DDEMO_LS_KEY); if (r) dealDemo = JSON.parse(r) || {}; } catch(e){}
 function saveDealDemo(){ try { localStorage.setItem(DDEMO_LS_KEY, JSON.stringify(dealDemo)); } catch(e){} syncKv('deal_demo', dealDemo); }
 function isDemo(d){ return !!(d && dealDemo[d.id]); }
-function demoBill(d){ const o = d && dealDemo[d.id]; return o ? (Number(o.bill)||0) : 0; }
-function setDealDemo(id, on, bill){ if (on) dealDemo[id] = { bill: Number(bill)||0 }; else delete dealDemo[id]; saveDealDemo(); }
+function demoProd(d){ const o = d && dealDemo[d.id]; if(!o) return 0; return (o.prod!==undefined||o.fee!==undefined) ? (Number(o.prod)||0) : (Number(o.bill)||0); }
+function demoFee(d){ const o = d && dealDemo[d.id]; return o ? (Number(o.fee)||0) : 0; }
+function demoNote(d){ const o = d && dealDemo[d.id]; return o ? (o.note||'') : ''; }
+function demoBill(d){ return demoProd(d) + demoFee(d); }   // 청구 예정 합계 = 제품가격 + 설치비
+function setDealDemo(id, on, prod, fee, note){ if (on) dealDemo[id] = { prod: Number(prod)||0, fee: Number(fee)||0, note: (note||'').trim() }; else delete dealDemo[id]; saveDealDemo(); }
 /* 설치 완료일(또는 기준일)의 '익월 말' 날짜 (YYYY-MM-DD) */
 function nextMonthEnd(dateStr){ if(!dateStr) return ''; const s=String(dateStr).slice(0,10); const y=+s.slice(0,4), m=+s.slice(5,7); if(!y||!m) return '';
   const ny = m===12 ? y+1 : y, nm = m===12 ? 1 : m+1;        // 익월
@@ -7288,13 +7308,15 @@ function openDetail(id){
       <div class="meta-item"><span class="meta-label">제품</span><span class="meta-value">${esc(d.prod||'-')}${d.option_items?` <span style="color:#7b3fb5;font-size:13px;">[${esc(d.option_items)}]</span>`:''}</span></div>
       ${isDemo(d)
         ? `<div class="meta-item"><span class="meta-label">매출 인식 금액</span><span class="meta-value" style="color:var(--text-tertiary);">0원 · 세금계산서 제외</span></div>
-      <div class="meta-item"><span class="meta-label">청구 예정 금액</span><span class="meta-value" style="color:#1a6b7c;">${demoBill(d)?fmtMoney(demoBill(d))+'원':'미입력'}</span></div>`
+      <div class="meta-item"><span class="meta-label">청구 예정 제품가격</span><span class="meta-value" style="color:#0d9488;">${demoProd(d)?fmtMoney(demoProd(d)):'-'}</span></div>
+      <div class="meta-item"><span class="meta-label">청구 예정 설치비</span><span class="meta-value" style="color:#0d9488;">${demoFee(d)?fmtMoney(demoFee(d)):'-'}</span></div>
+      <div class="meta-item"><span class="meta-label">청구 예정 합계</span><span class="meta-value" style="color:#0d9488;font-weight:800;">${demoBill(d)?fmtMoney(demoBill(d)):'미입력'}${demoBill(d)?` <span style="color:var(--text-tertiary);font-weight:600;font-size:11px;">(VAT 포함 ${fmtMoney(Math.round(demoBill(d)*1.1))})</span>`:''}</span></div>`
         : `<div class="meta-item"><span class="meta-label">금액 (공급가)</span><span class="meta-value">${d.amount?fmtMoney(d.amount):'-'}</span></div>
       <div class="meta-item"><span class="meta-label">VAT 포함</span><span class="meta-value">${d.amount?fmtMoney(Math.round(d.amount*1.1))+'원':'-'}</span></div>`}
       <div class="meta-item"><span class="meta-label">설치 시작일</span><span class="meta-value">${fmtDate(d.close_date)}</span></div>
       <div class="meta-item"><span class="meta-label">설치 완료일</span><span class="meta-value">${fmtDate(d.delivery_date)}</span></div>
     </div>
-    ${isDemo(d)?`<div style="margin-top:12px;background:#edf7f8;border:1px solid #cfe9ec;border-radius:10px;padding:11px 14px;font-size:12.5px;color:#1a6b7c;line-height:1.55;">🆓 <b>무상 데모 설치 건</b>입니다. 세금계산서 발행 대상이 아니며 매출에 집계되지 않습니다. 추가설치 수량 확정 후 금액을 확정하고 <b>정보 수정</b>에서 무상데모를 해제하면 정상 매출로 전환됩니다.</div>`:''}`;
+    ${isDemo(d)?`<div style="margin-top:12px;background:#edf7f8;border:1px solid #cfe9ec;border-radius:10px;padding:11px 14px;font-size:12.5px;color:#1a6b7c;line-height:1.55;">🆓 <b>무상 데모 설치 건</b>입니다. 세금계산서 발행 대상이 아니며 매출에 집계되지 않습니다. 추가설치 수량 확정 후 금액을 확정하고 <b>정보 수정</b>에서 무상데모를 해제하면 정상 매출로 전환됩니다.${demoNote(d)?`<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #cfe9ec;"><b>비고</b> · ${esc(demoNote(d))}</div>`:''}</div>`:''}`;
   renderSettle();
   renderHistory();
   renderInfo();
@@ -9630,6 +9652,13 @@ function setEdDemo(on){
   const dw=$('edDemoBillWrap'); if(dw) dw.classList.toggle('hide', !_edDemoOn);
 }
 function toggleEdDemo(){ setEdDemo(!_edDemoOn); }
+function updateDemoSum(){
+  const prod = parseInt($('edDemoProd') && $('edDemoProd').value,10)||0;
+  const fee  = parseInt($('edDemoFee') && $('edDemoFee').value,10)||0;
+  const sum = prod + fee;
+  if($('edDemoSum')) $('edDemoSum').textContent = fmtMoney(sum);
+  if($('edDemoSumVat')) $('edDemoSumVat').textContent = sum ? ('VAT 포함 '+fmtMoney(Math.round(sum*1.1))) : '';
+}
 let _edShipDone = false;
 function setEdShip(on){ _edShipDone=!!on; const box=$('edShipBox'); if(box){ box.textContent=_edShipDone?'✓':''; box.style.background=_edShipDone?'#15803d':'#fff'; box.style.borderColor=_edShipDone?'#15803d':'var(--border)'; } }
 function toggleEdShip(){ setEdShip(!_edShipDone); }
@@ -9692,7 +9721,10 @@ function openEditModal(){
   $('edNote').value = getDealNote(d.id);
   // 무상 데모
   setEdDemo(isDemo(d));
-  $('edDemoBill').value = demoBill(d) ? demoBill(d) : '';
+  $('edDemoProd').value = demoProd(d) ? demoProd(d) : '';
+  $('edDemoFee').value = demoFee(d) ? demoFee(d) : '';
+  $('edDemoNote').value = demoNote(d) || '';
+  updateDemoSum();
   const inst = getDealInstall(d.id);
   $('edInstallTeam').value = inst.team || '';
   $('edInstallPerson').value = inst.person || '';
@@ -9834,8 +9866,11 @@ async function saveEdit(){
   // 특이사항 (이 브라우저에 저장)
   const noteChanged = $('edNote').value.trim() !== getDealNote(d.id);
   // 무상 데모 (팀 공유 저장)
-  const _demoBillNew = parseInt($('edDemoBill').value,10)||0;
-  const demoChanged = (_edDemoOn !== isDemo(d)) || (_edDemoOn && _demoBillNew !== demoBill(d));
+  const _demoProdNew = parseInt($('edDemoProd').value,10)||0;
+  const _demoFeeNew = parseInt($('edDemoFee').value,10)||0;
+  const _demoNoteNew = ($('edDemoNote').value||'').trim();
+  const _demoBillNew = _demoProdNew + _demoFeeNew;
+  const demoChanged = (_edDemoOn !== isDemo(d)) || (_edDemoOn && (_demoProdNew !== demoProd(d) || _demoFeeNew !== demoFee(d) || _demoNoteNew !== demoNote(d)));
   // 설치팀·설치팀 담당자 (팀 공유 저장 · 영업툴 스키마 영향 없음)
   const curInst = getDealInstall(d.id);
   const iTeam = $('edInstallTeam').value.trim(), iPerson = $('edInstallPerson').value.trim();
@@ -9848,7 +9883,7 @@ async function saveEdit(){
   // 제품 구성 변경 여부
   const itemsChanged = JSON.stringify(_items) !== JSON.stringify(getDealItems(d.id) || []);
   if (!Object.keys(patch).length && !noteChanged && !instChanged && !forkChanged && !itemsChanged && !agencyChanged && !payChanged && !demoChanged) { closeEditModal(); toast('변경된 내용이 없어요'); return; }
-  if (demoChanged) setDealDemo(d.id, _edDemoOn, _demoBillNew);
+  if (demoChanged) setDealDemo(d.id, _edDemoOn, _demoProdNew, _demoFeeNew, _demoNoteNew);
   if (noteChanged) setDealNote(d.id, $('edNote').value);
   if (instChanged) setDealInstall(d.id, iTeam, iPerson);
   if (agencyChanged) setDealAgency(d.id, agName, agRep);
