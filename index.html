@@ -686,8 +686,8 @@
         .badge-as-done   { background: #475569; color: #fff; opacity: 0.85; }
         .badge-repeat    { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
         /* 무상 데모 배지 (🆓 + 청록) */
-        .badge-demo { display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#1a6b7c; background:#e0f2f4; border:1px solid #9ecfd6; border-radius:999px; padding:2px 8px; white-space:nowrap; }
-        .pc-demo-amt { font-size:13.5px; font-weight:800; color:#1a6b7c; letter-spacing:-0.02em; }
+        .badge-demo { display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#fff; background:#0d9488; border:1px solid #0d9488; border-radius:999px; padding:2px 8px; white-space:nowrap; box-shadow:0 1px 3px rgba(13,148,136,0.35); }
+        .pc-demo-amt { font-size:13.5px; font-weight:800; color:#0d9488; letter-spacing:-0.02em; }
         .inflow-tag {
             display: inline-block; padding: 3px 9px; border-radius: 12px;
             font-size: 11px; font-weight: 600;
@@ -2597,21 +2597,6 @@
                         <div style="text-align:right;"><div id="edItemsTotal" style="font-size:17px;font-weight:800;">0원</div><div id="edItemsVat" style="font-size:11px;color:var(--text-tertiary);"></div></div>
                     </div>
                 </div>
-                <div class="form-group">
-                    <div class="tax-block demo-block" id="edDemoBlock">
-                        <div class="tchk" onclick="toggleEdDemo()">
-                            <span class="box" id="edDemoBox"></span>
-                            <span class="tlabel">🆓 무상 데모</span>
-                            <span class="toff" id="edDemoState">아니오</span>
-                        </div>
-                        <div class="form-hint" style="margin-top:9px;">체크하면 이 건은 <b>매출 0원 · 세금계산서 발행 대상 제외</b>로 처리돼요 (설치·실적 집계는 그대로 유지). 추후 청구할 금액을 미리 입력해 둘 수 있어요. 해제하면 정상 매출로 전환돼요.</div>
-                        <div class="datewrap hide" id="edDemoBillWrap">
-                            <label class="form-label" style="color:#1a6b7c;">청구 예정 금액 <span style="color:var(--text-tertiary);font-weight:500;">(추후 청구용 · 원)</span></label>
-                            <input type="number" min="0" class="form-input" id="edDemoBill" placeholder="예: 12000000" style="max-width:260px;border-color:#9ecfd6;">
-                            <div class="form-hint">지금은 매출에 반영되지 않아요 · 프로젝트 상세와 수정창에서만 보여요</div>
-                        </div>
-                    </div>
-                </div>
                 <div class="form-group" style="border-top:1px dashed var(--border);padding-top:14px;">
                     <label class="form-label" style="color:var(--primary);">🚜 지게차 정보</label>
                     <div class="form-row-3">
@@ -2689,6 +2674,22 @@
                 <div class="form-group" style="border-top:1px solid var(--border);margin-top:4px;padding-top:16px;">
                     <label class="form-label">📝 특이사항</label>
                     <textarea class="form-input" id="edNote" rows="2" placeholder="예: 납품 시 사전 연락 필수, 현장 출입 절차 있음 등"></textarea>
+                </div>
+                <div class="form-group" style="border-top:1px solid var(--border);margin-top:4px;padding-top:16px;">
+                    <label class="form-label" style="color:#1a6b7c;">🆓 무상 데모</label>
+                    <div class="tax-block demo-block" id="edDemoBlock">
+                        <div class="tchk" onclick="toggleEdDemo()">
+                            <span class="box" id="edDemoBox"></span>
+                            <span class="tlabel">🆓 무상 데모</span>
+                            <span class="toff" id="edDemoState">아니오</span>
+                        </div>
+                        <div class="form-hint" style="margin-top:9px;">체크하면 이 건은 <b>매출 0원 · 세금계산서 발행 대상 제외</b>로 처리돼요 (설치·실적 집계는 그대로 유지). 추후 청구할 금액을 미리 입력해 둘 수 있어요. 해제하면 정상 매출로 전환돼요.</div>
+                        <div class="datewrap hide" id="edDemoBillWrap">
+                            <label class="form-label" style="color:#1a6b7c;">청구 예정 금액 <span style="color:var(--text-tertiary);font-weight:500;">(추후 청구용 · 원)</span></label>
+                            <input type="number" min="0" class="form-input" id="edDemoBill" placeholder="예: 12000000" style="max-width:260px;border-color:#9ecfd6;">
+                            <div class="form-hint">지금은 매출에 반영되지 않아요 · 프로젝트 상세와 수정창에서만 보여요</div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
