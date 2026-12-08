@@ -689,6 +689,38 @@
         .badge-repeat    { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
         /* 무상 데모 배지 (🆓 + 청록) */
         .badge-demo { display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#fff; background:#0d9488; border:1px solid #0d9488; border-radius:999px; padding:2px 8px; white-space:nowrap; box-shadow:0 1px 3px rgba(13,148,136,0.35); }
+        /* 영업 모먼트 */
+        .mom-blk{border:1px solid var(--border);border-radius:12px;padding:15px 16px;margin-bottom:13px;}
+        .mom-blk:last-child{margin-bottom:0;}
+        .mom-h{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;margin-bottom:12px;}
+        .mom-ico{width:24px;height:24px;border-radius:7px;background:#eef5ff;color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+        .mom-ok{font-size:10.5px;font-weight:800;color:#15803d;background:#e8f5e9;border:1px solid #bfe3c3;border-radius:999px;padding:2px 8px;}
+        .mom-req{font-size:10.5px;font-weight:800;color:var(--status-critical);background:#fdecec;border:1px solid #f6c9c9;border-radius:999px;padding:2px 8px;}
+        .mom-edit{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--primary);cursor:pointer;background:none;border:none;font-family:inherit;padding:0;}
+        .mom-cnt{margin-left:auto;font-size:11px;color:var(--text-tertiary);font-weight:700;}
+        .mom-k{font-size:10.5px;font-weight:700;color:var(--text-tertiary);margin-bottom:4px;}
+        .mom-v{font-size:13px;font-weight:700;}
+        .mom-v.empty{color:var(--status-critical);}
+        .mom-f{margin-bottom:11px;}
+        .mom-f:last-child{margin-bottom:0;}
+        .mom-grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;}
+        .mom-chips{display:flex;flex-wrap:wrap;gap:6px;}
+        .mom-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px;border:1px solid var(--border);color:var(--text-secondary);background:#fff;cursor:pointer;}
+        .mom-chip.on{background:#eef5ff;color:var(--primary);border-color:#9bc0f5;}
+        .mom-row{display:flex;gap:11px;padding:10px 0;border-bottom:1px dashed var(--border);}
+        .mom-row.last{border-bottom:none;}
+        .mom-date{font-size:11px;font-weight:800;color:var(--text-tertiary);width:46px;flex-shrink:0;padding-top:2px;}
+        .mom-type{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:1px 7px;margin-bottom:3px;}
+        .mom-type.t-quote{background:#eef2ff;color:#4338ca;}.mom-type.t-demo{background:#e0f2f4;color:#0d7a86;}.mom-type.t-visit{background:#fff4e6;color:#c2740a;}.mom-type.t-req{background:#f3e8fd;color:#7b3fb5;}.mom-type.t-mail{background:#e8f5e9;color:#2e7d32;}.mom-type.t-etc{background:#eef1f4;color:#55606d;}
+        .mom-cal{display:inline-block;font-size:10px;font-weight:800;color:#c2740a;background:#fff7ed;border:1px solid #ffe0b8;border-radius:6px;padding:1px 7px;margin-left:6px;}
+        .mom-txt{font-size:12.5px;line-height:1.5;}
+        .mom-del{cursor:pointer;color:var(--text-tertiary);font-weight:800;margin-left:auto;align-self:flex-start;font-size:15px;line-height:1;}
+        .mom-txtbox{font-size:12.5px;line-height:1.55;background:var(--bg-subtle);border:1px solid var(--border);border-radius:9px;padding:11px 13px;white-space:pre-wrap;}
+        .mom-addbar{display:grid;grid-template-columns:150px 140px 1fr auto;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);align-items:start;}
+        .mom-warn{display:flex;align-items:center;gap:10px;background:#fdecec;border:1px solid #f6c9c9;border-radius:11px;padding:12px 15px;margin-bottom:14px;}
+        .mom-warn .t{font-size:13px;font-weight:800;color:var(--status-critical);}
+        .mom-warn .s{font-size:11.5px;color:#a53535;margin-top:2px;}
+        @media(max-width:640px){ .mom-addbar{grid-template-columns:1fr 1fr;} .mom-grid2{grid-template-columns:1fr;} }
         .pc-demo-amt { font-size:13.5px; font-weight:800; color:#0d9488; letter-spacing:-0.02em; }
         .inflow-tag {
             display: inline-block; padding: 3px 9px; border-radius: 12px;
@@ -1934,7 +1966,11 @@
                     <div class="tab-item active" data-tab="info" onclick="switchTab('info')">딜 정보</div>
                     <div class="tab-item" data-tab="settle" onclick="switchTab('settle')">정산 현황</div>
                     <div class="tab-item" data-tab="history" onclick="switchTab('history')">진행 기록</div>
+                    <div class="tab-item" data-tab="moment" onclick="switchTab('moment')" id="momentTabBtn">📌 영업 모먼트</div>
                     <div class="tab-item" data-tab="chat" onclick="switchTab('chat')">💬 메모</div>
+                </div>
+                <div class="tab-content" id="momentTab">
+                    <div class="section-card" id="momentCard"></div>
                 </div>
                 <div class="tab-content" id="chatTab">
                     <div class="section-card" style="padding:0;overflow:hidden;">
@@ -3599,6 +3635,9 @@ async function loadKvRemote(){
     // 무상 데모(매출 제외) — 팀 공유
     if (map.deal_demo != null) { dealDemo = map.deal_demo || {}; try{ localStorage.setItem(DDEMO_LS_KEY, JSON.stringify(dealDemo)); }catch(e){} }
     else if (dealDemo && Object.keys(dealDemo).length) { await sbUpsert(KV_TABLE, [{k:'deal_demo', data:dealDemo}], 'k'); }
+    // 영업 모먼트 기록 — 팀 공유
+    if (map.deal_moment != null) { dealMoment = map.deal_moment || {}; try{ localStorage.setItem(DMOMENT_LS_KEY, JSON.stringify(dealMoment)); }catch(e){} }
+    else if (dealMoment && Object.keys(dealMoment).length) { await sbUpsert(KV_TABLE, [{k:'deal_moment', data:dealMoment}], 'k'); }
     // 첨부 파일(사진·PDF) — deal/ship/as 공용
     if (map.attach_files != null) { attachFiles = map.attach_files || {}; try{ localStorage.setItem(AFILES_LS_KEY, JSON.stringify(attachFiles)); }catch(e){} }
     else if (map.deal_files != null) { // 레거시 deal_files → attach_files 이관
@@ -3951,6 +3990,42 @@ function demoFee(d){ const o = d && dealDemo[d.id]; return o ? (Number(o.fee)||0
 function demoNote(d){ const o = d && dealDemo[d.id]; return o ? (o.note||'') : ''; }
 function demoBill(d){ return demoProd(d) + demoFee(d); }   // 청구 예정 합계 = 제품가격 + 설치비
 function setDealDemo(id, on, prod, fee, note){ if (on) dealDemo[id] = { prod: Number(prod)||0, fee: Number(fee)||0, note: (note||'').trim() }; else delete dealDemo[id]; saveDealDemo(); }
+/* ===== 영업 모먼트 기록 — 팀 공유(sp_kv deal_moment) =====
+   { dealId: { path:도입경로, pain:페인포인트, forkCount:지게차전제대수, timing:희망시기,
+               actions:[{id,date,type,text,att,calId}], issue:설치이슈, updated_by, updated_at } }
+   2026-12-01 이후 등록 건은 ①문의성질 ②후속액션(≥1) ③설치이슈 필수. */
+const DMOMENT_LS_KEY = 'sp_deal_moment_v1';
+const MOMENT_REQ_FROM = '2026-12-01';   // 이 날짜(등록일) 이후 건부터 필수
+const MOMENT_PATHS = ['전화문의','소개·추천','전시회','포털 검색(네이버·구글)','인스타그램','블로그','슈어포인트 홈페이지','기존고객','기타'];
+const MOMENT_ACT_TYPES = [
+  {key:'quote', label:'견적서 발송', cls:'t-quote'},
+  {key:'demo',  label:'시연 일정',   cls:'t-demo',  cal:true},
+  {key:'visit', label:'방문 일정',   cls:'t-visit', cal:true},
+  {key:'req',   label:'요구사항 대응', cls:'t-req'},
+  {key:'mail',  label:'메일 회신',   cls:'t-mail'},
+  {key:'etc',   label:'기타',        cls:'t-etc'}
+];
+function momentActType(k){ return MOMENT_ACT_TYPES.find(t=>t.key===k) || MOMENT_ACT_TYPES[MOMENT_ACT_TYPES.length-1]; }
+let dealMoment = {};
+try { const r = localStorage.getItem(DMOMENT_LS_KEY); if (r) dealMoment = JSON.parse(r) || {}; } catch(e){}
+function saveDealMoment(){ try { localStorage.setItem(DMOMENT_LS_KEY, JSON.stringify(dealMoment)); } catch(e){} syncKv('deal_moment', dealMoment); }
+function getDealMoment(id){ const m = dealMoment[id] || {}; if(!Array.isArray(m.actions)) m.actions = []; return m; }
+function setMomentInquiry(id, obj){ const m = getDealMoment(id); m.path=(obj.path||'').trim(); m.pain=(obj.pain||'').trim(); m.forkCount=Number(obj.forkCount)||0; m.timing=(obj.timing||'').trim(); _touchMoment(id, m); }
+function setMomentIssue(id, text){ const m = getDealMoment(id); m.issue=(text||'').trim(); _touchMoment(id, m); }
+function addMomentAction(id, act){ const m = getDealMoment(id); m.actions.push(act); _touchMoment(id, m); }
+function removeMomentAction(id, aid){ const m = getDealMoment(id); m.actions = m.actions.filter(a=>a.id!==aid); _touchMoment(id, m); }
+function _touchMoment(id, m){ const u = (typeof authUser==='function') ? authUser() : null; m.updated_by = (u && u.id) ? u.id : ''; m.updated_at = new Date().toISOString(); dealMoment[id] = m; saveDealMoment(); }
+/* 필수 적용 대상: 실패·보류 아님 + 등록일이 기준일 이상 */
+function momentRequired(d){ if(!d || isLost(d)) return false; const reg=String(d.created_at||'').slice(0,10); return reg && reg >= MOMENT_REQ_FROM; }
+/* 비어있는 필수 블록 라벨 배열 (①문의성질: 도입경로+전제대수 기준, ②후속액션≥1, ③설치이슈) */
+function momentMissing(d){
+  if(!momentRequired(d)) return [];
+  const m = getDealMoment(d.id), miss=[];
+  if(!(m.path && String(m.path).trim()) || !(Number(m.forkCount)>0)) miss.push('문의 성질');
+  if(!(m.actions && m.actions.length)) miss.push('후속 액션');
+  if(!(m.issue && String(m.issue).trim())) miss.push('설치 이슈');
+  return miss;
+}
 /* 설치 완료일(또는 기준일)의 '익월 말' 날짜 (YYYY-MM-DD) */
 function nextMonthEnd(dateStr){ if(!dateStr) return ''; const s=String(dateStr).slice(0,10); const y=+s.slice(0,4), m=+s.slice(5,7); if(!y||!m) return '';
   const ny = m===12 ? y+1 : y, nm = m===12 ? 1 : m+1;        // 익월
@@ -6780,6 +6855,8 @@ function renderAttention(){
 }
 
 /* ---- 딜 목록 ---- */
+let _momentFilterOn = false;
+function toggleMomentFilter(){ _momentFilterOn = !_momentFilterOn; renderProjects(); }
 function renderProjects(){
   const q = ($('searchInput').value || '').toLowerCase();
   const sf = $('stageFilter').value;
@@ -6799,6 +6876,7 @@ function renderProjects(){
       const yy = (revDate(d)||d.created_at||'').slice(0,4);
       if (yy !== yf) return false;
     }
+    if (_momentFilterOn && !momentMissing(d).length) return false;
     return true;
   });
   window._projBaseNoStageIds = baseNoStage.map(d=>d.id);
@@ -6826,12 +6904,14 @@ function renderProjects(){
   const ing = act.filter(d=>canonStage(d)==='설치중').length;
   const done = act.filter(d=>DELIVERED_STAGES.has(canonStage(d))).length;
   const unpaid = totalUnpaid();
+  const momMiss = act.filter(d=>momentMissing(d).length).length;
   $('projectStats').innerHTML = `
     <div class="stat-card"><div class="stat-label">전체 딜</div><div class="stat-value">${deals.length}<span class="unit">건</span></div></div>
     <div class="stat-card"><div class="stat-label">계약 전 (발굴~구두합의)</div><div class="stat-value">${pre}<span class="unit">건</span></div></div>
     <div class="stat-card"><div class="stat-label">설치 중</div><div class="stat-value">${ing}<span class="unit">건</span></div></div>
     <div class="stat-card"><div class="stat-label">설치완료·세금계산서</div><div class="stat-value">${done}<span class="unit">건</span></div></div>
-    <div class="stat-card"><div class="stat-label">미수금</div><div class="stat-value" style="color:${unpaid.sum>0?'var(--status-critical)':'inherit'}">${fmtMoney(unpaid.sum)}</div></div>`;
+    <div class="stat-card"><div class="stat-label">미수금</div><div class="stat-value" style="color:${unpaid.sum>0?'var(--status-critical)':'inherit'}">${fmtMoney(unpaid.sum)}</div></div>
+    <div class="stat-card" onclick="toggleMomentFilter()" style="cursor:pointer;${_momentFilterOn?'outline:2px solid var(--status-critical);outline-offset:-1px;':''}" title="클릭하면 미기록 딜만 보기 (다시 누르면 해제)"><div class="stat-label">📌 영업 모먼트 미기록</div><div class="stat-value" style="color:${momMiss>0?'var(--status-critical)':'inherit'}">${momMiss}<span class="unit">건</span>${_momentFilterOn?' <span style="font-size:11px;color:var(--primary);font-weight:700;">필터중</span>':''}</div></div>`;
 
   // 뷰 전환
   $('kanbanWrap').style.display = viewMode === 'board' ? '' : 'none';
@@ -7131,7 +7211,7 @@ function projectCardHtml(d, seq, mode){
     ${_missBar}
     <div class="pc-wrap">
       <div class="pc-left">
-        <div class="pc-coBig">${seqChip?seqChip+' ':''}🏢 ${coHtml}${demoBadge(d)}${agencyBadge(d)}${asBadge(d)||''}${partialBadge}</div>
+        <div class="pc-coBig">${seqChip?seqChip+' ':''}🏢 ${coHtml}${demoBadge(d)}${momentBadge(d)}${agencyBadge(d)}${asBadge(d)||''}${partialBadge}</div>
         <div class="pc-subsmall">${(d.site&&String(d.site).trim())?`<span class="pin">📍</span> ${esc(d.site)}`:`<span class="pin">📍</span> <span style="color:#b98a2e;font-weight:700;">현장 미입력</span>`}${(()=>{ const items=getDealItems(d.id); const hasP=(items&&items.length)||(d.prod&&String(d.prod).trim()); if(d.prod&&String(d.prod).trim()) return ` · <span class="prod">${esc(d.prod)}</span>`; if(!hasP) return ` · <span style="color:#b98a2e;font-weight:700;">제품 미입력</span>`; return ''; })()} · ${(d.person&&String(d.person).trim())?esc(d.person):`<span style="color:#b98a2e;font-weight:700;">담당 미입력</span>`}</div>
         <div class="pc-stgline" style="color:${scol};">● ${esc(stageName)}</div>
         <div class="pc-bar">${barSegs}</div>
@@ -7191,6 +7271,8 @@ function agencyBadge(d){
 }
 /* 무상 데모 배지 — 매출 미반영·세금계산서 제외 안내 */
 function demoBadge(d){ return isDemo(d) ? `<span class="badge-demo" title="무상 데모 · 매출 미반영 · 세금계산서 발행 대상 아님">🆓 무상데모</span>` : ''; }
+/* 영업 모먼트 미기록 배지 (12/1 이후 등록 건 필수) */
+function momentBadge(d){ const miss = momentMissing(d); return miss.length ? `<span class="status-badge" style="background:#fdecec;color:#c62828;border:1px solid #f6c9c9;font-size:11px;padding:3px 9px;" title="영업 모먼트 미기록 · ${miss.join(', ')}">📌 모먼트 미기록</span>` : ''; }
 function asBadge(d){
   const cases = asCases.filter(c=>c.deal_id===d.id);
   if (!cases.length) return '';
@@ -7321,7 +7403,112 @@ function openDetail(id){
   renderHistory();
   renderInfo();
   renderChat();
+  renderMoment();
+  updateMomentTabBtn(d);
   switchTab('info');
+}
+function updateMomentTabBtn(d){
+  const btn = $('momentTabBtn'); if(!btn) return;
+  const miss = momentMissing(d);
+  btn.innerHTML = '📌 영업 모먼트' + (miss.length ? ' <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--status-critical);margin-left:4px;vertical-align:middle;"></span>' : '');
+}
+/* ===== 영업 모먼트 렌더 (시안 A: 블록 세로 스택) ===== */
+let _momEditInq=false, _momEditIssue=false, _momPathSel='';
+function renderMoment(){
+  const card = $('momentCard'); if(!card) return;
+  const d = deals.find(x=>x.id===currentDealId); if(!d){ card.innerHTML=''; return; }
+  const m = getDealMoment(d.id);
+  const req = momentRequired(d), miss = momentMissing(d);
+  const canW = (typeof canWrite!=='function') || canWrite('projects');
+  // --- ① 문의 성질 ---
+  let inq;
+  if(_momEditInq && canW){
+    inq = `<div class="mom-f"><div class="mom-k">도입 경로</div>
+      <div class="mom-chips" id="momPathChips">${MOMENT_PATHS.map(p=>`<span class="mom-chip${p===_momPathSel?' on':''}" data-p="${esc(p)}" onclick="momPickPath('${esc(p).replace(/'/g,"\\'")}')">${esc(p)}</span>`).join('')}</div></div>
+      <div class="mom-grid2">
+        <div class="mom-f"><div class="mom-k">지게차 전제 대수</div><input type="number" min="0" class="form-input" id="momFork" value="${m.forkCount||''}" placeholder="예: 5" style="max-width:160px;"></div>
+        <div class="mom-f"><div class="mom-k">도입 희망 시기</div><input type="text" class="form-input" id="momTiming" value="${esc(m.timing||'')}" placeholder="예: 2026년 1분기 내"></div>
+      </div>
+      <div class="mom-f"><div class="mom-k">Pain point</div><textarea class="form-input" id="momPain" rows="2" placeholder="고객이 겪는 문제·니즈">${esc(m.pain||'')}</textarea></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;"><button class="btn btn-secondary btn-sm" onclick="momCancelInquiry()">취소</button><button class="btn btn-primary btn-sm" onclick="momSaveInquiry()">저장</button></div>`;
+  } else {
+    const inqMiss = req && (!(m.path&&m.path.trim())||!(Number(m.forkCount)>0));
+    inq = `<div class="mom-f"><div class="mom-k">도입 경로</div><div class="mom-v${m.path?'':' empty'}">${m.path?`<span class="mom-chip on" style="cursor:default;">${esc(m.path)}</span>`:(req?'필수 · 미선택':'미선택')}</div></div>
+      <div class="mom-grid2">
+        <div class="mom-f"><div class="mom-k">지게차 전제 대수</div><div class="mom-v${(Number(m.forkCount)>0)?'':' empty'}">${Number(m.forkCount)>0?esc(m.forkCount)+'대':(req?'필수 · 미입력':'미입력')}</div></div>
+        <div class="mom-f"><div class="mom-k">도입 희망 시기</div><div class="mom-v${m.timing?'':''}" ${m.timing?'':'style="color:var(--text-tertiary);font-weight:600;"'}>${m.timing?esc(m.timing):'미입력'}</div></div>
+      </div>
+      <div class="mom-f"><div class="mom-k">Pain point</div><div class="mom-v" style="font-weight:600;${m.pain?'':'color:var(--text-tertiary);'}">${m.pain?esc(m.pain).replace(/\n/g,'<br>'):'미입력'}</div></div>`;
+  }
+  const inqDone = (m.path&&m.path.trim())&&(Number(m.forkCount)>0);
+  const inqBadge = _momEditInq ? '' : (inqDone?'<span class="mom-ok">작성완료</span>':(req?'<span class="mom-req">필수 · 미입력</span>':''));
+  const inqEditBtn = (!_momEditInq && canW) ? `<button class="mom-edit" onclick="momEditInquiry()">✏️ 수정</button>` : '';
+  // --- ② 후속 액션 ---
+  const acts = (m.actions||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  let log = acts.length ? acts.map((a,i)=>{
+    const t = momentActType(a.type);
+    return `<div class="mom-row${i===acts.length-1&&!canW?' last':''}">
+      <div class="mom-date">${a.date?esc(String(a.date).slice(5).replace('-','.')):''}</div>
+      <div style="flex:1;min-width:0;"><span class="mom-type ${t.cls}">${esc(t.label)}</span>${a.calId?'<span class="mom-cal">📅 캘린더 등록</span>':''}<div class="mom-txt">${esc(a.text||'').replace(/\n/g,'<br>')}</div>${a.att?`<div class="mom-att">📎 ${esc(a.att)}</div>`:''}</div>
+      ${canW?`<span class="mom-del" title="삭제" onclick="momDelAction('${a.id}')">×</span>`:''}</div>`;
+  }).join('') : `<div style="font-size:12.5px;color:var(--text-tertiary);padding:4px 0 2px;">아직 기록된 후속 액션이 없어요. 견적·시연·방문·메일 회신 등을 날짜별로 남겨 주세요.</div>`;
+  const addBar = canW ? `<div class="mom-addbar">
+      <input type="date" class="form-input" id="momActDate" value="${new Date().toISOString().slice(0,10)}">
+      <select class="form-input" id="momActType">${MOMENT_ACT_TYPES.map(t=>`<option value="${t.key}">${t.label}</option>`).join('')}</select>
+      <input type="text" class="form-input" id="momActText" placeholder="내용 입력 (시연·방문은 날짜가 캘린더에 자동 등록)" onkeydown="if(event.key==='Enter')momAddAction()">
+      <button class="btn btn-primary btn-sm" onclick="momAddAction()">+ 추가</button>
+    </div>` : '';
+  // --- ③ 설치 이슈 ---
+  let issue;
+  if(_momEditIssue && canW){
+    issue = `<textarea class="form-input" id="momIssueTxt" rows="3" placeholder="설치 시 이슈·현장 참고사항">${esc(m.issue||'')}</textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn btn-secondary btn-sm" onclick="momCancelIssue()">취소</button><button class="btn btn-primary btn-sm" onclick="momSaveIssue()">저장</button></div>`;
+  } else {
+    issue = `<div class="mom-txtbox"${m.issue?'':' style="color:var(--text-tertiary);"'}>${m.issue?esc(m.issue):(req?'필수 · 미입력 — 설치 관련 이슈나 참고사항을 적어 주세요.':'미입력')}</div>`;
+  }
+  const issueEditBtn = (!_momEditIssue && canW) ? `<button class="mom-edit" onclick="momEditIssue()">✏️ 수정</button>` : '';
+  const issueBadge = _momEditIssue ? '' : ((m.issue&&m.issue.trim())?'<span class="mom-ok">작성완료</span>':(req?'<span class="mom-req">필수 · 미입력</span>':''));
+  const _updName = m.updated_by ? ((SP_USERS[m.updated_by]&&SP_USERS[m.updated_by].name)||m.updated_by) : '';
+  const upd = m.updated_at ? `<div style="font-size:11px;color:var(--text-tertiary);margin-top:4px;">최근 수정 ${fmtDate(m.updated_at)}${_updName?' · '+esc(_updName):''}</div>` : '';
+  card.innerHTML = `
+    <div class="section-header"><div class="section-title">📌 영업 모먼트</div></div>
+    <div class="section-desc">문의 성질 · 슈어 후속 액션 · 설치 이슈를 기록해요 · 팀 공유${req?` · <b style="color:var(--status-critical);">${MOMENT_REQ_FROM} 이후 등록 건 필수</b>`:''}</div>
+    ${(req&&miss.length)?`<div class="mom-warn"><span style="font-size:18px;">⚠️</span><div><div class="t">영업 모먼트 미기록 · ${miss.join(', ')}</div><div class="s">${MOMENT_REQ_FROM} 이후 등록 건은 영업 모먼트 기록이 필수예요. 아래 항목을 채워 주세요.</div></div></div>`:''}
+    <div class="mom-blk"><div class="mom-h"><span class="mom-ico">①</span>문의 성질 ${inqBadge}${inqEditBtn}</div>${inq}</div>
+    <div class="mom-blk"><div class="mom-h"><span class="mom-ico">②</span>슈어 후속 액션 ${acts.length?`<span class="mom-cnt">${acts.length}건</span>`:(req?'<span class="mom-req">필수 · 0건</span>':'')}</div>${log}${addBar}</div>
+    <div class="mom-blk"><div class="mom-h"><span class="mom-ico">③</span>설치 시 이슈 · 참고사항 ${issueBadge}${issueEditBtn}</div>${issue}</div>
+    ${upd}`;
+}
+function momEditInquiry(){ const d=deals.find(x=>x.id===currentDealId); if(!d)return; _momPathSel=getDealMoment(d.id).path||''; _momEditInq=true; renderMoment(); }
+function momPickPath(p){ _momPathSel=p; document.querySelectorAll('#momPathChips .mom-chip').forEach(c=>c.classList.toggle('on', c.dataset.p===p)); }
+function momSaveInquiry(){ const d=deals.find(x=>x.id===currentDealId); if(!d)return; setMomentInquiry(d.id,{path:_momPathSel,pain:$('momPain').value,forkCount:$('momFork').value,timing:$('momTiming').value}); _momEditInq=false; renderMoment(); updateMomentTabBtn(d); toast('저장됐어요 ✓'); }
+function momCancelInquiry(){ _momEditInq=false; renderMoment(); }
+function momEditIssue(){ _momEditIssue=true; renderMoment(); }
+function momSaveIssue(){ const d=deals.find(x=>x.id===currentDealId); if(!d)return; setMomentIssue(d.id,$('momIssueTxt').value); _momEditIssue=false; renderMoment(); updateMomentTabBtn(d); toast('저장됐어요 ✓'); }
+function momCancelIssue(){ _momEditIssue=false; renderMoment(); }
+function momAddAction(){
+  const d=deals.find(x=>x.id===currentDealId); if(!d)return;
+  const date=$('momActDate').value, type=$('momActType').value, text=($('momActText').value||'').trim();
+  if(!date){ toast('날짜를 선택해 주세요', true); return; }
+  if(!text){ toast('내용을 입력해 주세요', true); $('momActText').focus(); return; }
+  const t=momentActType(type), act={ id:'ma'+Date.now()+Math.floor(Math.random()*1000), date, type, text };
+  if(t.cal){
+    const ev={ id:'e'+Date.now()+Math.floor(Math.random()*1000), created_at:new Date().toISOString(), type:'meeting',
+      title:`${d.co||d.name||'고객'} ${t.label.replace(' 일정','')}`, start:date, end:date,
+      owner:(d.person||null), participants:null, memo:text+' · 영업 모먼트 자동 등록', source:'moment', dealId:d.id, updated_at:new Date().toISOString() };
+    calEvents.push(ev); saveCalEvents(); act.calId=ev.id;
+  }
+  addMomentAction(d.id, act);
+  try{ addActivity(d.id, '영업 모먼트', t.label+' · '+text, {source:'auto'}); }catch(e){}
+  renderMoment(); updateMomentTabBtn(d);
+  toast(t.cal ? '추가됨 · 캘린더에도 등록했어요 ✓' : '추가됐어요 ✓');
+}
+function momDelAction(aid){
+  const d=deals.find(x=>x.id===currentDealId); if(!d)return;
+  const m=getDealMoment(d.id), a=(m.actions||[]).find(x=>x.id===aid);
+  if(a && a.calId){ calEvents=calEvents.filter(e=>e.id!==a.calId); saveCalEvents(); }
+  removeMomentAction(d.id, aid);
+  renderMoment(); updateMomentTabBtn(d);
 }
 
 function switchTab(name){
@@ -7329,6 +7516,7 @@ function switchTab(name){
   document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
   $(name+'Tab').classList.add('active');
   if (name === 'chat') { renderChat(); const s=$('chatScroll'); if(s) s.scrollTop=s.scrollHeight; setTimeout(()=>{const i=$('chatInput'); if(i) i.focus();},50); }
+  if (name === 'moment') renderMoment();
 }
 
 /* ===== 💬 메모(채팅형) — 시안 A: 오른쪽 파란 버블 통일 ===== */
