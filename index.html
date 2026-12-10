@@ -721,6 +721,13 @@
         .mom-warn .t{font-size:13px;font-weight:800;color:var(--status-critical);}
         .mom-warn .s{font-size:11.5px;color:#a53535;margin-top:2px;}
         @media(max-width:640px){ .mom-addbar{grid-template-columns:1fr 1fr;} .mom-grid2{grid-template-columns:1fr;} }
+        /* 청구 전환 모달 */
+        .bc-seg{flex:1;border:1.5px solid var(--border);border-radius:11px;padding:11px 12px;cursor:pointer;background:#fff;}
+        .bc-seg.on{border-color:#0d9488;background:#edf7f8;}
+        .bc-seg .t{font-size:13px;font-weight:800;}
+        .bc-seg.on .t{color:#0d9488;}
+        .bc-seg .d{font-size:11px;color:var(--text-secondary);margin-top:3px;line-height:1.4;}
+        #bcSum .k{color:var(--text-secondary);} #bcSum b{color:var(--text-primary);} #bcSum .hl{color:#0d9488;font-weight:800;}
         .pc-demo-amt { font-size:13.5px; font-weight:800; color:#0d9488; letter-spacing:-0.02em; }
         .inflow-tag {
             display: inline-block; padding: 3px 9px; border-radius: 12px;
@@ -2469,6 +2476,51 @@
     </div>
 
     <!-- 추가 주문 등록 모달 -->
+    <!-- 무상데모 → 청구 전환 모달 -->
+    <div class="modal-overlay" id="billConvModal">
+        <div class="modal" style="max-width:540px;">
+            <div class="modal-header">
+                <h2 class="modal-title">💳 청구 전환</h2>
+                <button class="modal-close" onclick="closeBillConv()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="bcDealName" style="font-size:15px;font-weight:800;margin-bottom:3px;"></div>
+                <div id="bcDealSub" style="font-size:12px;color:var(--text-tertiary);margin-bottom:16px;"></div>
+                <div style="display:flex;gap:8px;margin-bottom:16px;">
+                    <div id="bcSegA" class="bc-seg" onclick="bcSetMode('A')">
+                        <div class="t">① 전량 청구</div><div class="d">데모기 포함 총 수량을 이 딜에서 청구</div></div>
+                    <div id="bcSegB" class="bc-seg" onclick="bcSetMode('B')">
+                        <div class="t">② 추가분만 청구</div><div class="d">데모는 무상 유지 · 추가분만 새 딜로</div></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" id="bcQtyLabel">확정 수량 (대)</label>
+                        <input type="number" min="1" class="form-input" id="bcQty" value="1" oninput="bcRecalc()">
+                    </div>
+                    <div class="form-group" id="bcDemoQtyWrap">
+                        <label class="form-label">그중 데모기 <span style="color:var(--text-tertiary);font-weight:500;">(참고)</span></label>
+                        <input type="number" min="0" class="form-input" id="bcDemoQty" value="1" readonly style="background:var(--bg-subtle);color:var(--text-tertiary);">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">제품 가격 (원) <span style="font-size:10px;font-weight:800;color:#0d9488;background:#e0f2f4;border:1px solid #9ecfd6;border-radius:5px;padding:1px 6px;">청구예정 자동</span></label>
+                        <input type="number" min="0" class="form-input" id="bcProd" oninput="bcRecalc()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">설치비 (원) <span style="font-size:10px;font-weight:800;color:#0d9488;background:#e0f2f4;border:1px solid #9ecfd6;border-radius:5px;padding:1px 6px;">청구예정 자동</span></label>
+                        <input type="number" min="0" class="form-input" id="bcFee" oninput="bcRecalc()">
+                    </div>
+                </div>
+                <div id="bcSum" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.75;"></div>
+                <div id="bcNote" style="font-size:11.5px;color:#4338ca;background:#f2f4ff;border:1px solid #d5dbf7;border-radius:9px;padding:10px 12px;margin-top:12px;line-height:1.5;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeBillConv()">취소</button>
+                <button class="btn btn-primary" id="bcSubmit" onclick="submitBillConv()">전환하기</button>
+            </div>
+        </div>
+    </div>
     <div class="modal-overlay" id="newOrderModal">
         <div class="modal">
             <div class="modal-header">
@@ -7372,6 +7424,7 @@ function openDetail(id){
         ${badge}
         ${isDemo(d)?`<span class="badge-demo" style="font-size:13px;padding:7px 14px;" title="무상 데모 · 매출 미반영 · 세금계산서 발행 대상 아님">🆓 무상데모</span>`:''}
         ${st && !isDemo(d)?`<span class="status-badge ${RECV_BADGE[st]}" style="font-size:13px;padding:7px 14px;"><span class="badge-dot"></span>${RECV_LABEL[st]}</span>`:''}
+        ${isDemo(d)?`<button class="btn btn-sm" style="background:#0d9488;color:#fff;border:1px solid #0d9488;" onclick="openBillConv()" title="데모를 유상으로 전환하거나 추가분을 청구 딜로 만들어요">💳 청구 전환</button>`:''}
         <button class="btn btn-primary btn-sm" onclick="openEditModal()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:15px;height:15px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           정보 수정
@@ -9815,6 +9868,93 @@ async function saveNewOrder(){
   finally { btn.disabled = false; btn.textContent = '추가 주문 만들기'; }
 }
 
+/* ===== 무상데모 → 청구 전환 ===== */
+let _bcMode = 'A';
+function openBillConv(){
+  const d = deals.find(x=>x.id===currentDealId); if(!d || !isDemo(d)) return;
+  $('bcDealName').textContent = '💳 청구 전환 — ' + (d.co || d.name || '딜');
+  $('bcDealSub').textContent = `${esc(dispStage(d))} · 데모 ${dealTotalQty(d)||1}대 · 청구예정 ${demoBill(d)?fmtMoney(demoBill(d)):'미입력'}`;
+  $('bcQty').value = dealTotalQty(d) || 1;
+  $('bcDemoQty').value = dealTotalQty(d) || 1;
+  $('bcProd').value = demoProd(d) || '';
+  $('bcFee').value = demoFee(d) || '';
+  bcSetMode('A');
+  $('billConvModal').classList.add('active');
+}
+function closeBillConv(){ $('billConvModal').classList.remove('active'); }
+function bcSetMode(m){
+  _bcMode = m;
+  $('bcSegA').classList.toggle('on', m==='A');
+  $('bcSegB').classList.toggle('on', m==='B');
+  $('bcQtyLabel').textContent = m==='A' ? '확정 수량 (대)' : '추가 청구 수량 (대)';
+  $('bcDemoQtyWrap').style.display = m==='A' ? '' : 'none';
+  $('bcSubmit').textContent = m==='A' ? '전환하기' : '추가 딜 생성';
+  bcRecalc();
+}
+function bcRecalc(){
+  const d = deals.find(x=>x.id===currentDealId); if(!d) return;
+  const prod = parseInt($('bcProd').value,10)||0, fee = parseInt($('bcFee').value,10)||0;
+  const sum = prod+fee, vat = Math.round(sum*1.1);
+  if(_bcMode==='A'){
+    $('bcSum').innerHTML = `<div><span class="k">전환 후 단계</span> · <b>${esc(dispStage(d))} 유지</b> (무상데모 해제)</div>
+      <div><span class="k">매출 인식 금액</span> · <b class="hl">${fmtMoney(sum)}</b> <span style="color:var(--text-tertiary);">(VAT 포함 ${fmtMoney(vat)})</span></div>
+      <div><span class="k">세금계산서</span> · <b>발행 대상으로 전환</b> → 발행 처리 필요</div>`;
+    $('bcNote').innerHTML = '🆓 무상데모 배지가 사라지고 정상 매출 딜이 됩니다. 비고(데모 메모)는 특이사항으로 옮겨 보관해요.';
+  } else {
+    $('bcSum').innerHTML = `<div><span class="k">기존 데모 딜</span> · <b>무상 유지</b> (🆓 그대로)</div>
+      <div><span class="k">새로 생성</span> · <b>🔁 추가 주문(유상) 딜 1건</b> — 데모 딜과 연결</div>
+      <div><span class="k">새 딜 매출</span> · <b class="hl">${fmtMoney(sum)}</b> <span style="color:var(--text-tertiary);">(VAT 포함 ${fmtMoney(vat)})</span></div>
+      <div><span class="k">세금계산서</span> · 새 딜에서 발행</div>`;
+    $('bcNote').innerHTML = '🔁 기존 "추가 주문 등록"처럼 원 프로젝트로 연결돼요. 데모 딜 카드엔 "추가설치 진행중" 표시가 붙습니다.';
+  }
+}
+function _bcItemRows(prod, fee, qty){ const q=Math.max(1,qty); return [{name:'제품', qty:q, unit:Math.round((prod||0)/q), fee:Math.round((fee||0)/q)}]; }
+async function submitBillConv(){
+  const d = deals.find(x=>x.id===currentDealId); if(!d) return;
+  const btn = $('bcSubmit');
+  const qty = parseInt($('bcQty').value,10)||0;
+  const prod = parseInt($('bcProd').value,10)||0, fee = parseInt($('bcFee').value,10)||0;
+  const amount = prod+fee;
+  if(qty<1){ toast('수량을 입력해 주세요', true); return; }
+  if(amount<=0 && !confirm('청구 금액이 0원이에요. 그래도 진행할까요?')) return;
+  const dnote = demoNote(d);
+  btn.disabled = true; btn.textContent = '처리 중...';
+  try {
+    if(_bcMode==='A'){
+      // 이 딜을 유상으로 전환
+      const items = _bcItemRows(prod, fee, qty);
+      setDealItems(d.id, items);
+      const patch = { qty, unit_price: items[0].unit, amount, prod: d.prod || '제품', updated_at:new Date().toISOString() };
+      await sbPatch('deals', d.id, patch); delete patch.updated_at; Object.assign(d, patch);
+      // 데모 비고 → 특이사항 이관
+      if(dnote){ const cur=getDealNote(d.id); setDealNote(d.id, (cur? cur+'\n':'') + '[데모 청구예정 메모] '+dnote); }
+      setDealDemo(d.id, false);   // 무상데모 해제 → 정상 매출
+      try{ addActivity(d.id, '청구 전환', `무상데모 → 유상 전환 · ${qty}대 · ${fmtMoney(amount)} (제품 ${fmtMoney(prod)} + 설치비 ${fmtMoney(fee)})`, {source:'auto'}); }catch(e){}
+      closeBillConv(); toast('유상으로 전환했어요 ✓ 세금계산서 발행을 진행해 주세요');
+      openDetail(d.id);
+    } else {
+      // 추가분만 유상 딜 신설 (데모는 그대로)
+      const body = {
+        name: (d.co||d.name||'추가 청구')+' 추가 청구', co:d.co||null, site:d.site||null, person:d.person||null,
+        inflow:d.inflow||'direct', contact_name:d.contact_name||null, contact_phone:d.contact_phone||null, contact_email:d.contact_email||null,
+        prod: d.prod||'제품', qty, unit_price: Math.round(prod/Math.max(1,qty)), amount, stage:'설치중',
+        close_date: d.close_date||null, delivery_date:null, priority:false, created_at:new Date().toISOString()
+      };
+      const row = await sbPost('deals', body);
+      deals.unshift(row);
+      orderLinks[row.id] = d.id; saveLinksLocal();
+      setDealItems(row.id, _bcItemRows(prod, fee, qty));
+      try{
+        addActivity(row.id, '추가 청구 딜 생성', `데모 추가분 ${qty}대 유상 청구 · ${fmtMoney(amount)} (데모 딜에서 전환)`, {source:'auto'});
+        addActivity(d.id, '추가 청구 생성', `이 데모 건에서 추가 청구 딜 ${qty}대 생성`, {source:'auto'});
+      }catch(e){}
+      closeBillConv(); toast('추가 청구 딜을 만들었어요 ✓ 세금계산서 발행을 진행해 주세요');
+      openDetail(row.id);
+    }
+  } catch(err){ toast(err.message||'처리 실패', true); }
+  finally { btn.disabled = false; btn.textContent = _bcMode==='A'?'전환하기':'추가 딜 생성'; }
+}
+
 /* ---- 딜 정보 수정 ---- */
 /* 세금계산서 발행 체크박스 — 숨은 edInv(0/1) 값 유지 + 날짜칸 토글 */
 function setEdInv(on){
@@ -9929,7 +10069,7 @@ function openEditModal(){
   $('editModal').classList.add('active');
 }
 function closeEditModal(){ $('editModal').classList.remove('active'); }
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeEditModal(); closeAsModal(); closeNewOrderModal(); closeCreateModal(); closeShipModal(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeEditModal(); closeAsModal(); closeNewOrderModal(); closeCreateModal(); closeShipModal(); closeBillConv(); } });
 /* 배경 클릭으로 닫기 — 배경을 "누른 채로 시작한" 클릭일 때만 닫음 (입력칸 안에서 드래그 복사 시 닫힘 방지) */
 function bindBackdropClose(id, closeFn){
   const el = $(id); if(!el) return;
