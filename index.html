@@ -7062,8 +7062,9 @@ function shipReqAlert(d){   // null | {level:'urgent'|'warn'|'nodate', days}
   if (dealHasShipReq(d)) return null;
   const dleft = installStartDays(d);
   if (dleft === null) return { level:'nodate', days:null };
-  if (dleft <= SHIP_REQ_LEAD_DAYS) return { level: dleft <= 0 ? 'urgent' : 'warn', days:dleft };
-  return null;
+  if (dleft <= 0) return { level:'urgent', days:dleft };
+  if (dleft <= SHIP_REQ_LEAD_DAYS) return { level:'warn', days:dleft };
+  return { level:'soon', days:dleft };   // 설치 여유 있어도 출고요청 안 했으면 표시 (차분한 색)
 }
 function shipReqAlertCount(){   // 날짜 임박/지남(긴급·경고)만 집계
   return deals.filter(d=>{ const a=shipReqAlert(d); return a && (a.level==='urgent'||a.level==='warn'); }).length;
@@ -7194,7 +7195,11 @@ function projectCardHtml(d, seq, mode){
         <span style="font-size:11.5px;font-weight:800;color:var(--text-secondary);">⚠️ 설치중인데 설치 시작일 미입력</span>
         <span style="margin-left:auto;font-size:11.5px;font-weight:800;color:var(--primary);">날짜 입력 →</span></div>`;
     } else {
-      const _u = _sra.level==='urgent', _c = _u?'#dc2626':'#ea7a1e', _bg=_u?'#fef2f2':'#fff7ed', _bd=_u?'#fecaca':'#fed7aa';
+      // urgent(지남)=빨강 · warn(임박 D-3이내)=주황 · soon(설치 여유)=차분한 파랑
+      const _lv = _sra.level;
+      const _c = _lv==='urgent' ? '#dc2626' : _lv==='warn' ? '#ea7a1e' : '#2563eb';
+      const _bg = _lv==='urgent' ? '#fef2f2' : _lv==='warn' ? '#fff7ed' : '#f2f6fe';
+      const _bd = _lv==='urgent' ? '#fecaca' : _lv==='warn' ? '#fed7aa' : '#cfe0fb';
       reqBar = `<div style="display:flex;align-items:center;gap:8px;background:${_bg};border:1px solid ${_bd};border-radius:9px;padding:8px 11px;margin-bottom:10px;">
         <span style="font-size:11.5px;font-weight:800;color:${_c};">📨 출고 요청 필요 · ${shipReqDdayLabel(_sra.days)}</span>
         <button onclick="event.stopPropagation();openShipReqForDeal(${d.id})" style="margin-left:auto;height:26px;padding:0 11px;border-radius:7px;background:${_c};color:#fff;border:none;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;">📨 출고 요청</button></div>`;
@@ -12192,6 +12197,12 @@ function sxRenderShipSel(){
   const ids = [...shipSelected].filter(id=>{ const s = shipments.find(x=>x.id===id); return s && !shipDone(s); });
   box.innerHTML = shipSelected.size ? `<div class="sx-selbar">${shipSelected.size}건 선택됨
       ${ids.length?`<button class="btn btn-secondary btn-sm" onclick="sxBulkShipDone()">✅ 출고 대기 ${ids.length}건 일괄 출고 완료</button>`:''}
+      <span style="width:1px;height:16px;background:#bfdbfe;"></span>
+      <button class="btn btn-secondary btn-sm" onclick="shipBulkSet('inv',true)">🧾 세금계산서 발행</button>
+      <button class="btn btn-secondary btn-sm" onclick="shipBulkSet('inv',false)">세금계산서 미발행</button>
+      <button class="btn btn-secondary btn-sm" onclick="shipBulkSet('coll',true)">💰 수금 완료</button>
+      <button class="btn btn-secondary btn-sm" onclick="shipBulkSet('coll',false)">수금 전</button>
+      <span style="width:1px;height:16px;background:#bfdbfe;"></span>
       <button class="btn btn-secondary btn-sm" onclick="exportShipExcel()">📥 엑셀</button>
       <button class="btn btn-secondary btn-sm" onclick="shipSelected.clear();renderShip()">선택 해제</button></div>` : '';
 }
@@ -12310,6 +12321,32 @@ async function sxBulkNotify(lines){
   if (!SHIP_REQ_UPDATE_WEBHOOK || !lines.length) return;
   const text = `[일괄 출고 완료] ${lines.length}건\n${lines.map(l=>'- '+l).join('\n')}\n\n■ 처리 : ${curUser()} · ${srStamp(new Date().toISOString())}`;
   try { await fetch(SHIP_REQ_UPDATE_WEBHOOK, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ status:'done', notify:true, rows:[], jandi_text:text, customer:'일괄', by:curUser() }) }); } catch(e){}
+}
+/* ── 선택 건 일괄 수정 (세금계산서 발행/미발행 · 수금 완료/전) ── */
+function shipBulkSet(field, val){
+  const ss = [...shipSelected].map(id=>shipments.find(x=>x.id===id)).filter(Boolean);
+  if(!ss.length){ toast('선택된 출고 건이 없어요', true); return; }
+  const label = field==='inv' ? (val?'세금계산서 발행':'세금계산서 미발행') : (val?'수금 완료':'수금 전');
+  if(!confirm(`선택한 ${ss.length}건을 "${label}"(으)로 바꿀까요?`)) return;
+  const today = new Date().toISOString().slice(0,10), nowIso = new Date().toISOString();
+  let n=0;
+  ss.forEach(s=>{
+    if(field==='inv'){
+      const already = (!!s.tax_invoice_issued===!!val) && (!val || !!s.tax_invoice_date);
+      if(already) return;
+      s.tax_invoice_issued = !!val;
+      if(val){ if(!s.tax_invoice_date) s.tax_invoice_date = today; }
+      else { s.tax_invoice_date = null; }
+    } else if(field==='coll'){
+      if(!!s.collected===!!val) return;
+      s.collected = !!val;
+    }
+    s.updated_at = nowIso; n++;
+  });
+  saveShipLocal();
+  shipSelected.clear();
+  renderShip();
+  toast(`${n}건 ${label} ✓`);
 }
 async function sxBulkShipDone(){
   const ss = [...shipSelected].map(id=>shipments.find(x=>x.id===id)).filter(s=>s && !shipDone(s));
