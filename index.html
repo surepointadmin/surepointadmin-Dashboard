@@ -711,7 +711,18 @@
         .mom-row.last{border-bottom:none;}
         .mom-date{font-size:11px;font-weight:800;color:var(--text-tertiary);width:46px;flex-shrink:0;padding-top:2px;}
         .mom-type{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:1px 7px;margin-bottom:3px;}
-        .mom-type.t-quote{background:#eef2ff;color:#4338ca;}.mom-type.t-demo{background:#e0f2f4;color:#0d7a86;}.mom-type.t-visit{background:#fff4e6;color:#c2740a;}.mom-type.t-req{background:#f3e8fd;color:#7b3fb5;}.mom-type.t-mail{background:#e8f5e9;color:#2e7d32;}.mom-type.t-etc{background:#eef1f4;color:#55606d;}
+        .mom-type.t-quote{background:#eef2ff;color:#4338ca;}.mom-type.t-demo{background:#e0f2f4;color:#0d7a86;}.mom-type.t-visit{background:#fef3c7;color:#b45309;}.mom-type.t-req{background:#f3e8fd;color:#7b3fb5;}.mom-type.t-mail{background:#e8f5e9;color:#2e7d32;}.mom-type.t-etc{background:#eef1f4;color:#55606d;}.mom-type.t-call{background:#e0f2fe;color:#0369a1;}
+        /* 상담·활동 기록 피드형 (시안 C) */
+        .mom-fd{display:flex;gap:10px;margin-bottom:14px;}
+        .mom-fd:last-of-type{margin-bottom:6px;}
+        .mom-fd-ic{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;background:#eef5ff;}
+        .mom-fd-body{flex:1;min-width:0;}
+        .mom-fd-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;}
+        .mom-fd-nm{font-weight:800;}
+        .mom-fd-time{color:var(--text-tertiary);font-weight:600;}
+        .mom-fd-del{margin-left:auto;color:var(--text-tertiary);font-weight:800;cursor:pointer;font-size:15px;line-height:1;flex-shrink:0;padding-left:8px;}
+        .mom-fd-bubble{background:var(--bg-subtle);border:1px solid var(--border);border-radius:4px 12px 12px 12px;padding:9px 12px;margin-top:5px;}
+        .mom-follow{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;padding:4px 9px;margin-top:8px;}
         .mom-cal{display:inline-block;font-size:10px;font-weight:800;color:#c2740a;background:#fff7ed;border:1px solid #ffe0b8;border-radius:6px;padding:1px 7px;margin-left:6px;}
         .mom-txt{font-size:12.5px;line-height:1.5;}
         .mom-del{cursor:pointer;color:var(--text-tertiary);font-weight:800;margin-left:auto;align-self:flex-start;font-size:15px;line-height:1;}
@@ -1099,10 +1110,38 @@
         @media (max-width: 1024px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; padding: 20px; }
-            .mobile-menu-toggle { display: flex; }
+            .main-content { margin-left: 0; padding: 20px 20px calc(72px + env(safe-area-inset-bottom)); }
+            .mobile-menu-toggle { display: none; }   /* 하단 탭바의 '더보기'가 대체 */
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .bottom-tab { display: flex; }
         }
+        /* 하단 탭바 (폰·태블릿 전용 · ≤1024px) */
+        .bottom-tab { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+            background: var(--bg-card); border-top: 1px solid var(--border);
+            height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+            box-shadow: 0 -2px 12px rgba(0,0,0,.06); }
+        .bottom-tab .bt { flex: 1; background: none; border: none; cursor: pointer; font-family: inherit;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+            font-size: 10.5px; font-weight: 700; color: var(--text-tertiary); padding: 7px 0 6px; position: relative; }
+        .bottom-tab .bt .ic { font-size: 20px; line-height: 1; }
+        .bottom-tab .bt.on { color: var(--primary); }
+        .bottom-tab .bt .dot { position:absolute; top:5px; left:calc(50% + 10px); width:7px; height:7px; border-radius:50%; background:var(--status-critical); }
+        @media (max-width: 1024px) { .bottom-tab { display: flex; } }   /* 소스 순서상 base(display:none) 뒤에 와야 적용됨 */
+        /* 출고·납품 모바일 카드 (폰·태블릿 전용) */
+        .ship-cards { display: none; }
+        .shipc { background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:11px; cursor:pointer; }
+        .shipc-top { display:flex; align-items:center; gap:10px; }
+        .shipc-chk { flex-shrink:0; display:flex; align-items:center; }
+        .shipc-chk input { width:19px; height:19px; }
+        .shipc-nm { font-size:15px; font-weight:800; flex:1; min-width:0; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+        .shipc-dt { font-size:11.5px; color:var(--text-tertiary); font-weight:700; flex-shrink:0; }
+        .shipc-co { font-size:12.5px; color:var(--text-secondary); font-weight:600; margin-top:7px; }
+        .shipc-pr { font-size:12.5px; color:var(--text-secondary); margin-top:5px; }
+        .shipc-pr * { display:inline; }
+        .shipc-pr .sx-il { margin-right:2px; }
+        .shipc-amt { font-size:17px; font-weight:800; margin-top:8px; }
+        .shipc-foot { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:11px; padding-top:11px; border-top:1px solid var(--border); }
+        @media (max-width: 1024px) { #shipTableWrap { display:none; } .ship-cards { display:block; } }
         @media (max-width: 640px) {
             .stats-grid { grid-template-columns: 1fr 1fr; }
             .project-grid { grid-template-columns: 1fr; }
@@ -1947,9 +1986,10 @@
                 <div id="shipGovTabs" style="margin:4px 0 14px;"></div>
                 <div id="shipChips" style="display:flex;flex-direction:column;gap:10px;margin-bottom:6px;"></div>
                 <div id="sxShipSub"></div>
-                <div style="overflow-x:auto;" class="section-card">
+                <div style="overflow-x:auto;" class="section-card" id="shipTableWrap">
                     <table class="data-table sx-ship-t" id="shipTable"></table>
                 </div>
+                <div id="shipCards" class="ship-cards"></div>
                 </div>
                 <div id="sxInstPanel" style="display:none">
                     <div class="sx-kpis" id="sxInstKpis"></div>
@@ -4050,12 +4090,13 @@ const DMOMENT_LS_KEY = 'sp_deal_moment_v1';
 const MOMENT_REQ_FROM = '2026-12-01';   // 이 날짜(등록일) 이후 건부터 필수
 const MOMENT_PATHS = ['전화문의','소개·추천','전시회','포털 검색(네이버·구글)','인스타그램','블로그','슈어포인트 홈페이지','기존고객','기타'];
 const MOMENT_ACT_TYPES = [
-  {key:'quote', label:'견적서 발송', cls:'t-quote'},
-  {key:'demo',  label:'시연 일정',   cls:'t-demo',  cal:true},
-  {key:'visit', label:'방문 일정',   cls:'t-visit', cal:true},
-  {key:'req',   label:'요구사항 대응', cls:'t-req'},
-  {key:'mail',  label:'메일 회신',   cls:'t-mail'},
-  {key:'etc',   label:'기타',        cls:'t-etc'}
+  {key:'call',  label:'통화',        ic:'📞', cls:'t-call',  color:'#0369a1', bg:'#e0f2fe'},
+  {key:'visit', label:'미팅·방문',   ic:'🤝', cls:'t-visit', color:'#b45309', bg:'#fef3c7', cal:true},
+  {key:'demo',  label:'시연',        ic:'🎬', cls:'t-demo',  color:'#0d7a86', bg:'#e0f2f4', cal:true},
+  {key:'quote', label:'견적서 발송', ic:'📄', cls:'t-quote', color:'#4338ca', bg:'#eef2ff'},
+  {key:'mail',  label:'메일 회신',   ic:'📧', cls:'t-mail',  color:'#2e7d32', bg:'#e8f5e9'},
+  {key:'req',   label:'요구사항 대응', ic:'📌', cls:'t-req',   color:'#7b3fb5', bg:'#f3e8fd'},
+  {key:'etc',   label:'기타',        ic:'📝', cls:'t-etc',   color:'#55606d', bg:'#eef1f4'}
 ];
 function momentActType(k){ return MOMENT_ACT_TYPES.find(t=>t.key===k) || MOMENT_ACT_TYPES[MOMENT_ACT_TYPES.length-1]; }
 let dealMoment = {};
@@ -5010,6 +5051,7 @@ function showPage(name){
   // 읽기 전용(권한 'r') 적용
   if (mm && typeof applyPageReadonly==='function'){ applyPageReadonly(mm.page+'Page', menuPerm(mm.key)==='r'); }
   $('sidebar').classList.remove('open');
+  if (typeof updateBottomTab==='function') updateBottomTab(name);
   window.scrollTo({top:0});
 }
 
@@ -7503,18 +7545,33 @@ function renderMoment(){
   const inqEditBtn = (!_momEditInq && canW) ? `<button class="mom-edit" onclick="momEditInquiry()">✏️ 수정</button>` : '';
   // --- ② 후속 액션 ---
   const acts = (m.actions||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  let log = acts.length ? acts.map((a,i)=>{
+  let log = acts.length ? acts.map(a=>{
     const t = momentActType(a.type);
-    return `<div class="mom-row${i===acts.length-1&&!canW?' last':''}">
-      <div class="mom-date">${a.date?esc(String(a.date).slice(5).replace('-','.')):''}</div>
-      <div style="flex:1;min-width:0;"><span class="mom-type ${t.cls}">${esc(t.label)}</span>${a.calId?'<span class="mom-cal">📅 캘린더 등록</span>':''}<div class="mom-txt">${esc(a.text||'').replace(/\n/g,'<br>')}</div>${a.att?`<div class="mom-att">📎 ${esc(a.att)}</div>`:''}</div>
-      ${canW?`<span class="mom-del" title="삭제" onclick="momDelAction('${a.id}')">×</span>`:''}</div>`;
-  }).join('') : `<div style="font-size:12.5px;color:var(--text-tertiary);padding:4px 0 2px;">아직 기록된 후속 액션이 없어요. 견적·시연·방문·메일 회신 등을 날짜별로 남겨 주세요.</div>`;
-  const addBar = canW ? `<div class="mom-addbar">
-      <input type="date" class="form-input" id="momActDate" value="${new Date().toISOString().slice(0,10)}">
-      <select class="form-input" id="momActType">${MOMENT_ACT_TYPES.map(t=>`<option value="${t.key}">${t.label}</option>`).join('')}</select>
-      <input type="text" class="form-input" id="momActText" placeholder="내용 입력 (시연·방문은 날짜가 캘린더에 자동 등록)" onkeydown="if(event.key==='Enter')momAddAction()">
-      <button class="btn btn-primary btn-sm" onclick="momAddAction()">+ 추가</button>
+    const when = `${a.date?esc(String(a.date).slice(5).replace('-','.')):''}${a.time?' '+esc(a.time):''}`;
+    const by = a.by ? ((SP_USERS[a.by]&&SP_USERS[a.by].name)||a.by) : '';
+    return `<div class="mom-fd">
+      <div class="mom-fd-ic" style="background:${t.bg};">${t.ic||'📝'}</div>
+      <div class="mom-fd-body">
+        <div class="mom-fd-head"><span class="mom-fd-nm" style="color:${t.color||'var(--text-primary)'};">${esc(t.label)}</span>${a.calId?'<span class="mom-cal">📅</span>':''}<span class="mom-fd-time">· ${when}${by?' · '+esc(by):''}</span>${canW?`<span class="mom-fd-del" title="삭제" onclick="momDelAction('${a.id}')">×</span>`:''}</div>
+        <div class="mom-fd-bubble"><div class="mom-txt">${esc(a.text||'').replace(/\n/g,'<br>')}</div>${a.att?`<div class="mom-att">📎 ${esc(a.att)}</div>`:''}${a.follow?`<div><span class="mom-follow">➡️ ${esc(a.follow)}</span></div>`:''}</div>
+      </div>
+    </div>`;
+  }).join('') : `<div style="font-size:12.5px;color:var(--text-tertiary);padding:4px 0 2px;">아직 기록된 상담·활동이 없어요. 통화·미팅·시연·견적·메일 등을 남겨 주세요.</div>`;
+  const addBar = canW ? `<div class="mom-addform" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+      <div class="mom-k" style="margin-bottom:5px;">유형</div>
+      <div class="mom-chips" id="momTypeChips">${MOMENT_ACT_TYPES.map(t=>`<span class="mom-chip${t.key===_momActSel?' on':''}" data-t="${t.key}" onclick="momPickActType('${t.key}')">${t.ic||''} ${esc(t.label)}</span>`).join('')}</div>
+      <div class="mom-grid2" style="margin-top:10px;">
+        <div><div class="mom-k">날짜</div><input type="date" class="form-input" id="momActDate" value="${new Date().toISOString().slice(0,10)}"></div>
+        <div><div class="mom-k">시간 <span style="color:var(--text-tertiary);font-weight:500;">(선택)</span></div><input type="time" class="form-input" id="momActTime"></div>
+      </div>
+      <div class="mom-k" style="margin-top:10px;">내용</div>
+      <textarea class="form-input" id="momActText" rows="3" placeholder="통화·미팅에서 나온 얘기를 자유롭게 (참석자 · 논의 내용 · 고객 반응 · 결정사항 등)"></textarea>
+      <div class="mom-k" style="margin-top:10px;">다음 할 일 <span style="color:var(--text-tertiary);font-weight:500;">(선택)</span></div>
+      <input type="text" class="form-input" id="momActFollow" placeholder="예: 12/15까지 추가 견적 회신">
+      <div style="display:flex;align-items:center;gap:10px;margin-top:11px;">
+        <label style="font-size:11.5px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="momActCal" ${momentActType(_momActSel).cal?'checked':''}> 📅 캘린더에도 등록 <span style="color:var(--text-tertiary);">(미팅·시연 자동)</span></label>
+        <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="momAddAction()">+ 기록 추가</button>
+      </div>
     </div>` : '';
   // --- ③ 설치 이슈 ---
   let issue;
@@ -7533,7 +7590,7 @@ function renderMoment(){
     <div class="section-desc">문의 성질 · 슈어 후속 액션 · 설치 이슈를 기록해요 · 팀 공유${req?` · <b style="color:var(--status-critical);">${MOMENT_REQ_FROM} 이후 등록 건 필수</b>`:''}</div>
     ${(req&&miss.length)?`<div class="mom-warn"><span style="font-size:18px;">⚠️</span><div><div class="t">영업 모먼트 미기록 · ${miss.join(', ')}</div><div class="s">${MOMENT_REQ_FROM} 이후 등록 건은 영업 모먼트 기록이 필수예요. 아래 항목을 채워 주세요.</div></div></div>`:''}
     <div class="mom-blk"><div class="mom-h"><span class="mom-ico">①</span>문의 성질 ${inqBadge}${inqEditBtn}</div>${inq}</div>
-    <div class="mom-blk"><div class="mom-h"><span class="mom-ico">②</span>슈어 후속 액션 ${acts.length?`<span class="mom-cnt">${acts.length}건</span>`:(req?'<span class="mom-req">필수 · 0건</span>':'')}</div>${log}${addBar}</div>
+    <div class="mom-blk"><div class="mom-h"><span class="mom-ico">②</span>상담·활동 기록 <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);">(통화·미팅 등)</span> ${acts.length?`<span class="mom-cnt">${acts.length}건</span>`:(req?'<span class="mom-req">필수 · 0건</span>':'')}</div>${log}${addBar}</div>
     <div class="mom-blk"><div class="mom-h"><span class="mom-ico">③</span>설치 시 이슈 · 참고사항 ${issueBadge}${issueEditBtn}</div>${issue}</div>
     ${upd}`;
 }
@@ -7544,22 +7601,33 @@ function momCancelInquiry(){ _momEditInq=false; renderMoment(); }
 function momEditIssue(){ _momEditIssue=true; renderMoment(); }
 function momSaveIssue(){ const d=deals.find(x=>x.id===currentDealId); if(!d)return; setMomentIssue(d.id,$('momIssueTxt').value); _momEditIssue=false; renderMoment(); updateMomentTabBtn(d); toast('저장됐어요 ✓'); }
 function momCancelIssue(){ _momEditIssue=false; renderMoment(); }
+let _momActSel = 'call';
+function momPickActType(k){
+  _momActSel = k;
+  document.querySelectorAll('#momTypeChips .mom-chip').forEach(c=>c.classList.toggle('on', c.dataset.t===k));
+  const t = momentActType(k), cb = $('momActCal'); if(cb && t.cal) cb.checked = true;
+}
 function momAddAction(){
   const d=deals.find(x=>x.id===currentDealId); if(!d)return;
-  const date=$('momActDate').value, type=$('momActType').value, text=($('momActText').value||'').trim();
+  const date=$('momActDate').value, time=($('momActTime').value||''), type=_momActSel,
+        text=($('momActText').value||'').trim(), follow=($('momActFollow').value||'').trim();
   if(!date){ toast('날짜를 선택해 주세요', true); return; }
   if(!text){ toast('내용을 입력해 주세요', true); $('momActText').focus(); return; }
-  const t=momentActType(type), act={ id:'ma'+Date.now()+Math.floor(Math.random()*1000), date, type, text };
-  if(t.cal){
+  const t=momentActType(type);
+  const wantCal = ($('momActCal') && $('momActCal').checked) || !!t.cal;
+  const u = (typeof authUser==='function') ? authUser() : null;
+  const act={ id:'ma'+Date.now()+Math.floor(Math.random()*1000), date, time, type, text, follow, by:(u&&u.id)||'' };
+  if(wantCal){
     const ev={ id:'e'+Date.now()+Math.floor(Math.random()*1000), created_at:new Date().toISOString(), type:'meeting',
-      title:`${d.co||d.name||'고객'} ${t.label.replace(' 일정','')}`, start:date, end:date,
-      owner:(d.person||null), participants:null, memo:text+' · 영업 모먼트 자동 등록', source:'moment', dealId:d.id, updated_at:new Date().toISOString() };
+      title:`${d.co||d.name||'고객'} ${t.label}`, start:date, end:date,
+      owner:(d.person||null), participants:null, memo:(time?time+' · ':'')+text+' · 영업 모먼트 자동 등록', source:'moment', dealId:d.id, updated_at:new Date().toISOString() };
     calEvents.push(ev); saveCalEvents(); act.calId=ev.id;
   }
   addMomentAction(d.id, act);
   try{ addActivity(d.id, '영업 모먼트', t.label+' · '+text, {source:'auto'}); }catch(e){}
+  _momActSel = 'call';
   renderMoment(); updateMomentTabBtn(d);
-  toast(t.cal ? '추가됨 · 캘린더에도 등록했어요 ✓' : '추가됐어요 ✓');
+  toast(wantCal ? '기록 추가 · 캘린더에도 등록했어요 ✓' : '기록 추가됐어요 ✓');
 }
 function momDelAction(aid){
   const d=deals.find(x=>x.id===currentDealId); if(!d)return;
@@ -8895,8 +8963,38 @@ function renderShip(){
         <td>${shipStepper(s)}</td>
         <td>${esc(s.person||'-')}</td>
       </tr>`;}).join('') : `<tr><td colspan="11"><div class="empty-state" style="padding:30px;"><div class="empty-title" style="font-size:15px;">등록된 출고·납품 건이 없어요</div><div class="empty-desc">오른쪽 위 "📨 출고 요청"이나 "직접 등록"으로 추가하면 출고일 기준으로 매출에 반영돼요</div></div></td></tr>`}</tbody>${sxShipFoot(list)}`;
+  // 모바일(폰·태블릿) 카드형 목록
+  const sc = $('shipCards');
+  if (sc) sc.innerHTML = list.length ? list.map(s=>shipCardHtml(s)).join('') : `<div class="empty-state" style="padding:30px;"><div class="empty-title" style="font-size:15px;">등록된 출고·납품 건이 없어요</div><div class="empty-desc">오른쪽 위 "📨 출고 요청"이나 "직접 등록"으로 추가하면 매출에 반영돼요</div></div>`;
   updateShipSelUI();
   if (typeof sxAfterShip==='function') sxAfterShip();
+}
+/* 출고·납품 모바일 카드 1건 (표와 같은 데이터·동작) */
+function shipCardHtml(s){
+  const stState = shipReturned(s) ? 'returned' : (s.ship_status==='done'?'done':'request');
+  const stStyle = stState==='returned' ? 'border:1px solid #dc2626;color:#b91c1c;background:#fdecec;'
+    : (stState==='done' ? 'border:1px solid #16a34a;color:#15803d;background:#dcfce7;' : 'border:1px solid #d97706;color:#b45309;background:#fff7ed;');
+  const stage = `<select onclick="event.stopPropagation();" onchange="event.stopPropagation();setShipStatus(${s.id}, this.value)" style="font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:8px;cursor:pointer;${stStyle}">
+      <option value="request" ${stState==='request'?'selected':''}>📦 출고 대기</option>
+      <option value="done" ${stState==='done'?'selected':''}>✅ 출고 완료</option>
+      <option value="returned" ${stState==='returned'?'selected':''}>🔄 반품 완료</option></select>`;
+  const amt = shipReturned(s)
+    ? `<span style="color:var(--status-critical);">${fmtWon(shipNet(s))}</span> <span style="font-size:12px;color:var(--text-tertiary);font-weight:600;text-decoration:line-through;">${fmtWon(s.amount||0)}</span>`
+    : fmtWon(s.amount||0);
+  const gov = (s.gov_support&&(s.gov_order||s.gov_invoice_to||s.gov_install_site))
+    ? `<div style="font-size:11px;color:#4338ca;font-weight:600;margin-top:6px;background:#f2f4ff;border:1px solid #d5dbf7;border-radius:6px;padding:5px 8px;line-height:1.5;">🏛️ ${[s.gov_order?'발주 '+esc(s.gov_order):'',s.gov_invoice_to?'계산서 '+esc(s.gov_invoice_to):'',s.gov_install_site?'설치사 '+esc(s.gov_install_site):''].filter(Boolean).join(' · ')}</div>` : '';
+  return `<div class="shipc" onclick="sxOpen('ship',${s.id})">
+    <div class="shipc-top">
+      <label class="shipc-chk" onclick="event.stopPropagation();"><input type="checkbox" class="sh-chk" ${shipSelected.has(s.id)?'checked':''} onclick="event.stopPropagation();toggleShipSel(${s.id},this.checked)"></label>
+      <div class="shipc-nm">${esc(s.name||s.co||'-')}${typeof shipReqTag==='function'?shipReqTag(s):''}${shipReturned(s)?` <span style="font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;background:#fdecec;color:var(--status-critical);">🔄 반품${s.return_qty?' '+esc(s.return_qty)+'대':''}</span>`:''}</div>
+      <div class="shipc-dt">${fmtDate(s.ship_date)}</div>
+    </div>
+    ${s.co?`<div class="shipc-co">🏢 ${esc(s.co)}${s.addr?` · 📍 ${esc(s.addr)}`:''}</div>`:''}
+    <div class="shipc-pr">${sxProdCell(s)}<span style="color:var(--text-tertiary);"> · ${sxQtyCell(s)}</span></div>
+    <div class="shipc-amt">${amt}<span style="font-size:11.5px;color:var(--text-tertiary);font-weight:600;"> 원 (VAT ${fmtWon(Math.round(shipNet(s)*1.1))})</span></div>
+    ${gov}${s.memo?`<div style="font-size:11px;color:var(--text-tertiary);margin-top:6px;">📝 ${esc(s.memo)}</div>`:''}
+    <div class="shipc-foot">${stage}${shipStepper(s)}</div>
+  </div>`;
 }
 function onShipYear(){ renderShip(); }
 function setShipStatus(id, val){
@@ -13500,6 +13598,28 @@ srBadge();
     setout:sc=>{ invOpen('setout'); setTimeout(function(){ const el=document.getElementById('fSet'); if(el){ el.value=decodeURIComponent(sc); setDeductPreview(); } },0); } };
   window.invEnter=invEnter;
 })();
+</script>
+<!-- 하단 탭바 (폰·태블릿 전용) -->
+<nav class="bottom-tab" id="bottomTab">
+  <button class="bt" data-pg="dashboard" onclick="btGo('dashboard')"><span class="ic">📊</span><span>실적</span></button>
+  <button class="bt" data-pg="projects" onclick="btGo('projects')"><span class="ic">🗂️</span><span>프로젝트</span></button>
+  <button class="bt" data-pg="ship" onclick="btGo('ship')"><span class="ic">🚚</span><span>출고</span></button>
+  <button class="bt" data-pg="finance" onclick="btGo('finance')"><span class="ic">💰</span><span>수금·재무</span></button>
+  <button class="bt" id="btMore" onclick="document.getElementById('sidebar').classList.toggle('open')"><span class="ic">☰</span><span>더보기</span></button>
+</nav>
+<script>
+  function btGo(pg){ document.getElementById('sidebar').classList.remove('open'); showPage(pg); }
+  function updateBottomTab(name){
+    document.querySelectorAll('#bottomTab .bt[data-pg]').forEach(b=>b.classList.toggle('on', b.dataset.pg===name || (name==='detail'&&b.dataset.pg==='projects')));
+    // 권한 없는 탭은 숨김
+    try{
+      document.querySelectorAll('#bottomTab .bt[data-pg]').forEach(b=>{
+        const mm = (typeof spMenuByPage==='function') ? spMenuByPage(b.dataset.pg) : null;
+        const hide = mm && typeof menuPerm==='function' && menuPerm(mm.key)==='';
+        b.style.display = hide ? 'none' : '';
+      });
+    }catch(e){}
+  }
 </script>
 
 </body>
