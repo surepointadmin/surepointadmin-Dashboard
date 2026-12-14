@@ -12483,6 +12483,46 @@ function sxShipFoot(list){
 
 /* ── 설치건 탭 ── */
 function sxDealOf(r){ return (typeof deals!=='undefined') ? deals.find(x=>x.id===r.deal_id) : null; }
+/* ===== 설치건 출고요청 — 연결 프로젝트(딜) 변경 ===== */
+function srDealPick(reqId){
+  const box=$('srDealBox'); if(!box) return;
+  box.innerHTML = `<div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg-subtle);">
+    <input type="text" class="form-input" id="srDealQ" placeholder="회사·현장·딜명·제품 검색" oninput="srDealFilter(${reqId})" style="margin-bottom:8px;">
+    <div id="srDealList" style="max-height:230px;overflow:auto;"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btn-secondary btn-sm" onclick="sxOpen('req',${reqId})">취소</button></div>
+  </div>`;
+  srDealFilter(reqId);
+  setTimeout(()=>{ const i=$('srDealQ'); if(i) i.focus(); },40);
+}
+function srDealFilter(reqId){
+  const r=shipReqs.find(x=>x.id===reqId);
+  const q=(($('srDealQ')&&$('srDealQ').value)||'').toLowerCase().trim();
+  let ds=deals.filter(d=>!isLost(d));
+  if(q) ds=ds.filter(d=>`${d.co||''} ${d.site||''} ${d.name||''} ${d.prod||''} ${d.person||''}`.toLowerCase().includes(q));
+  ds=ds.sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''))).slice(0,30);
+  const list=$('srDealList'); if(!list) return;
+  list.innerHTML = ds.length ? ds.map(d=>{
+    const cur = r && r.deal_id===d.id;
+    return `<div onclick="srDealSet(${reqId},${d.id})" style="padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;${cur?'background:#eef5ff;':''}" onmouseover="this.style.background='#f0f3f7'" onmouseout="this.style.background='${cur?'#eef5ff':'transparent'}'">
+      <span style="flex:1;min-width:0;"><b style="font-size:13px;">${esc(d.co||d.name||'-')}</b>${d.site?` <span style="color:var(--text-tertiary);font-size:12px;">· ${esc(d.site)}</span>`:''}<div style="font-size:11px;color:var(--text-tertiary);">${esc(canonStage(d))}${d.prod?' · '+esc(d.prod):''} · 담당 ${esc(d.person||'-')}</div></span>
+      ${cur?'<span style="font-size:11px;font-weight:800;color:var(--primary);flex-shrink:0;">현재</span>':'<span style="font-size:11px;color:var(--primary);font-weight:700;flex-shrink:0;">선택 →</span>'}</div>`;
+  }).join('') : `<div style="font-size:12px;color:var(--text-tertiary);padding:10px;">검색 결과가 없어요</div>`;
+}
+function srDealSet(reqId, dealId){
+  const r=shipReqs.find(x=>x.id===reqId); if(!r) return;
+  const nd=deals.find(x=>x.id===dealId); if(!nd) return;
+  if(r.deal_id===dealId){ sxOpen('req',reqId); return; }
+  const old=deals.find(x=>x.id===r.deal_id);
+  if(!confirm(`이 출고 요청의 연결 프로젝트를\n${old?(old.co||old.name||'(이전 딜)'):'(이전 딜)'} → ${nd.co||nd.name||'새 딜'} (으)로 바꿀까요?`)) return;
+  r.deal_id=dealId;
+  if(!Array.isArray(r.log)) r.log=[];
+  r.log.push({type:'reverted', msg:`연결 프로젝트 변경: ${old?(old.co||old.name||old.id):'(이전)'} → ${nd.co||nd.name||nd.id}`, at:new Date().toISOString(), by:(typeof curUser==='function'?curUser():'')});
+  saveShipReqs();
+  try{ addActivity(dealId,'출고 요청 연결','출고 요청이 이 프로젝트로 연결됐어요'+(old?` (이전: ${old.co||old.name||old.id})`:''),{source:'auto'}); }catch(e){}
+  sxOpen('req',reqId);
+  if(typeof sxRenderInst==='function') sxRenderInst();
+  toast('연결 프로젝트를 바꿨어요 ✓');
+}
 function sxRound(r){ const same = sxDealReqs().filter(x=>x.deal_id===r.deal_id).sort((a,b)=>new Date(a.requested_at)-new Date(b.requested_at)); return (same.findIndex(x=>x.id===r.id)+1)+'차'; }
 function sxInstKey(r){ return sxInstBasis==='req' ? sxLocalMonth(r.requested_at) : sxLocalMonth(r.done_at); }
 function sxInstMonthOk(r){ return !sxInstMonth || sxInstKey(r)===sxInstMonth; }
@@ -12678,9 +12718,9 @@ function sxRenderDrawer(){
     <div class="sx-dh"><div style="display:flex;justify-content:space-between;gap:10px;"><div>${tag} ${(r&&r.order_no)?`<span style="font-size:12px;color:var(--text-tertiary);margin-left:4px;">${esc(r.order_no)}</span>`:''}<h2>${esc(title)}</h2></div><button class="sx-x" onclick="sxClose()">×</button></div>
       <div style="margin-top:10px;">${stHtml}</div></div>
     <div class="sx-db">
-      ${isInst?`<div class="sx-sec">🗂️ 연결된 프로젝트(딜) ${d?`<span class="sx-deal" style="font-size:12px;" onclick="sxClose();openDetail(${d.id})">딜 열기 ↗</span>`:''}</div>
-        <div class="sx-info"><b>딜</b><span>${d?esc((d.co||'')+(d.site?' · '+d.site:''))+` <span class="sx-stage">${esc(canonStage(d))}</span>`:'(삭제된 딜)'}</span>
-          ${p?`<b>설치 진행</b><span>${p.done} / ${p.total}대</span>`:''}<b>매출</b><span style="color:var(--text-tertiary);">딜에서 관리 (여기선 출고 상태만)</span></div>
+      ${isInst?`<div class="sx-sec">🗂️ 연결된 프로젝트(딜) ${d?`<span class="sx-deal" style="font-size:12px;" onclick="sxClose();openDetail(${d.id})">딜 열기 ↗</span>`:''}${(typeof canWrite!=='function'||canWrite('ship'))?`<button class="btn btn-secondary btn-sm" style="margin-left:8px;" onclick="srDealPick(${r.id})">🔗 프로젝트 변경</button>`:''}</div>
+        <div id="srDealBox"><div class="sx-info"><b>딜</b><span>${d?esc((d.co||'')+(d.site?' · '+d.site:''))+` <span class="sx-stage">${esc(canonStage(d))}</span>`:'(삭제된 딜)'}</span>
+          ${p?`<b>설치 진행</b><span>${p.done} / ${p.total}대</span>`:''}<b>매출</b><span style="color:var(--text-tertiary);">딜에서 관리 (여기선 출고 상태만)</span></div></div>
         <div class="sx-sec">📨 이 딜의 출고 요청 (${same.length}회)</div>
         <div class="sx-reqs">${same.map((x,i)=>`<div class="r ${x.id===r.id?'cur':''}" onclick="sxOpen('req',${x.id})"><b style="white-space:nowrap;">${i+1}차</b><span style="white-space:nowrap;">${srStamp(x.requested_at).slice(5)}</span><span style="flex:1;">${(x.items||[]).map(it=>esc(it.name)+' '+it.qty+sxUnitOf(it)).join(', ')}</span>${sxReqState(x)==='done'?'<span class="sx-jd" style="background:#dcfce7;color:#15803d;">완료</span>':sxReqState(x)==='ret'?'<span class="sx-jd fail">반품</span>':'<span class="sx-jd" style="background:#fff7ed;color:#b45309;">대기</span>'}</div>`).join('')}</div>`:''}
       <div class="sx-sec">📋 출고 정보 ${s?`<button class="btn btn-secondary btn-sm" onclick="sxClose();openShipModal(${s.id})">✏️ 수정 (금액·계산서·수금)</button>`:''}</div>
