@@ -729,6 +729,12 @@
         .df-drop .big{font-size:22px;display:block;margin-bottom:4px;}
         .df-drop.over{background:#dbeafe;border-color:var(--primary);color:var(--primary);}
         [id^="attachHost_"].drag-over{outline:2px dashed var(--primary);outline-offset:4px;border-radius:12px;}
+        .df-drop.df-drop-sm{padding:9px 12px;font-size:11.5px;margin-bottom:0;}
+        .df-drop.df-drop-sm .big{display:none;}
+        .df-grid-sm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+        .df-grid-sm .df-item{width:62px;}
+        .df-grid-sm .df-item img{width:62px;height:62px;object-fit:cover;border-radius:8px;}
+        .df-grid-sm .df-item.df-doc{width:92px;}
         .mom-cal{display:inline-block;font-size:10px;font-weight:800;color:#c2740a;background:#fff7ed;border:1px solid #ffe0b8;border-radius:6px;padding:1px 7px;margin-left:6px;}
         .mom-txt{font-size:12.5px;line-height:1.5;}
         .mom-del{cursor:pointer;color:var(--text-tertiary);font-weight:800;margin-left:auto;align-self:flex-start;font-size:15px;line-height:1;}
@@ -7559,7 +7565,7 @@ function renderMoment(){
       <div class="mom-fd-ic" style="background:${t.bg};">${t.ic||'📝'}</div>
       <div class="mom-fd-body">
         <div class="mom-fd-head"><span class="mom-fd-nm" style="color:${t.color||'var(--text-primary)'};">${esc(t.label)}</span>${a.calId?'<span class="mom-cal">📅</span>':''}<span class="mom-fd-time">· ${when}${by?' · '+esc(by):''}</span>${canW?`<span class="mom-fd-del" title="삭제" onclick="momDelAction('${a.id}')">×</span>`:''}</div>
-        <div class="mom-fd-bubble"><div class="mom-txt">${esc(a.text||'').replace(/\n/g,'<br>')}</div>${a.att?`<div class="mom-att">📎 ${esc(a.att)}</div>`:''}${a.follow?`<div><span class="mom-follow">➡️ ${esc(a.follow)}</span></div>`:''}</div>
+        <div class="mom-fd-bubble"><div class="mom-txt">${esc(a.text||'').replace(/\n/g,'<br>')}</div>${a.att?`<div class="mom-att">📎 ${esc(a.att)}</div>`:''}${a.follow?`<div><span class="mom-follow">➡️ ${esc(a.follow)}</span></div>`:''}${(canW||getAttachFiles('moment_'+d.id+'_'+a.id).length)?renderAttachBoxCompact('moment_'+d.id+'_'+a.id):''}</div>
       </div>
     </div>`;
   }).join('') : `<div style="font-size:12.5px;color:var(--text-tertiary);padding:4px 0 2px;">아직 기록된 상담·활동이 없어요. 통화·미팅·시연·견적·메일 등을 남겨 주세요.</div>`;
@@ -8298,8 +8304,23 @@ function deleteBatch(){
 }
 /* ===== 사진·자료 첨부 (딜·출고·A/S 공용) — scope = deal_<id> | ship_<id> | as_<id> ===== */
 function renderAttachBox(scope){ return `<div id="attachHost_${scope}" ondragover="dfDragOver(event,this)" ondragleave="dfDragLeave(event,this)" ondrop="dfDrop(event,'${scope}',this)">${renderAttachInner(scope)}</div>`; }
+/* 컴팩트(기록별 등) 첨부 — 작은 썸네일 + 작은 드롭존 */
+const _attachCompactScopes = new Set();
+function renderAttachBoxCompact(scope){ _attachCompactScopes.add(scope); return renderAttachBox(scope); }
 function renderAttachInner(scope){
   const files = getAttachFiles(scope);
+  if (_attachCompactScopes.has(scope)){
+    const th = files.map(f=> f.type==='image'
+      ? `<div class="df-item"><a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.name||'')}" loading="lazy"></a><span class="df-del" onclick="event.stopPropagation();deleteAttachFile('${scope}','${f.id}')">×</span></div>`
+      : `<div class="df-item df-doc"><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.name||'')}"><div class="df-ic">${f.type==='pdf'?'📄':'📎'}</div><div class="df-nm">${esc(f.name||'파일')}</div></a><span class="df-del" onclick="event.stopPropagation();deleteAttachFile('${scope}','${f.id}')">×</span></div>`
+    ).join('');
+    return `<div style="margin-top:9px;">
+      ${files.length?`<div class="df-grid df-grid-sm">${th}</div>`:''}
+      <div id="dfProgress_${scope}" style="display:none;font-size:11px;color:var(--primary);font-weight:700;margin:6px 0;">⏳ 업로드 중…</div>
+      <label class="df-drop df-drop-sm">📎 사진·PDF 추가 <span style="font-weight:500;color:var(--text-tertiary);">(끌어다 놓기 · 선택)</span>
+        <input type="file" accept="image/*,application/pdf,.pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt" multiple hidden onchange="onAttachPicked('${scope}', this)"></label>
+    </div>`;
+  }
   const items = files.map(f=>{
     if (f.type==='image'){
       return `<div class="df-item"><a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.name||'')}" loading="lazy"></a><span class="df-del" title="삭제" onclick="event.stopPropagation();deleteAttachFile('${scope}','${f.id}')">×</span></div>`;
