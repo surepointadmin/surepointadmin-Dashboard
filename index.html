@@ -1493,7 +1493,7 @@
                     </div>
                     <div class="search-box">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                        <input type="text" placeholder="딜명, 고객사, 제품, 현장 검색..." id="searchInput" oninput="renderProjects()">
+                        <input type="text" placeholder="딜명, 고객사, 제품, 현장, 담당자 검색..." id="searchInput" oninput="renderProjects()">
                     </div>
                     <select class="filter-select" id="stageFilter" onchange="renderProjects()">
                         <option value="">전체 단계</option>
@@ -6967,7 +6967,7 @@ function renderProjects(){
   // 단계를 제외한 모든 필터를 적용한 기준 목록 (엑셀 단계별 내보내기에서 재사용)
   const baseNoStage = deals.filter(d => {
     if (q) {
-      const hay = `${d.name||''} ${d.co||''} ${d.prod||''} ${d.site||''}`.toLowerCase();
+      const hay = `${d.name||''} ${d.co||''} ${d.prod||''} ${d.site||''} ${d.person||''} ${d.contact_name||''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     if (mf && d.person !== mf) return false;
