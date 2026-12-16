@@ -398,6 +398,18 @@
             display: flex;
             flex-direction: column;
         }
+        /* 딜 선택 모드: 체크박스 + 선택 하이라이트 */
+        .project-card.pcsel { padding-left: 48px; cursor: pointer; }
+        .project-card.pcsel * { pointer-events: none; }
+        .project-card .pc-check {
+            position: absolute; top: 14px; left: 13px;
+            width: 24px; height: 24px; border-radius: 7px;
+            border: 2px solid #cbd5e1; background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 900; color: #fff; z-index: 3;
+        }
+        .project-card.pcsel-on { border-color: #dc2626 !important; box-shadow: 0 0 0 2px #fecaca !important; background: #fff8f8; }
+        .project-card.pcsel-on .pc-check { background: #dc2626; border-color: #dc2626; }
         /* 시안 4: 하단 영역(원프로젝트 링크·추가건·공통 메타) 바닥 고정 */
         .pc-foot { margin-top: auto; }
         .pc-meta { margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--border); font-size: 11px; color: var(--text-tertiary); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
@@ -6963,6 +6975,36 @@ function renderAttention(){
 /* ---- 딜 목록 ---- */
 let _momentFilterOn = false;
 function toggleMomentFilter(){ _momentFilterOn = !_momentFilterOn; renderProjects(); }
+
+/* ── 딜 선택·삭제 모드 (처음엔 체크박스 숨김 → '선택' 버튼으로 켜기) ── */
+let projSelMode = false;
+let projSelected = new Set();
+function toggleProjSelMode(){ projSelMode = !projSelMode; if(!projSelMode) projSelected.clear(); renderProjects(); }
+function toggleProjSel(id, ev){ if(ev) ev.stopPropagation(); if(projSelected.has(id)) projSelected.delete(id); else projSelected.add(id); renderProjects(); }
+function projSelectAll(){ (window._projRenderedIds||[]).forEach(id=>projSelected.add(id)); renderProjects(); }
+async function projBulkDelete(){
+  const ds = [...projSelected].map(id=>deals.find(x=>x.id===id)).filter(Boolean);
+  if(!ds.length){ toast('선택된 딜이 없어요', true); return; }
+  if(!confirm(`선택한 딜 ${ds.length}건을 삭제할까요?\n연결된 수금·활동 기록·제품 구성도 함께 삭제되며, surepoint에서도 사라져요.`)) return;
+  if(!confirm('정말 삭제할까요? 이 작업은 되돌릴 수 없어요.')) return;
+  let n=0;
+  for(const d of ds){
+    try{
+      for (const t of ['stock_transactions','mass_projects','deal_products','deal_logs','receivables']) { await sbDeleteWhere(t, `deal_id=eq.${d.id}`); }
+      await sbDelete('deals', d.id);
+      deals = deals.filter(x=>x.id!==d.id);
+      dealLogs = dealLogs.filter(x=>x.deal_id!==d.id); dealProducts = dealProducts.filter(x=>x.deal_id!==d.id); recvList = recvList.filter(x=>x.deal_id!==d.id);
+      const parentOf = orderLinks[d.id] != null ? +orderLinks[d.id] : null; delete orderLinks[d.id];
+      Object.keys(orderLinks).forEach(k=>{ if (+orderLinks[k] === d.id) { if (parentOf != null) orderLinks[k] = parentOf; else delete orderLinks[k]; } });
+      n++;
+    }catch(err){ toast(err.message, true); }
+  }
+  saveLinksLocal();
+  projSelected.clear(); projSelMode = false;
+  toast(`${n}건 삭제됐어요 (surepoint에 반영)`);
+  renderProjects();
+  if ($('dashboardPage') && $('dashboardPage').classList.contains('active')) renderDashboard();
+}
 function renderProjects(){
   const q = ($('searchInput').value || '').toLowerCase();
   const sf = $('stageFilter').value;
@@ -7135,9 +7177,19 @@ function renderProjects(){
       <span style="font-size:12px;color:var(--text-tertiary);">${cardFilterOpen ? '' : cardSummary}</span>
       <span onclick="toggleCardFilter()" style="font-size:12px;font-weight:700;color:var(--primary);cursor:pointer;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">${cardFilterOpen ? '필터 숨기기 ▲' : '필터 보기 ▼'}</span>
     </div>`;
+  const selBtn = `<button onclick="toggleProjSelMode()" style="padding:8px 15px;border-radius:9px;border:1.5px solid ${projSelMode?'#dc2626':'var(--border)'};background:${projSelMode?'#dc2626':'#fff'};color:${projSelMode?'#fff':'var(--text-secondary)'};font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">${projSelMode?'✕ 선택 취소':'☑ 선택'}</button>`;
+  const selBar = projSelMode ? `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff5f5;border:1px solid #f3c0c0;border-radius:10px;padding:9px 12px;">
+      <b style="font-size:13px;color:#b91c1c;">☑ ${projSelected.size}건 선택됨</b>
+      <span style="font-size:11.5px;color:var(--text-tertiary);">카드를 눌러 선택하세요</span>
+      <button class="btn btn-secondary btn-sm" onclick="projSelectAll()">현재 목록 전체 선택</button>
+      <button class="btn btn-secondary btn-sm" onclick="projSelected.clear();renderProjects()">선택 해제</button>
+      <span style="flex:1;min-width:10px;"></span>
+      <button class="btn btn-sm" style="background:#dc2626;color:#fff;border:none;font-weight:800;${projSelected.size?'':'opacity:.45;pointer-events:none;'}" onclick="projBulkDelete()">🗑️ 선택 삭제${projSelected.size?' ('+projSelected.size+')':''}</button>
+    </div>` : '';
   const ctrl = `
     <div style="grid-column:1/-1;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">${tabBtn('rev')}${tabBtn('pre')}${tabBtn('lost')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${tabBtn('rev')}${tabBtn('pre')}${tabBtn('lost')}<span style="flex:1;min-width:10px;"></span>${selBtn}</div>
+      ${selBar}
       ${cardToggleBar}
       ${cardFilterOpen ? stageRow + yearRow + monthRow : ''}
     </div>`;
@@ -7200,11 +7252,17 @@ function projectCardHtml(d, seq, mode){
   // 회사명 블록 (재사용)
   const coHtml = d.co?`<span class="co-fin" data-co="${esc(d.co)}" onclick="event.stopPropagation();openCoFinPop(this.dataset.co,event)">${esc(d.co)}</span>`:'-';
   const pdone = partialDone(d);
+  // ── 선택 모드: 체크박스 + 카드 클릭=선택토글 ──
+  const _selOn = projSelMode, _sel = projSelected.has(d.id);
+  const _chk = _selOn ? `<div class="pc-check">${_sel?'✓':''}</div>` : '';
+  const _selCls = _selOn ? ' pcsel'+(_sel?' pcsel-on':'') : '';
+  const _onclk = _selOn ? `toggleProjSel(${d.id},event)` : `openDetail(${d.id})`;
   // ── 세금계산서완료 탭에서 '부분완료' 딜을 완료분만 compact 카드로 ──
   if(mode==='partialTax' && pdone){
     const realized = dealRealizedWon(d);
     return `
-    <div class="project-card" onclick="openDetail(${d.id})" style="background:#fcfcfd;">
+    <div class="project-card${_selCls}" onclick="${_onclk}" style="background:#fcfcfd;">
+      ${_chk}
       <div class="pc-wrap">
         <div class="pc-left">
           <div class="pc-coBig">🏢 ${coHtml} <span class="pc-partial-badge">🟡 부분완료 ${pdone.net}/${pdone.total}</span></div>
@@ -7316,7 +7374,8 @@ function projectCardHtml(d, seq, mode){
       <span style="font-size:11.5px;font-weight:800;color:#b45309;">📝 입력 누락 · ${_miss.join(' · ')}</span>
       <span style="margin-left:auto;font-size:11.5px;font-weight:800;color:var(--primary);">입력 →</span></div>` : '';
   return `
-  <div class="project-card" onclick="openDetail(${d.id})"${_cardStyle}>
+  <div class="project-card${_selCls}" onclick="${_onclk}"${_cardStyle}>
+    ${_chk}
     ${extRibbon}
     ${reqBar}
     ${_missBar}
@@ -12485,7 +12544,22 @@ function sxRenderShipSel(){
       <button class="btn btn-secondary btn-sm" onclick="shipBulkSet('coll',false)">수금 전</button>
       <span style="width:1px;height:16px;background:#bfdbfe;"></span>
       <button class="btn btn-secondary btn-sm" onclick="exportShipExcel()">📥 엑셀</button>
+      <button class="btn btn-secondary btn-sm" style="color:#dc2626;border-color:#f3c0c0;" onclick="shipBulkDelete()">🗑️ 선택 삭제</button>
       <button class="btn btn-secondary btn-sm" onclick="shipSelected.clear();renderShip()">선택 해제</button></div>` : '';
+}
+function shipBulkDelete(){
+  const ss = [...shipSelected].map(id=>shipments.find(x=>x.id===id)).filter(Boolean);
+  if(!ss.length){ toast('선택된 출고 건이 없어요', true); return; }
+  if(!confirm(`선택한 출고·납품 ${ss.length}건을 삭제할까요?\n매출 반영에서도 제외돼요.`)) return;
+  if(!confirm('정말 삭제할까요? 이 작업은 되돌릴 수 없어요.')) return;
+  const ids = ss.map(s=>s.id);
+  shipments = shipments.filter(x=>!ids.includes(x.id));
+  saveShipLocal();
+  if(shipRemoteOn) ids.forEach(id=>sbDelete(SHIP_TABLE, id).catch(()=>{}));
+  shipSelected.clear();
+  renderShip();
+  if ($('dashboardPage') && $('dashboardPage').classList.contains('active')) renderDashboard();
+  toast(`${ids.length}건 삭제됐어요`);
 }
 function sxProdCell(s){
   const ps = Array.isArray(s.products) && s.products.length ? s.products : [{ name:s.prod||'-', qty:s.qty }];
@@ -12601,7 +12675,7 @@ function sxRenderInst(){
     <div class="sx-tools"><input id="sxInstQ" placeholder="딜·현장·제품 검색" value="${esc(sxInstQ)}" oninput="sxInstQ=this.value;sxRenderInst();const e=$('sxInstQ');e.focus();e.setSelectionRange(e.value.length,e.value.length)">
       <span class="sx-mf"><select onchange="sxInstBasis=this.value;sxRenderInst()"><option value="done" ${sxInstBasis==='done'?'selected':''}>출고 완료일 기준</option><option value="req" ${sxInstBasis==='req'?'selected':''}>요청일 기준</option></select>
       <select class="msel" onchange="sxInstMonth=this.value;sxInstSel.clear();sxRenderInst()"><option value="">전체 기간</option>${sxMonthOptions(keys, sxInstMonth)}</select></span></div></div>
-    ${sxInstSel.size?`<div class="sx-selbar">${sxInstSel.size}건 선택됨 <button class="btn btn-secondary btn-sm" onclick="sxBulkInstDone()">✅ 일괄 출고 완료</button><button class="btn btn-secondary btn-sm" onclick="sxInstSel.clear();sxRenderInst()">선택 해제</button></div>`:''}`;
+    ${sxInstSel.size?`<div class="sx-selbar">${sxInstSel.size}건 선택됨 <button class="btn btn-secondary btn-sm" onclick="sxBulkInstDone()">✅ 일괄 출고 완료</button><button class="btn btn-secondary btn-sm" style="color:#dc2626;border-color:#f3c0c0;" onclick="sxInstBulkDelete()">🗑️ 선택 삭제</button><button class="btn btn-secondary btn-sm" onclick="sxInstSel.clear();sxRenderInst()">선택 해제</button></div>`:''}`;
   alignFtg($('sxInstPanel'));
   // 표
   const jp = r => r.jandi && r.jandi.status==='sent' ? '<span class="sx-jd">💬 전송</span>' : r.jandi && r.jandi.status==='failed' ? '<span class="sx-jd fail">⚠ 실패</span>' : '<span class="sx-jd off">미연결</span>';
@@ -12700,6 +12774,18 @@ async function sxBulkInstDone(){
   sxInstSel.clear(); sxRenderAll();
   await sxBulkNotify(rs.map(r=>`🔧 ${r.customer||''}${r.site&&r.site!==r.customer?' / '+r.site:''} · ${(r.items||[]).map(i=>i.name+' ×'+i.qty).join(', ')}`));
   toast(`${rs.length}건 출고 완료 ✓ 잔디에 묶어서 알렸어요`);
+}
+function sxInstBulkDelete(){
+  const rs = [...sxInstSel].map(id=>shipReqs.find(x=>x.id===id)).filter(Boolean);
+  if(!rs.length){ toast('선택된 설치건이 없어요', true); return; }
+  if(!confirm(`선택한 설치 출고요청 ${rs.length}건을 삭제할까요?\n출고요청 기록에서 사라져요. (프로젝트 딜은 그대로 남아요)`)) return;
+  if(!confirm('정말 삭제할까요? 이 작업은 되돌릴 수 없어요.')) return;
+  const ids = rs.map(r=>r.id);
+  shipReqs = shipReqs.filter(r=>!ids.includes(r.id));
+  saveShipReqs();
+  sxInstSel.clear();
+  sxRenderAll();
+  toast(`${ids.length}건 삭제됐어요`);
 }
 
 /* ── 설치건 출고 요청: 딜 고르기 ── */
