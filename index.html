@@ -701,6 +701,7 @@
         .badge-repeat    { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
         /* 무상 데모 배지 (🆓 + 청록) */
         .badge-demo { display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#fff; background:#0d9488; border:1px solid #0d9488; border-radius:999px; padding:2px 8px; white-space:nowrap; box-shadow:0 1px 3px rgba(13,148,136,0.35); }
+        .badge-svc { display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#7c3aed; background:#f3ebfd; border:1px solid #ddcdf6; border-radius:999px; padding:2px 8px; white-space:nowrap; }
         /* 영업 모먼트 */
         .mom-blk{border:1px solid var(--border);border-radius:12px;padding:15px 16px;margin-bottom:13px;}
         .mom-blk:last-child{margin-bottom:0;}
@@ -2479,19 +2480,12 @@
                     <select class="form-input" id="ncInflow"></select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">제품 구성 <span style="color:var(--text-tertiary);font-weight:400;font-size:12px;">(제품·설치비 여러 개 입력 가능)</span></label>
-                    <table style="width:100%;border-collapse:collapse;">
-                        <thead><tr>
-                            <th style="text-align:left;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;">제품명</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:56px;">수량</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:96px;">대당 단가</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:88px;">설치비/대</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:86px;">소계</th>
-                            <th style="width:22px;"></th>
-                        </tr></thead>
-                        <tbody id="ncItemsRows"></tbody>
-                    </table>
-                    <button type="button" onclick="addDealItem()" style="margin-top:8px;width:100%;border:1px dashed #a9c9ea;background:#f2f8fd;color:var(--primary);border-radius:8px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;">+ 제품 추가</button>
+                    <label class="form-label">제품·서비스 구성 <span style="color:var(--text-tertiary);font-weight:400;font-size:12px;">(제품·컨설팅·솔루션 등 · 유형별 입력)</span></label>
+                    <div id="ncItemsRows"></div>
+                    <div style="display:flex;gap:8px;margin-top:4px;">
+                      <button type="button" onclick="addDealItem()" style="flex:1;border:1px dashed #a9c9ea;background:#f2f8fd;color:var(--primary);border-radius:8px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;">+ 제품 추가</button>
+                      <button type="button" onclick="addDealItemSvc()" style="flex:1;border:1px dashed #d9bdf0;background:#faf5ff;color:#7c3aed;border-radius:8px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;">+ 견적항목 (컨설팅·솔루션)</button>
+                    </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
                         <span style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">총 금액 (공급가)</span>
                         <div style="text-align:right;"><div id="ncItemsTotal" style="font-size:17px;font-weight:800;">0원</div><div id="ncItemsVat" style="font-size:11px;color:var(--text-tertiary);"></div></div>
@@ -2733,19 +2727,12 @@
                     <input type="text" class="form-input" id="edContactEmail" placeholder="예: hong@company.com">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">제품 구성 <span style="color:var(--text-tertiary);font-weight:400;font-size:12px;">(제품·설치비 여러 개 입력 가능)</span></label>
-                    <table style="width:100%;border-collapse:collapse;">
-                        <thead><tr>
-                            <th style="text-align:left;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;">제품명</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:56px;">수량</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:96px;">대당 단가</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:88px;">설치비/대</th>
-                            <th style="text-align:right;font-size:11px;color:var(--text-tertiary);font-weight:700;padding:4px 5px;width:86px;">소계</th>
-                            <th style="width:22px;"></th>
-                        </tr></thead>
-                        <tbody id="edItemsRows"></tbody>
-                    </table>
-                    <button type="button" onclick="addDealItem()" style="margin-top:8px;width:100%;border:1px dashed #a9c9ea;background:#f2f8fd;color:var(--primary);border-radius:8px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;">+ 제품 추가</button>
+                    <label class="form-label">제품·서비스 구성 <span style="color:var(--text-tertiary);font-weight:400;font-size:12px;">(제품·컨설팅·솔루션 등 · 유형별 입력)</span></label>
+                    <div id="edItemsRows"></div>
+                    <div style="display:flex;gap:8px;margin-top:4px;">
+                      <button type="button" onclick="addDealItem()" style="flex:1;border:1px dashed #a9c9ea;background:#f2f8fd;color:var(--primary);border-radius:8px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;">+ 제품 추가</button>
+                      <button type="button" onclick="addDealItemSvc()" style="flex:1;border:1px dashed #d9bdf0;background:#faf5ff;color:#7c3aed;border-radius:8px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;">+ 견적항목 (컨설팅·솔루션)</button>
+                    </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
                         <span style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">총 금액 (공급가)</span>
                         <div style="text-align:right;"><div id="edItemsTotal" style="font-size:17px;font-weight:800;">0원</div><div id="edItemsVat" style="font-size:11px;color:var(--text-tertiary);"></div></div>
@@ -3118,15 +3105,22 @@
         function isMeeting(d){ try{ return (typeof canonStage==='function')?canonStage(d)==='미팅접촉':stageNorm(d.stage)==='미팅접촉'; }catch(e){ return stageNorm(d.stage)==='미팅접촉'; } }
         function dealItemsFor(d){
           try{ var kv=(typeof getDealItems==='function')?getDealItems(d.id):null;
-            if(kv&&kv.length) return kv.map(function(p){return {name:p.name||'',qty:+p.qty||1,unit:+p.unit||0,fee:+p.fee||0};}); }catch(e){}
+            if(kv&&kv.length) return kv.map(function(p){return {name:p.name||'',qty:+p.qty||1,unit:+p.unit||0,fee:+p.fee||0,type:p.type||'제품',typeEtc:p.typeEtc||''};}); }catch(e){}
           try{ if(typeof dealProducts!=='undefined'&&dealProducts){ var dp=dealProducts.filter(function(p){return p.deal_id===d.id;});
-            if(dp.length) return dp.map(function(p){return {name:p.prod||'',qty:+p.qty||1,unit:+p.unit_price||0,fee:+p.install_fee||0};}); } }catch(e){}
-          if(d.prod||d.unit_price) return [{name:d.prod||'',qty:+d.qty||1,unit:+d.unit_price||0,fee:0}];
+            if(dp.length) return dp.map(function(p){return {name:p.prod||'',qty:+p.qty||1,unit:+p.unit_price||0,fee:+p.install_fee||0,type:'제품'};}); } }catch(e){}
+          if(d.prod||d.unit_price) return [{name:d.prod||'',qty:+d.qty||1,unit:+d.unit_price||0,fee:0,type:'제품'}];
           return [];
         }
+        function _svc(p){ return !!(p&&p.type&&p.type!=='제품'); }
+        function _svcLabel(p){ if(!p.type||p.type==='제품') return ''; if(p.type==='기타') return (p.typeEtc||'').trim()||'기타'; return p.type; }
         function buildPayload(d){
           var items=[];
           dealItemsFor(d).forEach(function(p){
+            if(_svc(p)){
+              var lbl=_svcLabel(p);
+              items.push({name:(p.name&&p.name.trim())?p.name:lbl, spec:(p.name&&p.name.trim())?lbl:'', qty:1, unit:'식', price:p.unit, note:''});
+              return;
+            }
             items.push({name:p.name,spec:'',qty:p.qty,unit:'EA',price:p.unit,note:''});
             if(p.fee>0) items.push({name:'설치비 (1년 무상 A/S)',spec:p.name,qty:p.qty,unit:'EA',price:p.fee,note:''});
           });
@@ -3993,42 +3987,77 @@ let dealItems = {};
 function loadDealItems(){ try { dealItems = JSON.parse(localStorage.getItem(DITEMS_LS_KEY) || '{}') || {}; } catch(e){ dealItems = {}; } }
 function saveDealItems(){ try { localStorage.setItem(DITEMS_LS_KEY, JSON.stringify(dealItems)); } catch(e){} syncKv('deal_items', dealItems); }
 function getDealItems(id){ return dealItems[id] || null; }
-function cleanDealItemArr(rows){ return (rows||[]).map(p=>({name:(p.name||'').trim(), qty:parseFloat(p.qty)||0, unit:parseFloat(p.unit)||0, fee:parseFloat(p.fee)||0})).filter(p=>p.name||p.qty||p.unit||p.fee); }
+function cleanDealItemArr(rows){ return (rows||[]).map(p=>({name:(p.name||'').trim(), qty:parseFloat(p.qty)||0, unit:parseFloat(p.unit)||0, fee:parseFloat(p.fee)||0, type:(p.type||'제품'), typeEtc:(p.typeEtc||'').trim()})).filter(p=>p.name||p.qty||p.unit||p.fee); }
+/* 항목 유형 헬퍼 — 제품 외 유형(공간알람솔루션·기타/직접입력)은 '서비스(견적 단가)'로 취급 */
+function diIsSvc(p){ return !!(p && p.type && p.type !== '제품'); }
+function diTypeLabel(p){ if(!p||!p.type||p.type==='제품') return '제품'; if(p.type==='기타') return (p.typeEtc&&p.typeEtc.trim())||'기타'; return p.type; }
 function setDealItems(id, rows){ const clean=cleanDealItemArr(rows); if(clean.length) dealItems[id]=clean; else delete dealItems[id]; saveDealItems(); }
 /* --- 폼 제품 구성 편집 (등록/수정 공용) --- */
 let dealItemRows = [], _itT=null, _itTot=null, _itVat=null;
 function bindDealItems(rowsId, totId, vatId){ _itT=$(rowsId); _itTot=$(totId); _itVat=$(vatId); }
 function itemSub(p){ return Math.round((parseFloat(p.qty)||0)*((parseFloat(p.unit)||0)+(parseFloat(p.fee)||0))); }
 function dealItemsTotal(){ return dealItemRows.reduce((a,p)=>a+itemSub(p),0); }
-function dealItemsQtySum(){ return dealItemRows.reduce((a,p)=>a+(parseFloat(p.qty)||0),0); }
+function dealItemsQtySum(){ return dealItemRows.reduce((a,p)=>a+(diIsSvc(p)?0:(parseFloat(p.qty)||0)),0); }
 function dealItemsProdSummary(){ const r=dealItemRows.filter(p=>(p.name||'').trim()); return r.length?((r[0].name||'제품')+(r.length>1?` 외 ${r.length-1}건`:'')):null; }
 function refreshDealItemsTotal(){ const t=dealItemsTotal(); if(_itTot)_itTot.textContent=fmtWon(t)+'원'; if(_itVat)_itVat.textContent=t?`VAT 포함 ${fmtWon(Math.round(t*1.1))}원`:''; }
+const DEAL_ITEM_TYPE_OPTS = ['제품','공간알람솔루션','기타'];   // 나중에 유형 추가 시 여기만 수정
+function _diTypeOptLabel(t){ return t==='제품'?'📦 제품 판매':t==='공간알람솔루션'?'🛰️ 공간알람솔루션':'🧩 기타/직접입력'; }
 function renderDealItems(){
   if(!_itT) return;
-  _itT.innerHTML = dealItemRows.map((p,i)=>`<tr>
-    <td style="padding:4px 5px;"><input type="text" class="form-input" style="font-size:13px;padding:7px 9px;" placeholder="예: AI-S3 80V" value="${esc(p.name||'')}" oninput="updateDealItem(${i},'name',this.value)"></td>
-    <td style="padding:4px 5px;"><input type="number" min="0" class="form-input" style="font-size:13px;padding:7px 6px;text-align:right;" value="${p.qty??''}" oninput="updateDealItem(${i},'qty',this.value)"></td>
-    <td style="padding:4px 5px;"><input type="number" min="0" class="form-input" style="font-size:13px;padding:7px 6px;text-align:right;" value="${p.unit??''}" oninput="updateDealItem(${i},'unit',this.value)"></td>
-    <td style="padding:4px 5px;"><input type="number" min="0" class="form-input" style="font-size:13px;padding:7px 6px;text-align:right;" value="${p.fee??''}" oninput="updateDealItem(${i},'fee',this.value)"></td>
-    <td style="padding:4px 5px;text-align:right;font-weight:700;white-space:nowrap;font-size:13px;">${fmtWon(itemSub(p))}</td>
-    <td style="padding:4px 2px;text-align:center;"><span onclick="removeDealItem(${i})" title="삭제" style="color:var(--status-critical);cursor:pointer;font-weight:800;font-size:15px;">×</span></td>
-  </tr>`).join('');
+  _itT.innerHTML = dealItemRows.map((p,i)=>{
+    const svc = diIsSvc(p);
+    const typeSel = `<select class="form-input" style="font-size:12.5px;padding:7px 8px;width:146px;flex:none;" onchange="setDealItemType(${i},this.value)">`
+      + DEAL_ITEM_TYPE_OPTS.map(t=>`<option value="${t}" ${((p.type||'제품')===t)?'selected':''}>${_diTypeOptLabel(t)}</option>`).join('')
+      + `</select>`;
+    const etcInput = (p.type==='기타') ? `<input type="text" class="form-input" style="font-size:12.5px;padding:7px 9px;width:150px;flex:none;" placeholder="유형 입력 (예: 안전 컨설팅)" value="${esc(p.typeEtc||'')}" oninput="updateDealItem(${i},'typeEtc',this.value)">` : '';
+    const nameInput = `<input type="text" class="form-input" style="font-size:13px;padding:7px 9px;flex:1;min-width:90px;" placeholder="${svc?'항목명 (선택 입력)':'예: AI-S3 80V'}" value="${esc(p.name||'')}" oninput="updateDealItem(${i},'name',this.value)">`;
+    const del = `<span onclick="removeDealItem(${i})" title="삭제" style="color:var(--status-critical);cursor:pointer;font-weight:800;font-size:16px;flex:none;padding:0 4px;">×</span>`;
+    const lbl = (t)=>`<span style="font-size:10.5px;color:var(--text-tertiary);font-weight:700;white-space:nowrap;">${t}</span>`;
+    const numI = (f,ph)=>`<input type="number" min="0" class="form-input" style="font-size:13px;padding:6px 7px;text-align:right;width:98px;" placeholder="${ph||''}" value="${p[f]??''}" oninput="updateDealItem(${i},'${f}',this.value)">`;
+    let line2;
+    if(svc){
+      line2 = `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        ${lbl('견적금액 (1식, 원)')}
+        <input type="number" min="0" class="form-input" style="font-size:13px;padding:6px 8px;text-align:right;width:160px;" placeholder="예: 5000000" value="${p.unit??''}" oninput="updateDealItem(${i},'unit',this.value)">
+        <span style="margin-left:auto;font-weight:800;font-size:13px;white-space:nowrap;">= <span id="diSub${i}">${fmtWon(itemSub(p))}</span></span>
+      </div>`;
+    } else {
+      line2 = `<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        ${lbl('수량')}${numI('qty','1')}
+        ${lbl('× 단가')}${numI('unit')}
+        ${lbl('+ 설치비/대')}${numI('fee')}
+        <span style="margin-left:auto;font-weight:800;font-size:13px;white-space:nowrap;">= <span id="diSub${i}">${fmtWon(itemSub(p))}</span></span>
+      </div>`;
+    }
+    return `<div style="border:1px solid ${svc?'#e4d4f5':'var(--border)'};border-radius:10px;padding:9px 10px;margin-bottom:8px;background:${svc?'#fbf7ff':'#fff'};">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap;">${typeSel}${etcInput}${nameInput}${del}</div>
+      ${line2}
+    </div>`;
+  }).join('');
   refreshDealItemsTotal();
 }
 function updateDealItem(i, f, v){
   if(!dealItemRows[i]) return;
-  dealItemRows[i][f] = (f==='name') ? v : (parseFloat(v)||0);
-  const row = _itT && _itT.children[i];
-  if(row) row.children[4].textContent = fmtWon(itemSub(dealItemRows[i]));
+  dealItemRows[i][f] = (f==='name'||f==='typeEtc') ? v : (parseFloat(v)||0);
+  const sub = document.getElementById('diSub'+i);
+  if(sub) sub.textContent = fmtWon(itemSub(dealItemRows[i]));
   refreshDealItemsTotal();
 }
-function addDealItem(){ dealItemRows.push({name:'',qty:1,unit:0,fee:0}); renderDealItems(); }
-function removeDealItem(i){ dealItemRows.splice(i,1); if(!dealItemRows.length) dealItemRows.push({name:'',qty:1,unit:0,fee:0}); renderDealItems(); }
+function setDealItemType(i, t){
+  const r = dealItemRows[i]; if(!r) return;
+  r.type = t;
+  if(t!=='제품'){ r.fee=0; r.qty=1; }   // 서비스: 1식 기준
+  if(t!=='기타') r.typeEtc='';
+  renderDealItems();
+}
+function addDealItem(){ dealItemRows.push({name:'',qty:1,unit:0,fee:0,type:'제품',typeEtc:''}); renderDealItems(); }
+function addDealItemSvc(){ dealItemRows.push({name:'',qty:1,unit:0,fee:0,type:'공간알람솔루션',typeEtc:''}); renderDealItems(); }
+function removeDealItem(i){ dealItemRows.splice(i,1); if(!dealItemRows.length) dealItemRows.push({name:'',qty:1,unit:0,fee:0,type:'제품',typeEtc:''}); renderDealItems(); }
 function initDealItemRows(d){
   const kv = d ? getDealItems(d.id) : null;
-  if (kv && kv.length) dealItemRows = kv.map(p=>({name:p.name||'', qty:p.qty??0, unit:p.unit??0, fee:p.fee??0}));
-  else if (d) dealItemRows = [{name:d.prod||'', qty:d.qty??1, unit:d.unit_price??0, fee:0}];
-  else dealItemRows = [{name:'', qty:1, unit:0, fee:0}];
+  if (kv && kv.length) dealItemRows = kv.map(p=>({name:p.name||'', qty:p.qty??0, unit:p.unit??0, fee:p.fee??0, type:p.type||'제품', typeEtc:p.typeEtc||''}));
+  else if (d) dealItemRows = [{name:d.prod||'', qty:d.qty??1, unit:d.unit_price??0, fee:0, type:'제품', typeEtc:''}];
+  else dealItemRows = [{name:'', qty:1, unit:0, fee:0, type:'제품', typeEtc:''}];
 }
 /* 진행 기록 항목별 메모 — 로그별 메모 배열 { logKey: [{text, at}] } · 팀 공유 */
 const LOGNOTE_LS_KEY = 'sp_log_notes_v1';
@@ -4183,7 +4212,13 @@ function loadAttachFiles(){
 }
 function saveAttachFiles(){ try { localStorage.setItem(AFILES_LS_KEY, JSON.stringify(attachFiles)); } catch(e){} syncKv('attach_files', attachFiles); }
 function getAttachFiles(scope){ const a = attachFiles[scope]; return Array.isArray(a) ? a : []; }
-function dealTotalQty(d){ const items = getDealItems(d.id); if (items && items.length){ return items.reduce((s,p)=>s+(Number(p.qty)||0),0); } return Number(d.qty)||0; }
+function dealTotalQty(d){ const items = getDealItems(d.id); if (items && items.length){ return items.reduce((s,p)=>s+(diIsSvc(p)?0:(Number(p.qty)||0)),0); } return Number(d.qty)||0; }
+/* 딜의 제품 매출 / 서비스(견적 단가) 매출 분리 */
+function dealServiceAmt(d){ const items = getDealItems(d.id); if(!items||!items.length) return 0; return items.reduce((s,p)=> s + (diIsSvc(p)? Math.round((Number(p.qty)||0)*((Number(p.unit)||0)+(Number(p.fee)||0))) : 0), 0); }
+function dealProductAmt(d){ const items = getDealItems(d.id); if(!items||!items.length) return 0; return items.reduce((s,p)=> s + (!diIsSvc(p)? Math.round((Number(p.qty)||0)*((Number(p.unit)||0)+(Number(p.fee)||0))) : 0), 0); }
+/* 딜 성격: 'product' | 'service' | 'mixed' | null(항목없음) */
+function dealKind(d){ const items = getDealItems(d.id); if(!items||!items.length) return null; const hasP=items.some(p=>!diIsSvc(p)&&(p.name||p.qty||p.unit)); const hasS=items.some(p=>diIsSvc(p)&&(p.unit||p.name)); if(hasP&&hasS) return 'mixed'; if(hasS) return 'service'; if(hasP) return 'product'; return null; }
+function dealKindBadge(d){ const k=dealKind(d); if(k==='service') return `<span class="badge-svc" title="컨설팅·솔루션 등 서비스 딜 (견적 단가)">🧩 서비스</span>`; if(k==='mixed') return `<span class="badge-svc" title="제품 + 서비스(컨설팅·솔루션) 복합 딜">🧩 제품+서비스</span>`; return ''; }
 function dealBatchDoneQty(id){ return getDealBatches(id).filter(b=>b.status==='done').reduce((s,b)=>s+(Number(b.qty)||0),0); }
 /* 해체·설치취소된 수량 (설치했다가 철거해서 매출에서 빠지는 대수) */
 function dealBatchCancelQty(id){ return getDealBatches(id).reduce((s,b)=>{
@@ -5016,8 +5051,14 @@ function openRecDetail(kind, id){
     title = dealTitle(d) || d.name || '프로젝트';
     const un = dealUnpaid(d), paid = dealPaid(d);
     const kvItems = getDealItems(d.id);
-    const prods = (kvItems&&kvItems.length) ? kvItems.map(p=>({name:p.name,qty:p.qty,unit:p.unit,fee:p.fee})) : dealProducts.filter(p=>p.deal_id===d.id).map(p=>({name:p.prod,qty:p.qty,unit:p.unit_price,fee:p.install_fee}));
-    const prodHtml = prods.length ? prods.map(p=>`<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;"><span>${esc(p.name||'-')} <span style="color:var(--text-tertiary);">× ${p.qty||0}</span></span><span style="font-weight:700;">${fmtWon(Math.round((p.qty||0)*((p.unit||0)+(p.fee||0))))}원</span></div>`).join('') : '<span style="color:var(--text-tertiary);">-</span>';
+    const prods = (kvItems&&kvItems.length) ? kvItems.map(p=>({name:p.name,qty:p.qty,unit:p.unit,fee:p.fee,type:p.type,typeEtc:p.typeEtc})) : dealProducts.filter(p=>p.deal_id===d.id).map(p=>({name:p.prod,qty:p.qty,unit:p.unit_price,fee:p.install_fee}));
+    const prodHtml = prods.length ? prods.map(p=>{
+        const amt = Math.round((p.qty||0)*((p.unit||0)+(p.fee||0)));
+        if(diIsSvc(p)) return `<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;"><span><span class="badge-svc" style="font-size:9.5px;padding:1px 6px;">${esc(diTypeLabel(p))}</span> ${p.name?esc(p.name):'<span style="color:var(--text-tertiary);">1식</span>'}</span><span style="font-weight:700;">${fmtWon(amt)}원</span></div>`;
+        return `<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;"><span>${esc(p.name||'-')} <span style="color:var(--text-tertiary);">× ${p.qty||0}</span></span><span style="font-weight:700;">${fmtWon(amt)}원</span></div>`;
+      }).join('') : '<span style="color:var(--text-tertiary);">-</span>';
+    const _svcAmt = dealServiceAmt(d), _prodAmt = dealProductAmt(d);
+    const _splitHtml = (_svcAmt>0 && _prodAmt>0) ? `<span>제품 ${fmtWon(_prodAmt)}원 · <span style="color:#7c3aed;font-weight:700;">서비스 ${fmtWon(_svcAmt)}원</span></span>` : '';
     body = `<div style="font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;">${fmtWon(d.amount||0)}<span style="font-size:13px;font-weight:600;color:var(--text-tertiary);">원 · 계약금액</span></div>`
       + kv('고객사', esc(d.co||'-'))
       + kv('현장', d.site?esc(d.site):'')
@@ -5026,7 +5067,8 @@ function openRecDetail(kind, id){
       + kv('세금계산서', dealInvoiced(d)?'🧾 발행 완료':'발행 전')
       + kv('설치완료일', d.delivery_date?fmtDate(d.delivery_date):'')
       + kv('담당자', d.person?esc(d.person):'')
-      + kv('제품 구성', prodHtml);
+      + (_splitHtml?kv('매출 구분', _splitHtml):'')
+      + kv('제품·서비스 구성', prodHtml);
   } else if (kind==='recv'){
     const r = recvList.find(x=>x.id===id); if(!r){ return; }
     title = r.company_name || '수금 건';
@@ -5857,6 +5899,8 @@ function collectProductStats(year){
       add(it.name, src, mi, it.qty, Math.round(base + share), co);
     });
   };
+  // 서비스(컨설팅·솔루션 등 견적 단가) 매출 — 제품 집계와 분리
+  const svc = { total:0, byType:{}, m:Array(12).fill(0) };
   // 프로젝트(설치·납품 완료 이후) — 제품값 + 설치비 합산, 설치완료(매출)일 기준
   deals.forEach(d=>{
     if (!isRevenue(d)) return;
@@ -5864,7 +5908,18 @@ function collectProductStats(year){
     const mi = parseInt(rd.slice(5,7),10) - 1;
     const kv = getDealItems(d.id);
     let items;
-    if (kv && kv.length) items = kv.map(p=>({ name:normProdName(p.name), qty:parseFloat(p.qty)||0, unit:parseFloat(p.unit)||0, fee:parseFloat(p.fee)||0 }));
+    if (kv && kv.length){
+      // 서비스 항목은 별도 집계로 빼고, 제품 항목만 제품 통계에 반영
+      kv.forEach(p=>{
+        if (!diIsSvc(p)) return;
+        const amt = Math.round((parseFloat(p.qty)||0) * ((parseFloat(p.unit)||0) + (parseFloat(p.fee)||0)));
+        if (!amt) return;
+        const lbl = diTypeLabel(p);
+        svc.total += amt; svc.byType[lbl] = (svc.byType[lbl]||0) + amt;
+        if (mi>=0 && mi<12) svc.m[mi] += amt;
+      });
+      items = kv.filter(p=>!diIsSvc(p)).map(p=>({ name:normProdName(p.name), qty:parseFloat(p.qty)||0, unit:parseFloat(p.unit)||0, fee:parseFloat(p.fee)||0 }));
+    }
     else items = dealProducts.filter(p=>p.deal_id===d.id).map(p=>({ name:normProdName(p.prod), qty:parseFloat(p.qty)||0, unit:parseFloat(p.unit_price)||0, fee:parseFloat(p.install_fee)||0 }));
     if (!items.length){ dealNoItem++; return; }
     addRecordItems(items, 'deal', mi, canonCo(d.co) || '(업체 미지정)');
@@ -5881,7 +5936,7 @@ function collectProductStats(year){
     if (!prods.length && (s.prod || s.amount)) prods = [{ name:normProdName(s.prod), qty:parseFloat(s.qty)||1, unit:parseFloat(s.unit_price)|| (s.qty?Math.round((s.amount||0)/s.qty):(s.amount||0)), fee:0 }];
     if (prods.length) addRecordItems(prods, src, mi, canonCo(s.co) || '(업체 미지정)');
   });
-  return { map, coMap, dealNoItem };
+  return { map, coMap, dealNoItem, svc };
 }
 // Apple 시스템 컬러 팔레트
 const PS_SRC_META = { all:{label:'합계', color:'#0A84FF'}, deal:{label:'프로젝트', color:'#0A84FF'}, ship:{label:'출고건', color:'#34C759'}, gov:{label:'정부지원', color:'#5E5CE6'} };
@@ -5889,8 +5944,18 @@ function hexToRgb(h){ const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exe
 function setPsSort(v){ psSort = v; renderProductStats(); }
 function renderProductStats(){
   const y = selectedYear;
-  const { map, coMap, dealNoItem } = collectProductStats(y);
+  const { map, coMap, dealNoItem, svc } = collectProductStats(y);
   const names = Object.keys(map);
+  // 서비스·컨설팅(견적 단가) 매출 카드 — 제품 통계와 분리해서 표시
+  const svcCard = (svc && svc.total>0) ? `<div class="section-card" style="margin-bottom:18px;border:1px solid #e4d4f5;background:#fbf7ff;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:14px;font-weight:800;color:#7c3aed;">🧩 서비스·컨설팅 매출 <span style="font-size:11.5px;font-weight:600;color:var(--text-tertiary);">(견적 단가 · 제품값과 별도)</span></div>
+        <div style="font-size:18px;font-weight:800;color:#7c3aed;">${fmtMoney(svc.total)} <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);">· ${y}년 · VAT 별도</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;">
+        ${Object.entries(svc.byType).sort((a,b)=>b[1]-a[1]).map(([t,a])=>`<span style="font-size:12px;font-weight:700;color:#6b21a8;background:#f3ebfd;border:1px solid #ddcdf6;border-radius:8px;padding:5px 10px;">${esc(t)} · ${fmtMoney(a)}</span>`).join('')}
+      </div>
+    </div>` : '';
   const qtyMode = psMetric === 'qty';
   const val  = (o,src) => qtyMode ? o[src].q : o[src].a;                 // 소스별 값
   const cq   = (o) => psSource==='all' ? o.deal.q + o.ship.q + o.gov.q : o[psSource].q;   // 현재 소스 수량 (합계=3채널 전부)
@@ -5920,7 +5985,7 @@ function renderProductStats(){
   </div>`;
 
   if (!names.length){
-    $('dashProductTab').innerHTML = ctrl + `<div class="section-card"><div class="empty-state" style="padding:40px 20px;text-align:center;"><div class="empty-desc">${y}년에 집계할 제품이 없어요 · 프로젝트 제품 구성 또는 출고건 제품이 입력되면 여기 모여요</div></div></div>`;
+    $('dashProductTab').innerHTML = ctrl + svcCard + `<div class="section-card"><div class="empty-state" style="padding:40px 20px;text-align:center;"><div class="empty-desc">${y}년에 집계할 제품이 없어요 · 프로젝트 제품 구성 또는 출고건 제품이 입력되면 여기 모여요</div></div></div>`;
     return;
   }
 
@@ -6100,7 +6165,7 @@ function renderProductStats(){
     · 출고 <b>반품</b>은 제품별로 나눠 저장돼 있지 않아, 제품 통계는 <b>출고 시점(반품 전)</b> 기준이에요. 반품 반영 순매출은 「매출 요약」 탭에서 봐요.
   </div>`;
 
-  $('dashProductTab').innerHTML = ctrl + kpi + breakdown + monthly + pivot + coView + note;
+  $('dashProductTab').innerHTML = ctrl + svcCard + kpi + breakdown + monthly + pivot + coView + note;
 }
 
 /* ===== 지게차 브랜드·모델 통계 (설치 건수 기준) ===== */
@@ -7381,7 +7446,7 @@ function projectCardHtml(d, seq, mode){
     ${_missBar}
     <div class="pc-wrap">
       <div class="pc-left">
-        <div class="pc-coBig">${seqChip?seqChip+' ':''}🏢 ${coHtml}${demoBadge(d)}${momentBadge(d)}${agencyBadge(d)}${asBadge(d)||''}${partialBadge}</div>
+        <div class="pc-coBig">${seqChip?seqChip+' ':''}🏢 ${coHtml}${demoBadge(d)}${dealKindBadge(d)}${momentBadge(d)}${agencyBadge(d)}${asBadge(d)||''}${partialBadge}</div>
         <div class="pc-subsmall">${(d.site&&String(d.site).trim())?`<span class="pin">📍</span> ${esc(d.site)}`:`<span class="pin">📍</span> <span style="color:#b98a2e;font-weight:700;">현장 미입력</span>`}${(()=>{ const items=getDealItems(d.id); const hasP=(items&&items.length)||(d.prod&&String(d.prod).trim()); if(d.prod&&String(d.prod).trim()) return ` · <span class="prod">${esc(d.prod)}</span>`; if(!hasP) return ` · <span style="color:#b98a2e;font-weight:700;">제품 미입력</span>`; return ''; })()} · ${(d.person&&String(d.person).trim())?esc(d.person):`<span style="color:#b98a2e;font-weight:700;">담당 미입력</span>`}</div>
         <div class="pc-stgline" style="color:${scol};">● ${esc(stageName)}</div>
         <div class="pc-bar">${barSegs}</div>
